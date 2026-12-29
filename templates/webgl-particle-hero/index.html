@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{{PROJECT_TITLE}} — Morphing WebGL Particles</title>
+  </head>
+  <body>
+    <canvas id="particle-canvas" aria-label="Interactive morphing particle cloud"></canvas>
+    <div id="particle-fallback" class="fallback"></div>
+
+    <main class="hud">
+      <header class="topbar">
+        <span class="brand">{{PROJECT_TITLE}}</span>
+        <div class="shape-tabs" role="tablist" aria-label="Particle geometry states">
+          <button type="button" class="tab active" data-shape="0">01 Sphere</button>
+          <button type="button" class="tab" data-shape="1">02 Torus</button>
+          <button type="button" class="tab" data-shape="2">03 Helix</button>
+        </div>
+      </header>
+      <section class="hero-copy">
+        <p class="eyebrow">GLSL GPU Point Morphing</p>
+        <h1>Spatial Telemetry in 4,000 Morphing Particles</h1>
+        <p class="lead">Cursor-responsive vertex morphing with floating glass HUD and reduced-motion/no-webgl resilience.</p>
+      </section>
+    </main>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

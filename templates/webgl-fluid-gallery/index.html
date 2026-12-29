@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{{PROJECT_TITLE}} — Fluid Distortion Gallery</title>
+  </head>
+  <body>
+    <canvas id="gallery-canvas" aria-hidden="true"></canvas>
+    <main class="container">
+      <header class="hero">
+        <p class="eyebrow">Kinetic GLSL Plane Grid</p>
+        <h1>{{PROJECT_TITLE}}</h1>
+        <p class="lead">Scroll or hover over works to drive inertia vertex warping and RGB chromatic shift on WebGL planes.</p>
+      </header>
+      <section class="grid" aria-label="Featured Visual Works">
+        <article class="card" data-palette="#f97316,#7c2d12" data-label="01 / Solar Monolith">
+          <div class="card-fallback" style="background: linear-gradient(135deg, #f97316, #7c2d12)"></div>
+          <div class="meta"><span>01 / Kinetic</span><h2>Solar Monolith</h2></div>
+        </article>
+        <article class="card" data-palette="#38bdf8,#1e3a8a" data-label="02 / Glacial Optics">
+          <div class="card-fallback" style="background: linear-gradient(135deg, #38bdf8, #1e3a8a)"></div>
+          <div class="meta"><span>02 / Shader</span><h2>Glacial Optics</h2></div>
+        </article>
+        <article class="card" data-palette="#a855f7,#3b0764" data-label="03 / Velvet Harmonics">
+          <div class="card-fallback" style="background: linear-gradient(135deg, #a855f7, #3b0764)"></div>
+          <div class="meta"><span>03 / Audio</span><h2>Velvet Harmonics</h2></div>
+        </article>
+        <article class="card" data-palette="#22c55e,#14532d" data-label="04 / Emerald Field">
+          <div class="card-fallback" style="background: linear-gradient(135deg, #22c55e, #14532d)"></div>
+          <div class="meta"><span>04 / Terrain</span><h2>Emerald Field</h2></div>
+        </article>
+      </section>
+    </main>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

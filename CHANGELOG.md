@@ -1,5 +1,13 @@
 # Changelog
 
+## [1.3.1] - 2026-12-29
+
+### Added
+- **3 Additional WebGL / Creative Starter Templates (now 8 total in `templates/CATALOG.json`)**:
+  - `webgl-shader-backdrop`: Zero-dependency `<shader-backdrop>` Web Component with pointer/DPR GLSL uniforms and `html.no-webgl` fallback (MIT-attributed to `learosema/webgl-templates`).
+  - `webgl-fluid-gallery`: Vite + Three.js + GLSL scroll-inertia & cursor-ripple card distortion grid.
+  - `webgl-particle-hero`: Vite + Three.js + 4,000-particle GPU morphing hero (Sphere -> Torus -> Helix) with floating HUD.
+
 ## [1.3.0] - 2026-12-29
 
 ### Added

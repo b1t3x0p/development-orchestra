@@ -1,0 +1,50 @@
+:root {
+  color-scheme: dark;
+  font-family: Inter, system-ui, sans-serif;
+  background: #08090c;
+  color: #f4f4f5;
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; }
+
+#gallery-canvas {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.container { position: relative; z-index: 1; max-width: 1120px; margin: 0 auto; padding: 4rem 1.5rem 6rem; }
+.hero { max-width: 640px; margin-bottom: 3.5rem; }
+.eyebrow { margin: 0; font-size: 0.75rem; letter-spacing: 0.2em; text-transform: uppercase; color: #f97316; }
+h1 { margin: 0.6rem 0; font-size: clamp(2.2rem, 5vw, 3.8rem); }
+.lead { margin: 0; color: #a1a1aa; line-height: 1.6; }
+
+.grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2rem; }
+.card {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  border-radius: 1rem;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  overflow: hidden;
+  display: flex;
+  align-items: flex-end;
+  padding: 1.25rem;
+}
+
+.card-fallback {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 0.25s ease;
+}
+
+html.no-webgl .card-fallback { opacity: 0.9; }
+.meta { position: relative; z-index: 2; }
+.meta span { font-size: 0.75rem; color: rgba(255, 255, 255, 0.78); }
+.meta h2 { margin: 0.2rem 0 0; font-size: 1.3rem; }
+
+@media (max-width: 768px) {
+  .grid { grid-template-columns: 1fr; }
+}

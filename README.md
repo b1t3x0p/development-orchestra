@@ -104,6 +104,9 @@ Jump-start new 3D websites, configurators, SaaS apps, studio portfolios, and doc
 | :--- | :--- | :--- |
 | `scrollytelling-astro-three` | Astro 5 + Three.js + Tailwind v4 | Pinned 3D product launches & scroll-coupled WebGL showcases |
 | `3d-product-configurator` | Vite + Three.js + `OrbitControls` + PBR | Interactive 3D hardware/product viewers & material switchers |
+| `webgl-shader-backdrop` | Vite + WebGL/GLSL + `<shader-backdrop>` | Fullscreen pointer-reactive GLSL ambient backgrounds (MIT `learosema/webgl-templates`) |
+| `webgl-fluid-gallery` | Vite + Three.js + Custom GLSL | Kinetic scroll-inertia & hover ripple lookbooks / portfolio grids |
+| `webgl-particle-hero` | Vite + Three.js + GLSL `Points` | 4,000-particle GPU morphing hero with floating HUD switcher |
 | `saas-nextjs-app` | Next.js 15 + React 19 + Tailwind v4 | Full-stack SaaS landing, pricing toggle, dashboard & `/api/health` |
 | `agency-portfolio-motion` | Astro 5 + Tailwind v4 + IO Motion | Editorial dark-mode studio/agency portfolio sites |
 | `docs-blog-mdx` | Astro 5 Content Collections | Zero-JS documentation portals, changelogs & technical blogs |
@@ -112,13 +115,13 @@ Jump-start new 3D websites, configurators, SaaS apps, studio portfolios, and doc
 python3 tools/scaffold_site.py --list
 python3 tools/scaffold_site.py --template scrollytelling-astro-three --name my-3d-site --dest ./my-3d-site
 # Or via the npm package CLI:
-development-orchestra scaffold -t 3d-product-configurator -n product-stage -d ./product-stage
+development-orchestra scaffold -t webgl-particle-hero -n spatial-site -d ./spatial-site
 ```
 
 ### 4. Local Utilities & Verification
 ```bash
 python3 tools/skill_registry.py reverse          # Search 57 indexed custom + OSS skills
-python3 tools/scaffold_site.py --list            # List 5 starter site templates
+python3 tools/scaffold_site.py --list            # List 8 starter site templates
 python3 tools/orchestra_state.py validate        # Validate .orchestra/ DAG, locks & evidence
 python3 tools/website_recon.py <url> --render --scroll-frames 20 --inspect-webgl
 python3 tools/video_storyboard.py <video.mp4>    # Scene-change beat storyboard (ffmpeg)

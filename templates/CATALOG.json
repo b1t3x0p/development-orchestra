@@ -24,6 +24,40 @@
       "build_command": "npm run build"
     },
     {
+      "id": "webgl-shader-backdrop",
+      "name": "WebGL Fullscreen Shader Backdrop (Custom Element + GLSL)",
+      "category": "3d-web",
+      "stack": ["Vite 6", "WebGL1/GLSL", "Web Component (<shader-backdrop>)", "TypeScript"],
+      "description": "Zero-dependency <shader-backdrop> custom element adapted from learosema/webgl-templates (MIT) with pointer uniforms, DPR clamping, pause toggle, and no-webgl fallback.",
+      "recommended_for": ["immersive hero backgrounds", "ambient shader sites", "editorial launch pages"],
+      "source_attribution": "MIT adapted from https://github.com/learosema/webgl-templates",
+      "entry": "src/main.ts",
+      "dev_command": "npm run dev",
+      "build_command": "npm run build"
+    },
+    {
+      "id": "webgl-fluid-gallery",
+      "name": "WebGL Liquid Scroll & Hover Gallery (Vite + Three.js + GLSL)",
+      "category": "3d-web",
+      "stack": ["Vite 6", "Three.js", "Custom GLSL Shaders", "TypeScript"],
+      "description": "Kinetic card showcase with scroll-velocity vertex warping and cursor-ripple RGB distortion synced to accessible DOM cards and html.no-webgl fallback.",
+      "recommended_for": ["Awwwards/Dribbble creative portfolios", "visual lookbooks", "interactive grids"],
+      "entry": "src/main.ts",
+      "dev_command": "npm run dev",
+      "build_command": "npm run build"
+    },
+    {
+      "id": "webgl-particle-hero",
+      "name": "WebGL Morphing Particle Field + Floating HUD (Vite + Three.js)",
+      "category": "3d-web",
+      "stack": ["Vite 6", "Three.js", "GLSL Points Shader", "TypeScript"],
+      "description": "4,000-particle GPU morphing stage (Sphere -> Torus -> Helix) with pointer attraction, glass HUD tabs, reduced-motion guard, and html.no-webgl fallback.",
+      "recommended_for": ["AI/data product heroes", "interactive studio landings", "spatial computing launches"],
+      "entry": "src/main.ts",
+      "dev_command": "npm run dev",
+      "build_command": "npm run build"
+    },
+    {
       "id": "saas-nextjs-app",
       "name": "Full-Stack SaaS Starter (Next.js App Router + Tailwind)",
       "category": "saas",

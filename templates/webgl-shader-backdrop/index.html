@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{{PROJECT_TITLE}} — WebGL Shader Backdrop</title>
+  </head>
+  <body>
+    <shader-backdrop class="backdrop-layer">
+      <script type="x-shader/x-vertex">
+        attribute vec2 a_position;
+        void main() {
+          gl_Position = vec4(a_position, 0.0, 1.0);
+        }
+      </script>
+      <script type="x-shader/x-fragment">
+        precision highp float;
+        uniform float u_time;
+        uniform vec2 u_resolution;
+        uniform vec2 u_pointer;
+
+        vec2 rotate2d(vec2 p, float angle) {
+          float c = cos(angle);
+          float s = sin(angle);
+          return vec2(p.x * c - p.y * s, p.x * s + p.y * c);
+        }
+
+        void main() {
+          float vmin = max(1.0, min(u_resolution.x, u_resolution.y));
+          vec2 uv = (gl_FragCoord.xy - 0.5 * u_resolution) / vmin;
+          vec2 ptr = (u_pointer - 0.5) * 0.65;
+          vec2 q = rotate2d(uv - ptr, u_time * 0.14);
+
+          float waveA = sin(q.x * 5.0 + u_time * 0.7) * cos(q.y * 4.5 - u_time * 0.5);
+          float waveB = sin(length(q) * 9.0 - u_time * 0.9);
+          float glow = smoothstep(-0.4, 0.85, waveA * 0.55 + waveB * 0.45);
+
+          vec3 base = vec3(0.035, 0.038, 0.055);
+          vec3 copper = vec3(0.95, 0.42, 0.12);
+          vec3 indigo = vec3(0.24, 0.36, 0.92);
+          vec3 color = mix(base, mix(indigo, copper, 0.5 + 0.5 * sin(q.x * 2.2 + u_time * 0.3)), glow * 0.72);
+          gl_FragColor = vec4(color, 1.0);
+        }
+      </script>
+    </shader-backdrop>
+
+    <main class="hud">
+      <p class="badge">Zero-Dependency GLSL Web Component</p>
+      <h1>{{PROJECT_TITLE}}</h1>
+      <p class="lead">
+        Fullscreen pointer-reactive GLSL background using a custom &lt;shader-backdrop&gt; element with DPR clamping,
+        reduced-motion freeze, and clean resource teardown.
+      </p>
+      <div class="actions">
+        <a href="#specs" class="btn primary">Inspect Uniforms</a>
+        <button type="button" id="toggle-motion" class="btn secondary">Pause Shader</button>
+      </div>
+    </main>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
