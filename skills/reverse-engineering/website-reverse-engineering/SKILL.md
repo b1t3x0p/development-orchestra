@@ -18,17 +18,20 @@ Activate when the user or `@orchestrator` requests:
 - Mapping an authorized web app's network requests, API endpoints, GraphQL schemas, or WebSocket events
 - Producing a clean-room architectural blueprint to rebuild or modernize a site
 
-## Safety & Authorization Rules
+## Safety, Legal & Technical Boundaries (Honest Scope)
 
-1. **Authorized Targets Only:** Verify the target is user-owned, a local/staging instance, or explicitly authorized for inspection.
-2. **Respect Access Controls & Anti-Bot Gates:** Never bypass CAPTCHAs, WAF challenges, paywalls, or authentication boundaries. Stop and report if gated.
-3. **Redact Secrets:** Strip `Authorization`, `Cookie`, `Set-Cookie`, CSRF tokens, and PII from every captured HAR, markdown report, or OpenAPI draft.
-4. **Clean-Room Output:** Extract architectural patterns, tokens, and API schemas — never copy proprietary brand assets or copyrighted content verbatim.
+1. **Authorized Targets Only:** Verify the target is user-owned, a local/staging instance, or explicitly authorized for inspection/migration.
+2. **No Anti-Bot / Auth / Paywall Bypass:** Never bypass CAPTCHAs, Cloudflare Turnstile, WAF challenges, paywalls, or login boundaries. Stop and report if gated.
+3. **What Can vs Cannot Be Reconstructed From a URL:**
+   - **Observable & Reconstructable:** Rendered DOM, layout geometry, CSS custom properties, typography, colors, `@keyframes` animations, public client routes, and browser-observed XHR/Fetch/GraphQL/WebSocket API schemas.
+   - **NOT Obtainable From a URL:** Server-side backend code, private databases, secrets, or proprietary business logic — these must be designed cleanly from reconstructed API contracts (`api-contract.openapi.yaml`).
+4. **Clean-Room Rebuild & Redaction:** Strip `Authorization`, `Cookie`, `Set-Cookie`, CSRF tokens, and PII from all reports. Never pirate copyrighted copy, trademarks, or proprietary assets for impersonation.
 
 ## Required Tools
 
-- Browser inspection: **Playwright MCP** or **Chrome DevTools MCP** (fallback: `curl -I` / `python3` HTML inspection for public static pages)
-- Workspace analysis: `read_file`, `run_command (rg)`, `run_command`, `write_file`
+- Rendered Recon CLI: `python3 tools/website_recon.py <url> --render` (uses local headless Chromium when installed, plus stylesheet/token/API-hint parsing)
+- Interactive Browser Inspection: Antigravity `browser` subagent, `chrome-devtools-plugin`, or Playwright MCP
+- Workspace analysis: `read_file`, `run_command`, `write_file`
 
 ## Step-by-Step Methodology
 

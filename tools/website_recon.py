@@ -1,11 +1,13 @@
 #!/usr/bin/env python3
-"""Authorized Website Reconnaissance & Stack Fingerprinting CLI (read-only, secret-safe)."""
+"""Authorized Website Reconnaissance, Rendered DOM & Design-Token Extractor (read-only, secret-safe)."""
 
 from __future__ import annotations
 
 import argparse
 import json
 import re
+import shutil
+import subprocess
 import urllib.error
 import urllib.parse
 import urllib.request
@@ -20,8 +22,15 @@ class _PageInspector(HTMLParser):
         self.metas: dict[str, str] = {}
         self.links: list[dict[str, str]] = []
         self.scripts: list[str] = []
+        self.inline_styles: list[str] = []
+        self.inline_scripts: list[str] = []
         self.json_ld: list[str] = []
+        self.sections: list[str] = []
+        self.svg_count = 0
+        self.image_srcs: list[str] = []
         self._in_json_ld = False
+        self._in_style = False
+        self._in_script = False
         self._buf: list[str] = []
 
     def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
@@ -35,6 +44,9 @@ class _PageInspector(HTMLParser):
                 self.metas[key.lower()] = attr_map["content"]
         elif tag == "link":
             self.links.append({"rel": attr_map.get("rel", ""), "href": attr_map.get("href", "")})
+        elif tag == "style":
+            self._in_style = True
+            self._buf = []
         elif tag == "script":
             src = attr_map.get("src")
             if src:
@@ -42,18 +54,84 @@ class _PageInspector(HTMLParser):
             elif attr_map.get("type") == "application/ld+json":
                 self._in_json_ld = True
                 self._buf = []
+            else:
+                self._in_script = True
+                self._buf = []
+        elif tag in ("header", "nav", "main", "section", "article", "aside", "footer"):
+            ident = attr_map.get("id") or attr_map.get("class", "").split(" ")[0]
+            self.sections.append(f"{tag}#{ident}" if ident else tag)
+        elif tag == "svg":
+            self.svg_count += 1
+        elif tag == "img" and attr_map.get("src"):
+            self.image_srcs.append(attr_map["src"])
 
     def handle_endtag(self, tag: str) -> None:
         if tag == "title" and self._in_title:
             self.title = "".join(self._buf).strip()
             self._in_title = False
+        elif tag == "style" and self._in_style:
+            self.inline_styles.append("".join(self._buf))
+            self._in_style = False
         elif tag == "script" and self._in_json_ld:
             self.json_ld.append("".join(self._buf).strip())
             self._in_json_ld = False
+        elif tag == "script" and self._in_script:
+            self.inline_scripts.append("".join(self._buf))
+            self._in_script = False
 
     def handle_data(self, data: str) -> None:
-        if self._in_title or self._in_json_ld:
+        if self._in_title or self._in_json_ld or self._in_style or self._in_script:
             self._buf.append(data)
+
+
+def _open_url(url: str, timeout: int):
+    parsed = urllib.parse.urlparse(url)
+    req = urllib.request.Request(url, headers={"User-Agent": "Development-Orchestra-Recon/1.1"})
+    if parsed.hostname in ("127.0.0.1", "localhost", "::1"):
+        opener = urllib.request.build_opener(urllib.request.ProxyHandler({}))
+        return opener.open(req, timeout=timeout)
+    return urllib.request.urlopen(req, timeout=timeout)
+
+
+def _render_dom_chromium(url: str, timeout: int) -> str | None:
+    browser = shutil.which("chromium") or shutil.which("google-chrome") or shutil.which("chromium-browser")
+    if not browser:
+        return None
+    try:
+        res = subprocess.run(
+            [browser, "--headless", "--no-sandbox", "--disable-gpu", "--dump-dom", url],
+            capture_output=True,
+            text=True,
+            timeout=max(timeout, 15),
+        )
+        if res.returncode == 0 and res.stdout.strip():
+            return res.stdout[:1024 * 1024]
+    except (subprocess.SubprocessError, OSError):
+        return None
+    return None
+
+
+def _extract_design_tokens(css_blobs: list[str], stylesheets: list[str]) -> dict:
+    combined = "\n".join(css_blobs)
+    css_vars = dict(re.findall(r"(--[a-zA-Z0-9_-]+)\s*:\s*([^;}{]+);", combined)[:60])
+    colors = sorted(set(re.findall(r"#[0-9a-fA-F]{3,8}\b", combined)))[:30]
+    keyframes = sorted(set(re.findall(r"@keyframes\s+([a-zA-Z0-9_-]+)", combined)))
+    fonts = sorted(set(re.findall(r"font-family\s*:\s*([^;}{]+);", combined)))[:15]
+    google_fonts = [href for href in stylesheets if "fonts.googleapis.com" in href or "fonts.bunny.net" in href]
+    return {
+        "css_custom_properties": css_vars,
+        "colors_detected": colors,
+        "keyframes": keyframes,
+        "font_families": fonts,
+        "font_stylesheets": google_fonts,
+    }
+
+
+def _extract_api_hints(blobs: list[str]) -> list[str]:
+    combined = "\n".join(blobs)
+    patterns = re.findall(r"""(?:fetch|axios\.[a-z]+)\(\s*['"`]((?:https?://[^'"`]+|/api/[^'"`]+|/graphql[^'"`]*))['"`]""", combined)
+    ws_urls = re.findall(r"""['"`](wss?://[^'"`\s]+)['"`]""", combined)
+    return sorted(set(patterns + ws_urls))[:30]
 
 
 def detect_stack(html: str, headers: dict[str, str], scripts: list[str]) -> list[str]:
@@ -67,7 +145,7 @@ def detect_stack(html: str, headers: dict[str, str], scripts: list[str]) -> list
         ("Angular", "ng-version" in html),
         ("Astro", "astro-island" in html or "/_astro/" in joined_scripts),
         ("SvelteKit", "__sveltekit" in html or "/_app/immutable/" in joined_scripts),
-        ("Vite", "/@vite/" in joined_scripts or "type=\"module\"" in html),
+        ("Vite", "/@vite/" in joined_scripts or 'type="module"' in html),
         ("Tailwind CSS", bool(re.search(r'class="[^"]*\b(?:flex|grid|px-\d|py-\d|text-\w+-\d{3})\b', html))),
     ]
     for label, matched in checks:
@@ -76,25 +154,31 @@ def detect_stack(html: str, headers: dict[str, str], scripts: list[str]) -> list
     return markers
 
 
-def inspect_url(url: str, timeout: int = 10) -> dict:
-    parsed = urllib.parse.urlparse(url)
-    req = urllib.request.Request(url, headers={"User-Agent": "Development-Orchestra-Recon/1.0"})
-    if parsed.hostname in ("127.0.0.1", "localhost", "::1"):
-        opener = urllib.request.build_opener(urllib.request.ProxyHandler({}))
-        cm = opener.open(req, timeout=timeout)
-    else:
-        cm = urllib.request.urlopen(req, timeout=timeout)
-    with cm as resp:
+def inspect_url(url: str, timeout: int = 10, render: bool = False) -> dict:
+    with _open_url(url, timeout=timeout) as resp:
         raw_headers = {k.lower(): v for k, v in resp.headers.items()}
-        # Redact cookies or auth headers
         for sensitive in ("set-cookie", "authorization", "cookie"):
             if sensitive in raw_headers:
                 raw_headers[sensitive] = "<REDACTED>"
-        body = resp.read(512 * 1024).decode("utf-8", errors="replace")
+        static_html = resp.read(512 * 1024).decode("utf-8", errors="replace")
         status = resp.status
 
+    rendered_dom = _render_dom_chromium(url, timeout) if render else None
+    html_to_parse = rendered_dom or static_html
+
     parser = _PageInspector()
-    parser.feed(body)
+    parser.feed(html_to_parse)
+
+    stylesheets = [l["href"] for l in parser.links if "stylesheet" in l.get("rel", "") and l.get("href")]
+    css_blobs = list(parser.inline_styles)
+    for href in stylesheets[:5]:
+        abs_css = urllib.parse.urljoin(url, href)
+        try:
+            with _open_url(abs_css, timeout=min(timeout, 5)) as css_resp:
+                css_blobs.append(css_resp.read(256 * 1024).decode("utf-8", errors="replace"))
+        except (urllib.error.URLError, OSError):
+            pass
+
     security_headers = {
         h: raw_headers.get(h, "MISSING")
         for h in (
@@ -108,13 +192,19 @@ def inspect_url(url: str, timeout: int = 10) -> dict:
     return {
         "url": url,
         "http_status": status,
+        "render_mode": "headless-chromium" if rendered_dom else "static-html",
         "title": parser.title,
-        "detected_stack": detect_stack(body, raw_headers, parser.scripts),
+        "detected_stack": detect_stack(html_to_parse, raw_headers, parser.scripts),
         "meta": parser.metas,
-        "stylesheets": [l["href"] for l in parser.links if "stylesheet" in l.get("rel", "")],
         "canonical": next((l["href"] for l in parser.links if l.get("rel") == "canonical"), None),
+        "layout_sections": parser.sections[:40],
+        "design_tokens": _extract_design_tokens(css_blobs, stylesheets),
+        "svg_count": parser.svg_count,
+        "images_count": len(parser.image_srcs),
+        "stylesheets": stylesheets[:20],
         "scripts_count": len(parser.scripts),
         "scripts_sample": parser.scripts[:20],
+        "api_hints": _extract_api_hints(parser.inline_scripts + [html_to_parse]),
         "json_ld_count": len(parser.json_ld),
         "security_headers": security_headers,
     }
@@ -124,12 +214,13 @@ def main() -> int:
     parser = argparse.ArgumentParser(description="Inspect an authorized website URL (read-only)")
     parser.add_argument("url", help="Target http(s) URL (must be owned or authorized)")
     parser.add_argument("--timeout", type=int, default=10)
+    parser.add_argument("--render", action="store_true", help="Render JS via local headless Chromium when available")
     args = parser.parse_args()
     if not args.url.startswith(("http://", "https://")):
         print("Error: URL must start with http:// or https://")
         return 2
     try:
-        report = inspect_url(args.url, timeout=args.timeout)
+        report = inspect_url(args.url, timeout=args.timeout, render=args.render)
     except urllib.error.URLError as exc:
         print(json.dumps({"url": args.url, "error": str(exc)}, indent=2))
         return 1

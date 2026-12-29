@@ -137,9 +137,13 @@ def verify_website_recon() -> None:
         '<!doctype html><html><head><title>Local Recon Test</title>'
         '<meta name="description" content="Test site">'
         '<link rel="canonical" href="http://127.0.0.1/test">'
+        '<style>:root { --brand-primary: #38bdf8; } body { font-family: Inter, sans-serif; } @keyframes fadeIn { from { opacity: 0; } }</style>'
         '<script src="/_next/static/chunks/main.js"></script>'
         '<script type="application/ld+json">{"@type":"WebSite"}</script>'
-        '</head><body><div class="flex px-4">Hello</div><script id="__NEXT_DATA__">{}</script></body></html>'
+        '</head><body><header id="top"></header><main><div id="app" class="flex px-4">Hello</div></main>'
+        '<script id="__NEXT_DATA__">{}</script>'
+        '<script>document.getElementById("app").setAttribute("data-rendered","yes"); fetch("/api/v1/items");</script>'
+        '</body></html>'
     ).encode("utf-8")
 
     class Handler(http.server.BaseHTTPRequestHandler):
@@ -159,7 +163,7 @@ def verify_website_recon() -> None:
         t.start()
         try:
             res = subprocess.run(
-                ["python3", str(ROOT / "tools" / "website_recon.py"), f"http://127.0.0.1:{port}/"],
+                ["python3", str(ROOT / "tools" / "website_recon.py"), f"http://127.0.0.1:{port}/", "--render"],
                 capture_output=True,
                 text=True,
                 check=True,
@@ -167,6 +171,9 @@ def verify_website_recon() -> None:
             data = json.loads(res.stdout)
             assert_true(data["title"] == "Local Recon Test", "website_recon title mismatch")
             assert_true("Next.js" in data["detected_stack"], "Next.js marker not detected")
+            assert_true(data["design_tokens"]["css_custom_properties"].get("--brand-primary") == "#38bdf8", "CSS var missing")
+            assert_true("fadeIn" in data["design_tokens"]["keyframes"], "Keyframe missing")
+            assert_true("/api/v1/items" in data["api_hints"], "API hint missing")
             assert_true("secret-cookie-value" not in res.stdout, "Cookie was not redacted!")
         finally:
             httpd.shutdown()
