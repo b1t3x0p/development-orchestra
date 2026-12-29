@@ -191,6 +191,27 @@ def verify_antigravity_plugin_build() -> dict | None:
     return None
 
 
+def verify_multiplatform_exports() -> list[dict]:
+    with tempfile.TemporaryDirectory() as tmp:
+        res = subprocess.run(
+            ["python3", str(ROOT / "scripts" / "build-multiplatform.py"), "--platform", "all", "--target", tmp],
+            capture_output=True,
+            text=True,
+            check=True,
+        )
+        summary = json.loads(res.stdout)
+        assert_true(len(summary) == 6, f"Expected 6 platform exports, found {len(summary)}")
+        for item in summary:
+            assert_true(item["agents"] == 92, f"Platform {item['platform']} agent count != 92")
+        assert_true((Path(tmp) / "claude-code" / ".claude-plugin" / "plugin.json").exists(), "Missing claude-code manifest")
+        assert_true((Path(tmp) / "opencode" / ".opencode" / "agents" / "goal.md").exists(), "Missing opencode goal agent")
+        assert_true((Path(tmp) / "codex" / ".codex" / "agents" / "goal.md").exists(), "Missing codex goal agent")
+        assert_true((Path(tmp) / "cursor" / ".cursor" / "rules" / "development-orchestra.mdc").exists(), "Missing cursor rules")
+        assert_true((Path(tmp) / "gemini-cli" / "gemini-extension.json").exists(), "Missing gemini-cli manifest")
+        assert_true((Path(tmp) / "copilot" / ".github" / "agents" / "goal.agent.md").exists(), "Missing copilot goal agent")
+        return summary
+
+
 def main() -> int:
     agents_n = verify_agents()
     custom_skills_n, total_skills_n = verify_skills_and_registry()
@@ -198,6 +219,7 @@ def main() -> int:
     verify_orchestra_state()
     verify_website_recon()
     plugin_report = verify_antigravity_plugin_build()
+    multi_report = verify_multiplatform_exports()
     print(
         json.dumps(
             {
@@ -207,6 +229,7 @@ def main() -> int:
                 "total_skills_indexed": total_skills_n,
                 "workflows_verified": wf_n,
                 "antigravity_plugin_validate": plugin_report,
+                "multiplatform_exports": multi_report,
             },
             indent=2,
         )
