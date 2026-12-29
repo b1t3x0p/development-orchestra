@@ -175,10 +175,12 @@ def _extract_design_tokens(css_blobs: list[str], stylesheets: list[str]) -> dict
     keyframes = sorted(set(re.findall(r"@keyframes\s+([a-zA-Z0-9_-]+)", combined)))
     fonts = sorted(set(re.findall(r"font-family\s*:\s*([^;}{]+);", combined)))[:20]
     google_fonts = [href for href in stylesheets if "fonts.googleapis.com" in href or "fonts.bunny.net" in href]
+    sticky_count = len(re.findall(r"position\s*:\s*sticky\b", combined))
     return {
         "css_custom_properties": css_vars,
         "colors_detected": colors,
         "keyframes": keyframes,
+        "sticky_rules_count": sticky_count,
         "font_families": fonts,
         "font_stylesheets": google_fonts,
     }

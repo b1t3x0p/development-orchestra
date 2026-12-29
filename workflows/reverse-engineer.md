@@ -20,9 +20,9 @@ Confirm the target URL, HAR capture, codebase, or binary is owned by the user or
 
 1. **`@website-reverse-engineer` Rendered Snapshot:** Run `python3 tools/website_recon.py <url> --render --out .orchestra/website-snapshot` (plus Antigravity `browser` subagent / `chrome-devtools-plugin` for desktop `1440px` + mobile `390px` visual checks) to capture `rendered.html`, `styles/*.css`, `design-tokens.json`, layout sections, headings outline, SVGs/media, and security headers.
 2. **Frontend Replica Mode (`--mode frontend` — No Backend Required):**
-   - `@ui-ux-designer` + `@design-system-engineer` map extracted `design-tokens.json` (palette, typography, spacing, `@keyframes`) and `layout_sections` into clean Tailwind/CSS variables and components.
-   - `@frontend-developer` / `@nextjs-specialist` rebuilds the faithful responsive frontend UI using clean components and local mock JSON data (without needing backend, database, or private APIs).
-   - `@cross-browser-tester` / `browser` subagent verifies desktop + mobile layout parity.
+   - `@ui-ux-designer` + `@motion-designer` + `@design-system-engineer` map extracted `design-tokens.json`, `sticky_rules_count`, and video/screenshot choreography into CSS variables, pinned `100vh` sticky scroll beats, and procedural `<canvas>`/SVG clean-room artwork.
+   - `@frontend-developer` / `@nextjs-specialist` rebuilds the faithful responsive frontend UI (plus damped Three.js camera, triplanar cork/material shaders, and transparent 3D windows when WebGL is used) with local mock data (without needing backend or private APIs).
+   - `@qa-tester` / `@cross-browser-tester` / `browser` subagent verifies 5-viewport responsiveness (`1440px` to `320px`), sticky beat screenshots (`read_file` visual check), WebGL fallback (`html.no-webgl`), and `prefers-reduced-motion`.
 3. **Full Architecture Blueprint Mode (`--mode website`):** `@api-reverse-engineer` also reconstructs observed XHR/Fetch/GraphQL/WebSocket flows (cookies/tokens redacted) into `api-contract.openapi.yaml` and `WEBSITE_RE_REPORT.md` for `@solution-architect`.
 
 ## Mode B — Codebase / Protocol / Binary Reverse Engineering (`--mode codebase|binary`)

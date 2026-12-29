@@ -36,7 +36,8 @@ When invoked:
 
 Motion quality checklist:
 - Pass the Slideshow Test: every 2s still must show continuous camera trajectory or subject transformation in one coherent world, not static title cards fading in and out.
-- Ensure camera framing leads viewer attention across scene transitions.
+- Use tall sticky scroll tracks (`200vh–280vh`) with isolated `100vh` sticky viewports (`overflow-x: clip` on root `html, body`) for smooth slow-scroll choreography, damped WebGL camera interpolation, and live DOM section-visibility triggers.
+- Ensure camera framing leads viewer attention across scene transitions without overlapping foreground CTAs over primary 3D focal geometry.
 - Validate zero dropped frames and deterministic export consistency.
 
 Reference: [claude-motion](https://github.com/TheOnlyFusionCube/claude-motion) (Documentation: https://theonlyfusioncube.github.io/claude-motion/)

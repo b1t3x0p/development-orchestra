@@ -24,7 +24,7 @@ Activate during `/test-application`, `/debug-application`, or any PR/release ver
 2. **Test Pyramid Execution:**
    - **Unit:** Pure domain logic, edge cases, error paths (`vitest`, `jest`, `pytest`, `go test`).
    - **Integration:** Real DB transactions, API status codes, auth rejection (`401`/`403`), webhook signature failures.
-   - **E2E (Playwright):** Critical user journeys using accessible locators (`getByRole`, `getByLabel`), checking console errors = 0 and failed 5xx network requests = 0.
+   - **E2E (Playwright):** Critical user journeys using accessible locators (`getByRole`, `getByLabel`), zero console/page errors, zero failed 5xx requests, horizontal overflow `<= 1px` across `1440px`, `1280px`, `768px`, `390px`, and `320px`, plus explicit mid-track sticky scroll checkpoints (`offsetTop + height * ratio`), `prefers-reduced-motion: reduce`, WebGL-disabled (`html.no-webgl`) fallback verification, and direct visual inspection of captured PNG screenshots.
 3. **Bug Reproduction -> Regression Lock:** On failure, capture minimal reproducer, fix root cause, and keep the regression test permanently.
 4. **Empirical Reporting:** Record exact command, pass/fail/skip counts, and failure traces.
 

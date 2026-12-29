@@ -62,10 +62,14 @@ Activate when the user or `@orchestrator` requests:
    - Identify WebSocket URLs, framing format (JSON, Socket.IO, GraphQL-WS), and heartbeat/event types.
 2. Redact all credentials/tokens and emit a draft `api-contract.openapi.yaml`.
 
-### Phase 5 — Zero-Omission Fidelity & Visual Parity Verification
+### Phase 5 — Zero-Omission Fidelity, 3D Scrollytelling & Visual Parity Verification
 1. Produce a Mermaid architecture & data-flow diagram (`flowchart LR` + `sequenceDiagram` for auth/checkout/core flows).
-2. Build a **Section & Interaction Parity Matrix**: every section, sub-element, badge, counter, carousel slide, modal, form validation state, and 3D/canvas scene prop observed on the reference MUST have a matching entry in the local build — never drop sections or hide 3D scenes behind opaque cards.
-3. Capture side-by-side screenshots across Desktop (`1440px`), Tablet (`768px`), and Mobile (`390px`) of Hero, Middle interactive sections, 3D showcases, and Footer, fix any layout/texture/UV/overlap discrepancies, and re-verify before sign-off.
+2. **Scroll Choreography & Sticky Beat Mapping:** If the reference site uses pinned/scrollytelling transitions (or video walkthrough evidence), map every vertical beat threshold (`0% -> 45% -> 100%`) to tall `.sticky-track` wrappers (`200vh–280vh`) with `height: 100vh; overflow: hidden` pinned `.sticky-viewport` inner stages (`height: auto` on `< 768px` mobile; always `overflow-x: clip` — never `overflow: hidden` — on `html, body`).
+3. **3D / WebGL Studio Fidelity (When Three.js / WebGL Is Present):**
+   - Drive 3D stages from live DOM section offsets (`getBoundingClientRect`) and damped camera interpolation rather than fragile hardcoded page fractions.
+   - Use triplanar / cylindrical UVs on curved bevel walls (`|normal.y| < 0.55`) to prevent radial texture stretching, compute physical rotation/flip clearance offsets above floor geometry, keep interactive DOM regions (`#testimonies`, `#sustainability`, `#footer`) transparent over WebGL, and gate solid backdrops strictly behind `html.no-webgl` (never nulling 2D `<canvas>` HUDs).
+4. **Section & Interaction Parity Matrix + Clean-Room Visuals:** Every section, badge, counter, carousel slide, modal, form validation state, and studio prop observed on the reference MUST be implemented; replace proprietary photos/videos with original procedural `<canvas>` or SVG artwork (`posters.ts` pattern) rather than plain text boxes or hotlinks.
+5. **Screenshot Comparison Loop:** Capture desktop (`1440x900`) and mobile (`390x844`) Playwright screenshots of Hero, sticky mid-beats, 3D close-ups, interactive controls, and Footer, inspect every image with `read_file`, fix any overlap, clipping, or UV defect, and re-verify before sign-off.
 
 ## Example Usage
 

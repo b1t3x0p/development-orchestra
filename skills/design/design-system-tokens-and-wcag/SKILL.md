@@ -28,7 +28,8 @@ Activate when creating a new design system, auditing contrast/keyboard navigatio
    - Visible `:focus-visible` outlines (`>= 2px` high-contrast ring).
    - Interactive targets `>= 44x44px` on touch viewports.
    - Native `<button>`, `<a>`, `<dialog>`, `<label>` elements before ARIA attributes.
-4. **Reduced Motion:** Wrap non-essential transitions in `@media (prefers-reduced-motion: reduce)`.
+4. **Reduced Motion:** Wrap non-essential transitions and orbital/ring keyframe animations in `@media (prefers-reduced-motion: reduce)`.
+5. **Scrollytelling Framing & Procedural Visuals:** Over live WebGL/video stages, preserve readable contrast via subtle vignette gradients or pill badges (`backdrop-filter: blur`), keep 3D focal objects unobstructed below/between frameless typography, and render original procedural `<canvas>` or SVG illustrations where photorealistic assets are restricted.
 
 ## Example & Output Expectations
 

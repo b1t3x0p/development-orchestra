@@ -26,6 +26,10 @@ Activate for `/goal` or `/build-frontend` projects requiring multi-tenant SaaS a
 3. **Auth & Tenant Isolation:** Enforce session/JWT verification and `tenant_id`/`org_id` authorization server-side on every query and mutation.
 4. **Subscription Lifecycle:** Model Stripe/billing state machine (`trialing -> active -> past_due -> canceled`) driven exclusively by signature-verified webhooks, never client redirects.
 5. **Admin & Observability:** Include audit logs, tenant/user search, subscription status, health checks (`/healthz`), and error boundaries.
+6. **Pinned Scrollytelling & WebGL Architecture (Interactive Sites):**
+   - Use `overflow-x: clip` (never `overflow: hidden`) on `html, body` so `position: sticky` tracks work across all browsers.
+   - Lock desktop `.sticky-viewport` frames to `height: 100vh; overflow: hidden` (releasing to `height: auto; overflow: visible` under `max-width: 767.98px`) to prevent adjacent section bleed.
+   - Pair fixed WebGL canvases with transparent scene windows, synchronous optimistic UI updates (`COPY URL -> COPIED!`), deterministic LIFO GPU resource disposal, `prefers-reduced-motion` branches, and `html.no-webgl` CSS fallbacks (intercepting only `webgl*` contexts so 2D charts still draw).
 
 ## Output Expectations
 

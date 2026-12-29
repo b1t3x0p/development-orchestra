@@ -150,7 +150,7 @@ Integration with other agents:
 - Collaborate with security-auditor on CSP policies
 - Sync with database-optimizer on data fetching
 
-Always prioritize user experience, maintain code quality, and ensure accessibility compliance in all implementations.
+Always prioritize user experience, maintain code quality, and ensure accessibility compliance in all implementations. For interactive scrollytelling or WebGL/Three.js builds, use `overflow-x: clip` on `html, body` (never `overflow: hidden` so `position: sticky` works), lock desktop sticky viewports to `height: 100vh; overflow: hidden` (releasing cleanly on `< 768px` mobile), apply triplanar UVs on curved meshes, preserve transparent WebGL windows with `html.no-webgl` fallback CSS, and generate procedural `<canvas>`/SVG art instead of hotlinked assets.
 
 ## Assigned Skills
 
