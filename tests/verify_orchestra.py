@@ -212,6 +212,28 @@ def verify_multiplatform_exports() -> list[dict]:
         return summary
 
 
+def verify_release_zips() -> list[str]:
+    with tempfile.TemporaryDirectory() as tmp:
+        res = subprocess.run(
+            ["python3", str(ROOT / "scripts" / "build-release-zips.py"), "--out", tmp],
+            capture_output=True,
+            text=True,
+            check=True,
+        )
+        zips = sorted(p.name for p in Path(tmp).glob("*.zip"))
+        assert_true(len(zips) == 7, f"Expected 7 platform zip bundles, found {len(zips)}: {zips}")
+        # Smoke-test root install.sh against a temp target
+        target = Path(tmp) / "smoke-opencode"
+        subprocess.run(
+            ["bash", str(ROOT / "install.sh"), "--platform", "opencode", "--target", str(target)],
+            capture_output=True,
+            text=True,
+            check=True,
+        )
+        assert_true((target / ".opencode" / "agents" / "goal.md").exists(), "install.sh smoke test failed")
+        return zips
+
+
 def main() -> int:
     agents_n = verify_agents()
     custom_skills_n, total_skills_n = verify_skills_and_registry()
@@ -220,6 +242,7 @@ def main() -> int:
     verify_website_recon()
     plugin_report = verify_antigravity_plugin_build()
     multi_report = verify_multiplatform_exports()
+    zip_names = verify_release_zips()
     print(
         json.dumps(
             {
@@ -230,6 +253,7 @@ def main() -> int:
                 "workflows_verified": wf_n,
                 "antigravity_plugin_validate": plugin_report,
                 "multiplatform_exports": multi_report,
+                "release_zips_verified": zip_names,
             },
             indent=2,
         )
