@@ -58,6 +58,28 @@
       "build_command": "npm run build"
     },
     {
+      "id": "webgl-bento-globe",
+      "name": "WebGL 3D Orbital Globe + Glass Bento Grid (Vite + Three.js)",
+      "category": "3d-web",
+      "stack": ["Vite 6", "Three.js", "CSS Bento Grid", "TypeScript"],
+      "description": "Interactive wireframe/dotted 3D globe with regional coordinate camera tweening embedded in a glass Bento Grid (Webflow/Awwwards clean-room pattern) and html.no-webgl fallback.",
+      "recommended_for": ["SaaS infrastructure platforms", "edge/cloud telemetry sites", "spatial dashboards"],
+      "entry": "src/main.ts",
+      "dev_command": "npm run dev",
+      "build_command": "npm run build"
+    },
+    {
+      "id": "webgl-creative-agency",
+      "name": "Creative Studio Split Hero + GLSL Displaced Orb (Vite + Three.js)",
+      "category": "3d-web",
+      "stack": ["Vite 6", "Three.js", "GLSL Fresnel/Displacement", "TypeScript"],
+      "description": "Split editorial agency layout with an iridescent noise-displaced 3D orb synced to case-study hover accents, reduced-motion guard, and html.no-webgl fallback.",
+      "recommended_for": ["ThemeForest-style creative studios", "brand design houses", "product flagship teasers"],
+      "entry": "src/main.ts",
+      "dev_command": "npm run dev",
+      "build_command": "npm run build"
+    },
+    {
       "id": "saas-nextjs-app",
       "name": "Full-Stack SaaS Starter (Next.js App Router + Tailwind)",
       "category": "saas",

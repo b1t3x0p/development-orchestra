@@ -1,5 +1,13 @@
 # Changelog
 
+## [1.3.2] - 2026-12-29
+
+### Added
+- **2 Additional WebGL Starter Templates (now 10 total in `templates/CATALOG.json`)**:
+  - `webgl-bento-globe`: Interactive Three.js wireframe 3D globe with regional camera tweening inside a CSS Bento Grid (Webflow/Awwwards pattern).
+  - `webgl-creative-agency`: Split editorial studio hero with GLSL noise-displaced iridescent orb and case-study index rows.
+- Updated `3d-webgl-scrollytelling/SKILL.md`, `@threejs-specialist`, `@astro-specialist`, and `/build-frontend` workflow to reference the 10-template scaffolder catalog directly.
+
 ## [1.3.1] - 2026-12-29
 
 ### Added

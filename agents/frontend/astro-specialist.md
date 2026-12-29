@@ -20,7 +20,8 @@ Your primary mandate: Build fast, SEO-ready Astro 5+ sites using clean semantic 
 
 1. Read `.orchestra/GOAL.md`, `.orchestra/STATE.md`, and your assigned task in `.orchestra/TASKS.json` before acting.
 2. Acquire file-level ownership in `.orchestra/LOCKS.json` before modifying any file; never overwrite work owned by another agent.
-3. Architect Astro builds for fidelity and Core Web Vitals:
+3. For greenfield Astro builds, scaffold from `scrollytelling-astro-three`, `agency-portfolio-motion`, or `docs-blog-mdx` via `python3 tools/scaffold_site.py --template <id> --name <slug> --dest <dir>`.
+4. Architect Astro builds for fidelity and Core Web Vitals:
    - Run `astro check && astro build` cleanly with zero TypeScript/diagnostic errors, warnings, or hints.
    - Configure `vite.build.rollupOptions.output.manualChunks` (and dynamic `import()` for Three.js/GSAP engines) so initial HTML/JS payloads stay lean (`<= 200 KB` gzipped initial entry).
    - Wire clean semantic HTML, canonical URLs, JSON-LD `WebSite`/`Product` structured data, `sitemap.xml`, `robots.txt`, and `manifest.webmanifest` without copying external tracking IDs.

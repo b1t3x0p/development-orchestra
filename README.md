@@ -107,6 +107,8 @@ Jump-start new 3D websites, configurators, SaaS apps, studio portfolios, and doc
 | `webgl-shader-backdrop` | Vite + WebGL/GLSL + `<shader-backdrop>` | Fullscreen pointer-reactive GLSL ambient backgrounds (MIT `learosema/webgl-templates`) |
 | `webgl-fluid-gallery` | Vite + Three.js + Custom GLSL | Kinetic scroll-inertia & hover ripple lookbooks / portfolio grids |
 | `webgl-particle-hero` | Vite + Three.js + GLSL `Points` | 4,000-particle GPU morphing hero with floating HUD switcher |
+| `webgl-bento-globe` | Vite + Three.js + CSS Bento Grid | Interactive 3D orbital globe inside a responsive glass Bento Grid (Webflow/Awwwards pattern) |
+| `webgl-creative-agency` | Vite + Three.js + GLSL Displacement | Split creative studio hero with iridescent orb & case-study index |
 | `saas-nextjs-app` | Next.js 15 + React 19 + Tailwind v4 | Full-stack SaaS landing, pricing toggle, dashboard & `/api/health` |
 | `agency-portfolio-motion` | Astro 5 + Tailwind v4 + IO Motion | Editorial dark-mode studio/agency portfolio sites |
 | `docs-blog-mdx` | Astro 5 Content Collections | Zero-JS documentation portals, changelogs & technical blogs |
@@ -115,13 +117,13 @@ Jump-start new 3D websites, configurators, SaaS apps, studio portfolios, and doc
 python3 tools/scaffold_site.py --list
 python3 tools/scaffold_site.py --template scrollytelling-astro-three --name my-3d-site --dest ./my-3d-site
 # Or via the npm package CLI:
-development-orchestra scaffold -t webgl-particle-hero -n spatial-site -d ./spatial-site
+development-orchestra scaffold -t webgl-bento-globe -n spatial-cloud -d ./spatial-cloud
 ```
 
 ### 4. Local Utilities & Verification
 ```bash
 python3 tools/skill_registry.py reverse          # Search 57 indexed custom + OSS skills
-python3 tools/scaffold_site.py --list            # List 8 starter site templates
+python3 tools/scaffold_site.py --list            # List 10 starter site templates
 python3 tools/orchestra_state.py validate        # Validate .orchestra/ DAG, locks & evidence
 python3 tools/website_recon.py <url> --render --scroll-frames 20 --inspect-webgl
 python3 tools/video_storyboard.py <video.mp4>    # Scene-change beat storyboard (ffmpeg)

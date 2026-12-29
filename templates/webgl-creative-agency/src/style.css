@@ -1,0 +1,70 @@
+:root {
+  color-scheme: dark;
+  font-family: Inter, system-ui, sans-serif;
+  background: #0a090c;
+  color: #f5f3f0;
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; }
+
+.page { max-width: 1180px; margin: 0 auto; padding: 3rem 1.5rem 5rem; }
+
+.split-hero {
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  align-items: center;
+  gap: 2.5rem;
+  min-height: 74vh;
+}
+
+.eyebrow { margin: 0; font-size: 0.75rem; letter-spacing: 0.22em; text-transform: uppercase; color: #fb7185; }
+h1 { margin: 0.65rem 0 1rem; font-size: clamp(2.4rem, 5.2vw, 4.4rem); line-height: 1; }
+.lead { margin: 0 0 1.8rem; max-width: 48ch; color: #a8a29e; line-height: 1.65; }
+
+.cta {
+  display: inline-block;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  padding: 0.8rem 1.5rem;
+  color: #f5f3f0;
+  text-decoration: none;
+  font-size: 0.9rem;
+}
+
+.stage-wrap { position: relative; aspect-ratio: 1; max-height: 520px; width: 100%; }
+#agency-orb { display: block; width: 100%; height: 100%; }
+.orb-fallback {
+  display: none;
+  position: absolute;
+  inset: 12%;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #fb7185, #7c3aed 55%, #18181b 85%);
+  filter: blur(2px);
+}
+html.no-webgl .orb-fallback { display: block; }
+
+.works { margin-top: 3rem; border-top: 1px solid rgba(255, 255, 255, 0.12); }
+.work-row {
+  width: 100%;
+  display: grid;
+  grid-template-columns: 4rem 1fr auto;
+  align-items: center;
+  text-align: left;
+  gap: 1rem;
+  background: transparent;
+  border: 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+  color: inherit;
+  padding: 1.4rem 0.5rem;
+  cursor: pointer;
+  transition: color 0.2s ease, padding-left 0.2s ease;
+}
+.work-row:hover, .work-row.active { color: #fb7185; padding-left: 1rem; }
+.work-row strong { font-size: 1.3rem; font-weight: 500; }
+
+@media (max-width: 860px) {
+  .split-hero { grid-template-columns: 1fr; min-height: auto; }
+  .work-row { grid-template-columns: 2.5rem 1fr; }
+  .work-row span:last-child { display: none; }
+}

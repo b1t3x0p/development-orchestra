@@ -253,7 +253,7 @@ def verify_har_tokens_mcp_and_version() -> str:
     # Verify starter templates catalog and scaffold_site.py across every template
     catalog = json.loads((ROOT / "templates" / "CATALOG.json").read_text(encoding="utf-8"))
     template_ids = [t["id"] for t in catalog.get("templates", [])]
-    assert_true(len(template_ids) == 8, f"Expected 8 site templates in CATALOG.json, found {len(template_ids)}")
+    assert_true(len(template_ids) == 10, f"Expected 10 site templates in CATALOG.json, found {len(template_ids)}")
     with tempfile.TemporaryDirectory() as scf_tmp:
         for tid in template_ids:
             dest = Path(scf_tmp) / tid

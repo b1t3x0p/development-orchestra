@@ -20,7 +20,18 @@ Activate when building or reconstructing:
 
 ## Tool Requirements
 
-- `read_file`, `write_file`, `edit_file`, `run_command` (Vite/Astro build + Playwright visual capture), `tools/visual_diff.py`
+- `read_file`, `write_file`, `edit_file`, `run_command` (Vite/Astro build + Playwright visual capture), `tools/visual_diff.py`, `tools/scaffold_site.py`
+
+## Starter Templates (`templates/CATALOG.json`)
+
+Bootstrap greenfield 3D sites immediately with `python3 tools/scaffold_site.py --template <id> --name <slug> --dest <dir>` (also exposed via the `site_scaffold` MCP tool):
+- `scrollytelling-astro-three`: Sticky `.sticky-track` showcase (`Astro 5 + Three.js + Tailwind v4`) with `manualChunks`, `ScrollTrackController`, and `html.no-webgl`.
+- `3d-product-configurator`: Interactive `OrbitControls` + `RoomEnvironment` PBR configurator with finish swatches and camera presets.
+- `webgl-shader-backdrop`: Zero-dependency `<shader-backdrop>` Web Component with pointer/DPR uniforms (MIT `learosema/webgl-templates`).
+- `webgl-fluid-gallery`: Scroll-inertia & cursor-ripple GLSL plane distortion grid.
+- `webgl-particle-hero`: 4,000-particle GPU morphing field (`Sphere -> Torus -> Helix`) with glass HUD.
+- `webgl-bento-globe`: Interactive 3D orbital globe embedded inside a responsive glass Bento Grid.
+- `webgl-creative-agency`: Split editorial studio landing with GLSL Fresnel-displaced hero orb and interactive case rows.
 
 ## Step-by-Step Architecture & Standards
 

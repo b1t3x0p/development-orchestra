@@ -1,4 +1,6 @@
 ---
+import '../styles/tokens.css';
+
 interface Props {
   title?: string;
   description?: string;
@@ -8,7 +10,6 @@ const {
   title = '{{PROJECT_TITLE}}',
   description = 'Interactive 3D WebGL scrollytelling experience built with Astro and Three.js.',
 } = Astro.props;
-import '../styles/tokens.css';
 ---
 
 <!doctype html>

@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{{PROJECT_TITLE}} — Creative WebGL Studio</title>
+  </head>
+  <body>
+    <main class="page">
+      <section class="split-hero">
+        <div class="copy">
+          <p class="eyebrow">Creative Digital Direction</p>
+          <h1>{{PROJECT_TITLE}}</h1>
+          <p class="lead">
+            Split editorial hero pairing minimal typography with an iridescent cursor-reactive GLSL displaced sphere and interactive case index.
+          </p>
+          <a href="#works" class="cta">Explore Selected Works</a>
+        </div>
+        <div class="stage-wrap">
+          <canvas id="agency-orb" aria-label="Interactive displaced WebGL sculpture"></canvas>
+          <div class="orb-fallback" aria-hidden="true"></div>
+        </div>
+      </section>
+
+      <section id="works" class="works" aria-label="Selected Case Index">
+        <button type="button" class="work-row active" data-accent="0.15">
+          <span>01</span>
+          <strong>Helios Spatial OS</strong>
+          <span>Brand System & WebGL</span>
+        </button>
+        <button type="button" class="work-row" data-accent="0.48">
+          <span>02</span>
+          <strong>Lumen Acoustics</strong>
+          <span>3D Product Stage</span>
+        </button>
+        <button type="button" class="work-row" data-accent="0.82">
+          <span>03</span>
+          <strong>Nordic Carbon Lab</strong>
+          <span>Editorial Scrollytelling</span>
+        </button>
+      </section>
+    </main>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

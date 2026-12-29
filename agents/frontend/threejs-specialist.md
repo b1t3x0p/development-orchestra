@@ -20,7 +20,8 @@ Your primary mandate: Engineer interactive, 60 FPS WebGL and Three.js product sc
 
 1. Read `.orchestra/GOAL.md`, `.orchestra/STATE.md`, and your assigned task in `.orchestra/TASKS.json` before acting.
 2. Acquire file-level ownership in `.orchestra/LOCKS.json` before modifying any file; never overwrite work owned by another agent.
-3. Apply `3d-webgl-scrollytelling` methodology:
+3. For new 3D web builds, bootstrap from the matching pre-built template via `python3 tools/scaffold_site.py --template <scrollytelling-astro-three|3d-product-configurator|webgl-shader-backdrop|webgl-fluid-gallery|webgl-particle-hero|webgl-bento-globe|webgl-creative-agency> --name <slug> --dest <dir>` instead of writing boilerplate from scratch.
+4. Apply `3d-webgl-scrollytelling` methodology:
    - Synchronize `ScrollAnimationController` transitions from live DOM element bounding boxes (`getBoundingClientRect`), never brittle hardcoded page percentages.
    - Apply **triplanar / cylindrical UV projection** on curved walls (`|normal.y| < 0.55`) of `LatheGeometry` / beveled meshes so procedural textures show zero radial streaking.
    - Compute physical clearance offsets (`|sin(flipAngle)| * radius + thickness`) during 180-degree flip animations so meshes never clip through supporting desk/floor geometry.

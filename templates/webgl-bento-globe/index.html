@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{{PROJECT_TITLE}} — 3D Globe & Bento Telemetry</title>
+  </head>
+  <body>
+    <main class="shell">
+      <header class="top">
+        <p class="eyebrow">Global Edge Infrastructure</p>
+        <h1>{{PROJECT_TITLE}}</h1>
+        <p class="lead">Interactive 3D orbital globe embedded inside a responsive CSS Bento Grid with live region focusing.</p>
+      </header>
+
+      <section class="bento" aria-label="Platform capabilities and global footprint">
+        <article class="card card-globe">
+          <canvas id="globe-canvas" aria-label="Interactive 3D global edge network"></canvas>
+          <div class="globe-fallback" aria-hidden="true"></div>
+          <div class="globe-overlay">
+            <span class="pill">Live Topology</span>
+            <div class="regions" role="group" aria-label="Focus global region">
+              <button type="button" class="region-btn active" data-lat="37.7" data-lon="-122.4">Americas</button>
+              <button type="button" class="region-btn" data-lat="50.1" data-lon="8.6">Europe</button>
+              <button type="button" class="region-btn" data-lat="35.6" data-lon="139.7">Asia-Pacific</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card stat">
+          <span class="kicker">P99 Edge Latency</span>
+          <strong>18 ms</strong>
+          <p>Routed dynamically across 42 regional PoPs.</p>
+        </article>
+
+        <article class="card stat">
+          <span class="kicker">Zero-Copy Streams</span>
+          <strong>99.99%</strong>
+          <p>Deterministic failover across multi-region clusters.</p>
+        </article>
+
+        <article class="card wide">
+          <span class="kicker">Clean-Room Fallbacks</span>
+          <h2>Graceful Canvas & Reduced Motion</h2>
+          <p>Automatically switches to an accessible CSS radial globe backdrop if WebGL2/WebGL1 is unavailable or reduced motion is requested.</p>
+        </article>
+      </section>
+    </main>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
