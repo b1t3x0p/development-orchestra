@@ -6,6 +6,7 @@ REPO_ROOT="$(cd "$SCRIPT_DIR/../.." && pwd)"
 GEMINI_CONFIG="${GEMINI_CONFIG_DIR:-$HOME/.gemini/config}"
 MODE="global"
 TARGET_PROJECT=""
+WITH_AGENT_PLUGINS="true"
 
 while [[ $# -gt 0 ]]; do
   case "$1" in
@@ -18,8 +19,12 @@ while [[ $# -gt 0 ]]; do
       MODE="global"
       shift
       ;;
+    --no-agent-plugins)
+      WITH_AGENT_PLUGINS="false"
+      shift
+      ;;
     -h|--help)
-      echo "Usage: $0 [--global | --project <dir>]"
+      echo "Usage: $0 [--global | --project <dir>] [--no-agent-plugins]"
       exit 0
       ;;
     *)
@@ -30,7 +35,11 @@ while [[ $# -gt 0 ]]; do
 done
 
 PLUGIN_BUILD_DIR="$REPO_ROOT/dist/antigravity-plugin"
+AGENT_PLUGINS_DIR="$REPO_ROOT/dist/agent-plugins"
 python3 "$REPO_ROOT/scripts/build-antigravity-plugin.py" --out "$PLUGIN_BUILD_DIR"
+if [[ "$WITH_AGENT_PLUGINS" == "true" ]]; then
+  python3 "$REPO_ROOT/scripts/build-agent-plugins.py" --out "$AGENT_PLUGINS_DIR"
+fi
 
 if command -v agy >/dev/null 2>&1; then
   echo "[verify] Running agy plugin validate --strict..."
@@ -47,6 +56,13 @@ if [[ "$MODE" == "project" ]]; then
            "$TARGET_PROJECT/.agents/workflows" \
            "$TARGET_PROJECT/.agents/agents"
   cp -a "$PLUGIN_BUILD_DIR/." "$TARGET_PROJECT/.agents/plugins/development-orchestra/"
+  if [[ "$WITH_AGENT_PLUGINS" == "true" ]]; then
+    for ap in "$AGENT_PLUGINS_DIR"/*; do
+      ap_name="$(basename "$ap")"
+      rm -rf "$TARGET_PROJECT/.agents/plugins/$ap_name"
+      cp -a "$ap" "$TARGET_PROJECT/.agents/plugins/$ap_name"
+    done
+  fi
   cp -a "$REPO_ROOT/workflows/." "$TARGET_PROJECT/.agents/workflows/"
   cp -a "$PLUGIN_BUILD_DIR/agents/." "$TARGET_PROJECT/.agents/agents/"
   echo "[installed] Project-local Development Orchestra installed to $TARGET_PROJECT/.agents/"
@@ -67,6 +83,14 @@ echo "[backup] Existing Antigravity configuration backed up to $BACKUP_DIR"
 mkdir -p "$GEMINI_CONFIG/plugins/development-orchestra" "$GEMINI_CONFIG/agents"
 rm -rf "$GEMINI_CONFIG/plugins/development-orchestra"
 cp -a "$PLUGIN_BUILD_DIR" "$GEMINI_CONFIG/plugins/development-orchestra"
+if [[ "$WITH_AGENT_PLUGINS" == "true" ]]; then
+  for ap in "$AGENT_PLUGINS_DIR"/*; do
+    ap_name="$(basename "$ap")"
+    rm -rf "$GEMINI_CONFIG/plugins/$ap_name"
+    cp -a "$ap" "$GEMINI_CONFIG/plugins/$ap_name"
+  done
+  echo "[installed] 92 standalone per-agent plugins installed in $GEMINI_CONFIG/plugins/"
+fi
 
 # Register specialist agents in ~/.gemini/config/agents/ (preserving unrelated agents)
 cp -a "$PLUGIN_BUILD_DIR/agents/." "$GEMINI_CONFIG/agents/"
