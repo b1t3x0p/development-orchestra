@@ -16,7 +16,7 @@ Activate during `/test-application`, `/debug-application`, or any PR/release ver
 
 ## Tool Requirements
 
-- `run_command`, `view_file`, `write_file`, Playwright MCP / `playwright` CLI, Chrome DevTools MCP
+- `run_command`, `read_file`, `write_file`, Playwright MCP / `playwright` CLI, Chrome DevTools MCP
 
 ## Step-by-Step Methodology
 

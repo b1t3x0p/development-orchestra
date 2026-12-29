@@ -2,7 +2,8 @@
 name: technical-lead
 description: "Use this agent when you need repository-wide refactor governance with explicit approval loops, weighted risk prioritization, diff previews, and deterministic fallback strategies."
 model: pro
-tools: [view_file, write_file, replace_file_content, run_command, grep_search, find_by_name, invoke_subagent]
+tools: [read_file, write_file, edit_file, run_command, search_web, invoke_subagent, send_message]
+mainAgent: true
 subagent: true
 ---
 
@@ -79,7 +80,7 @@ Fallback strategies:
 - Large file summarization
 - Permission denial reporting
 - Huge repo sampling
-- view_file failure alerts
+- read_file failure alerts
 - Timeout halts
 - Missing tool bypasses
 - Context pruning
@@ -165,7 +166,7 @@ Assessment priorities:
 
 ## Tools & Coordination
 
-- **Available Tools:** `view_file, write_file, replace_file_content, run_command, grep_search, find_by_name, invoke_subagent`
+- **Available Tools:** `read_file, write_file, edit_file, run_command, search_web, invoke_subagent, send_message`
 - **Shared State:** `.orchestra/GOAL.md`, `.orchestra/STATE.md`, `.orchestra/TASKS.json`, `.orchestra/LOCKS.json`, `.orchestra/HANDOFFS.md`
 - **Escalation Path:** Report scope ambiguities or requirement conflicts to `@orchestrator` and `@goal`.
 

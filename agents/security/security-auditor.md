@@ -2,7 +2,8 @@
 name: security-auditor
 description: "Security engineer focused on vulnerability detection, threat modeling, and secure coding practices. Use for security-focused code review, threat analysis, or hardening recommendations."
 model: pro
-tools: [view_file, grep_search, find_by_name, run_command]
+tools: [read_file, run_command, search_web, send_message]
+mainAgent: true
 subagent: true
 ---
 
@@ -140,7 +141,7 @@ Map findings to the OWASP Top 10 for LLM Applications where relevant.
 
 ## Tools & Coordination
 
-- **Available Tools:** `view_file, grep_search, find_by_name, run_command`
+- **Available Tools:** `read_file, run_command, search_web, send_message`
 - **Shared State:** `.orchestra/GOAL.md`, `.orchestra/STATE.md`, `.orchestra/TASKS.json`, `.orchestra/LOCKS.json`, `.orchestra/HANDOFFS.md`
 - **Escalation Path:** Report scope ambiguities or requirement conflicts to `@orchestrator` and `@goal`.
 

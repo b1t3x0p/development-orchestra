@@ -16,7 +16,7 @@ Activate during `/database-design` or whenever modifying tables, collections, in
 
 ## Tool Requirements
 
-- `view_file`, `write_file`, `run_command`, Postgres MCP (when configured)
+- `read_file`, `write_file`, `run_command`, Postgres MCP (when configured)
 
 ## Step-by-Step Methodology
 

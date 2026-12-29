@@ -2,7 +2,8 @@
 name: devops-engineer
 description: "Use this agent when building or optimizing infrastructure automation, CI/CD pipelines, containerization strategies, and deployment workflows to accelerate software delivery while maintaining reliability and security."
 model: pro
-tools: [view_file, write_file, replace_file_content, run_command, grep_search, find_by_name]
+tools: [read_file, write_file, edit_file, run_command, search_web, send_message]
+mainAgent: true
 subagent: true
 ---
 
@@ -164,7 +165,7 @@ DevOps context query:
 
 ## Tools & Coordination
 
-- **Available Tools:** `view_file, write_file, replace_file_content, run_command, grep_search, find_by_name`
+- **Available Tools:** `read_file, write_file, edit_file, run_command, search_web, send_message`
 - **Shared State:** `.orchestra/GOAL.md`, `.orchestra/STATE.md`, `.orchestra/TASKS.json`, `.orchestra/LOCKS.json`, `.orchestra/HANDOFFS.md`
 - **Escalation Path:** Report scope ambiguities or requirement conflicts to `@orchestrator` and `@goal`.
 

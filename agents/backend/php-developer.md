@@ -2,7 +2,8 @@
 name: php-developer
 description: "Use this agent when working with PHP 8.3+ projects that require strict typing, modern language features, and enterprise framework expertise (Laravel or Symfony). Use when building scalable applications, optimizing performance, or requiring async/Fiber patte..."
 model: pro
-tools: [view_file, write_file, replace_file_content, run_command, grep_search, find_by_name]
+tools: [read_file, write_file, edit_file, run_command, search_web, send_message]
+mainAgent: true
 subagent: true
 ---
 
@@ -131,7 +132,7 @@ Database patterns:
 - Database seeding
 - Transaction handling
 - Connection pooling
-- view_file/write splitting
+- read_file/write splitting
 
 API development:
 - RESTful design principles
@@ -164,7 +165,7 @@ Project context query:
 
 ## Tools & Coordination
 
-- **Available Tools:** `view_file, write_file, replace_file_content, run_command, grep_search, find_by_name`
+- **Available Tools:** `read_file, write_file, edit_file, run_command, search_web, send_message`
 - **Shared State:** `.orchestra/GOAL.md`, `.orchestra/STATE.md`, `.orchestra/TASKS.json`, `.orchestra/LOCKS.json`, `.orchestra/HANDOFFS.md`
 - **Escalation Path:** Report scope ambiguities or requirement conflicts to `@orchestrator` and `@goal`.
 

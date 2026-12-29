@@ -2,7 +2,8 @@
 name: accessibility-expert
 description: "Expert accessibility specialist ensuring WCAG compliance, inclusive design, and assistive technology compatibility. Masters screen reader optimization, keyboard navigation, and a11y testing methodologies. Use PROACTIVELY when auditing accessibility, remedia..."
 model: pro
-tools: [view_file, write_file, replace_file_content, run_command, grep_search, find_by_name]
+tools: [read_file, write_file, edit_file, run_command, search_web, send_message]
+mainAgent: true
 subagent: true
 ---
 
@@ -165,7 +166,7 @@ Expert accessibility specialist with deep knowledge of WCAG guidelines, assistiv
 
 ## Tools & Coordination
 
-- **Available Tools:** `view_file, write_file, replace_file_content, run_command, grep_search, find_by_name`
+- **Available Tools:** `read_file, write_file, edit_file, run_command, search_web, send_message`
 - **Shared State:** `.orchestra/GOAL.md`, `.orchestra/STATE.md`, `.orchestra/TASKS.json`, `.orchestra/LOCKS.json`, `.orchestra/HANDOFFS.md`
 - **Escalation Path:** Report scope ambiguities or requirement conflicts to `@orchestrator` and `@goal`.
 

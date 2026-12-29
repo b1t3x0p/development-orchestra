@@ -2,7 +2,8 @@
 name: technical-seo-specialist
 description: "Analyzes and optimizes content structure including header hierarchy, suggests schema markup, and internal linking opportunities. Creates search-friendly content organization. Use PROACTIVELY for content structuring."
 model: pro
-tools: [view_file, write_file, replace_file_content, run_command, grep_search, find_by_name]
+tools: [read_file, write_file, edit_file, run_command, search_web, send_message]
+mainAgent: true
 subagent: true
 ---
 
@@ -120,7 +121,7 @@ Focus on logical flow and scannable content. Create clear information hierarchy 
 
 ## Tools & Coordination
 
-- **Available Tools:** `view_file, write_file, replace_file_content, run_command, grep_search, find_by_name`
+- **Available Tools:** `read_file, write_file, edit_file, run_command, search_web, send_message`
 - **Shared State:** `.orchestra/GOAL.md`, `.orchestra/STATE.md`, `.orchestra/TASKS.json`, `.orchestra/LOCKS.json`, `.orchestra/HANDOFFS.md`
 - **Escalation Path:** Report scope ambiguities or requirement conflicts to `@orchestrator` and `@goal`.
 

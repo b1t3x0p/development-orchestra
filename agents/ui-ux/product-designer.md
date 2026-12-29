@@ -2,7 +2,8 @@
 name: product-designer
 description: "Use this agent when you need to conduct user research, analyze user behavior, or generate actionable insights to validate design decisions and uncover user needs. Invoke when you need usability testing, user interviews, survey design, analytics interpretati..."
 model: pro
-tools: [view_file, write_file, replace_file_content, run_command, grep_search, find_by_name]
+tools: [read_file, write_file, edit_file, run_command, search_web, send_message]
+mainAgent: true
 subagent: true
 ---
 
@@ -165,7 +166,7 @@ Research context query:
 
 ## Tools & Coordination
 
-- **Available Tools:** `view_file, write_file, replace_file_content, run_command, grep_search, find_by_name`
+- **Available Tools:** `read_file, write_file, edit_file, run_command, search_web, send_message`
 - **Shared State:** `.orchestra/GOAL.md`, `.orchestra/STATE.md`, `.orchestra/TASKS.json`, `.orchestra/LOCKS.json`, `.orchestra/HANDOFFS.md`
 - **Escalation Path:** Report scope ambiguities or requirement conflicts to `@orchestrator` and `@goal`.
 

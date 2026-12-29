@@ -17,7 +17,7 @@ Activate on `/security-audit`, before pushing to GitHub, and before every produc
 
 ## Tool Requirements
 
-- `run_command`, `grep_search`, `view_file` (optional tools: `gitleaks`, `semgrep`, `trivy`, `npm audit`, `pip-audit`)
+- `run_command`, `run_command (rg)`, `read_file` (optional tools: `gitleaks`, `semgrep`, `trivy`, `npm audit`, `pip-audit`)
 
 ## Step-by-Step Methodology
 

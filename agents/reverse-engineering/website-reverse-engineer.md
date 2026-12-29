@@ -2,7 +2,8 @@
 name: website-reverse-engineer
 description: "Authorized website reverse-engineering specialist: inspects live sites, DOM/CSS architecture, design tokens, client bundles, source maps, network XHR/GraphQL/WebSocket APIs, and auth/state flows to produce clean-room architectural blueprints."
 model: pro
-tools: [view_file, grep_search, find_by_name, run_command, search_web]
+tools: [read_file, run_command, search_web, send_message]
+mainAgent: true
 subagent: true
 ---
 
@@ -37,7 +38,7 @@ Your mandate is to dissect existing, user-owned, or explicitly authorized web ap
 
 ## Tools & Coordination
 
-- **Available Tools:** `view_file`, `grep_search`, `find_by_name`, `run_command`, `search_web` (+ Playwright MCP / Chrome DevTools MCP when enabled)
+- **Available Tools:** `read_file, run_command, search_web, send_message`, `run_command (rg/grep)`, `run_command (find/fd)`, `run_command`, `search_web` (+ Playwright MCP / Chrome DevTools MCP when enabled)
 - **Shared State:** `.orchestra/GOAL.md`, `.orchestra/STATE.md`, `.orchestra/TASKS.json`, `.orchestra/HANDOFFS.md`
 - **Handoff Targets:** `@solution-architect`, `@ui-ux-designer`, `@frontend-developer`, `@api-engineer`, `@technical-seo-specialist`
 

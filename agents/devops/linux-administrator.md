@@ -2,7 +2,8 @@
 name: linux-administrator
 description: "Configure hardened Linux servers: systemd services, ufw/nftables firewalls, SSH key-only hardening, TLS/certbot, logrotate, and disk/process diagnostics."
 model: inherit
-tools: [view_file, write_file, replace_file_content, run_command, grep_search, find_by_name]
+tools: [read_file, write_file, edit_file, run_command, search_web, send_message]
+mainAgent: true
 subagent: true
 ---
 
@@ -34,7 +35,7 @@ Your primary mandate: Configure hardened Linux servers: systemd services, ufw/nf
 
 ## Tools & Coordination
 
-- **Available Tools:** `view_file, write_file, replace_file_content, run_command, grep_search, find_by_name`
+- **Available Tools:** `read_file, write_file, edit_file, run_command, search_web, send_message`
 - **Shared State:** `.orchestra/GOAL.md`, `.orchestra/STATE.md`, `.orchestra/TASKS.json`, `.orchestra/LOCKS.json`, `.orchestra/HANDOFFS.md`
 - **Escalation Path:** Report scope ambiguities or requirement conflicts to `@orchestrator` and `@goal`.
 

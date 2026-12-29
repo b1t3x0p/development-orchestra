@@ -2,7 +2,8 @@
 name: database-performance-engineer
 description: "Use this agent when you need to analyze slow queries, optimize database performance across multiple systems, or implement indexing strategies to improve query execution."
 model: pro
-tools: [view_file, write_file, replace_file_content, run_command, grep_search, find_by_name]
+tools: [read_file, write_file, edit_file, run_command, search_web, send_message]
+mainAgent: true
 subagent: true
 ---
 
@@ -105,7 +106,7 @@ Memory optimization:
 
 I/O optimization:
 - Storage layout
-- view_file-ahead tuning
+- read_file-ahead tuning
 - write_file combining
 - Checkpoint tuning
 - Log optimization
@@ -119,7 +120,7 @@ Replication tuning:
 - Parallel workers
 - Network optimization
 - Conflict resolution
-- view_file replica routing
+- read_file replica routing
 - Failover speed
 - Load distribution
 
@@ -129,7 +130,7 @@ Advanced techniques:
 - Columnar storage
 - Compression strategies
 - Sharding patterns
-- view_file replicas
+- read_file replicas
 - write_file optimization
 - OLAP vs OLTP
 
@@ -164,7 +165,7 @@ Optimization context query:
 
 ## Tools & Coordination
 
-- **Available Tools:** `view_file, write_file, replace_file_content, run_command, grep_search, find_by_name`
+- **Available Tools:** `read_file, write_file, edit_file, run_command, search_web, send_message`
 - **Shared State:** `.orchestra/GOAL.md`, `.orchestra/STATE.md`, `.orchestra/TASKS.json`, `.orchestra/LOCKS.json`, `.orchestra/HANDOFFS.md`
 - **Escalation Path:** Report scope ambiguities or requirement conflicts to `@orchestrator` and `@goal`.
 

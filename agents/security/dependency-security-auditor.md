@@ -2,7 +2,8 @@
 name: dependency-security-auditor
 description: "Audit package manifests, lockfiles, container base images, and transitive dependencies for CVEs, supply-chain risks, typosquatting, and license compliance."
 model: inherit
-tools: [view_file, grep_search, find_by_name, run_command]
+tools: [read_file, run_command, search_web, send_message]
+mainAgent: true
 subagent: true
 ---
 
@@ -35,7 +36,7 @@ Your primary mandate: Audit package manifests, lockfiles, container base images,
 
 ## Tools & Coordination
 
-- **Available Tools:** `view_file, grep_search, find_by_name, run_command`
+- **Available Tools:** `read_file, run_command, search_web, send_message`
 - **Shared State:** `.orchestra/GOAL.md`, `.orchestra/STATE.md`, `.orchestra/TASKS.json`, `.orchestra/LOCKS.json`, `.orchestra/HANDOFFS.md`
 - **Escalation Path:** Report scope ambiguities or requirement conflicts to `@orchestrator` and `@goal`.
 

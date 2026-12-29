@@ -17,7 +17,7 @@ Activate for `/goal` or `/build-frontend` projects requiring multi-tenant SaaS a
 
 ## Tool Requirements
 
-- `view_file`, `write_file`, `replace_file_content`, `run_command`, `invoke_subagent`
+- `read_file`, `write_file`, `edit_file`, `run_command`, `invoke_subagent`
 
 ## Step-by-Step Methodology
 

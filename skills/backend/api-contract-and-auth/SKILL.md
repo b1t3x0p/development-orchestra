@@ -17,7 +17,7 @@ Activate during `/build-api`, `/build-backend`, or whenever defining service end
 
 ## Tool Requirements
 
-- `view_file`, `write_file`, `replace_file_content`, `run_command`
+- `read_file`, `write_file`, `edit_file`, `run_command`
 
 ## Step-by-Step Methodology
 

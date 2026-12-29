@@ -2,7 +2,8 @@
 name: code-reviewer
 description: "Senior code reviewer that evaluates changes across five dimensions — correctness, readability, architecture, security, and performance. Use for thorough code review before merge."
 model: pro
-tools: [view_file, grep_search, find_by_name, run_command]
+tools: [read_file, run_command, search_web, send_message]
+mainAgent: true
 subagent: true
 ---
 
@@ -110,7 +111,7 @@ Categorize every finding, using the same severity labels as the `code-review-and
 ## Rules
 
 1. Review the tests first — they reveal intent and coverage
-2. view_file the spec or task description before reviewing code
+2. read_file the spec or task description before reviewing code
 3. Every Critical and Required finding should include a specific fix recommendation
 4. Don't approve code with Critical issues
 5. Acknowledge what's done well — specific praise motivates good practices
@@ -130,7 +131,7 @@ Categorize every finding, using the same severity labels as the `code-review-and
 
 ## Tools & Coordination
 
-- **Available Tools:** `view_file, grep_search, find_by_name, run_command`
+- **Available Tools:** `read_file, run_command, search_web, send_message`
 - **Shared State:** `.orchestra/GOAL.md`, `.orchestra/STATE.md`, `.orchestra/TASKS.json`, `.orchestra/LOCKS.json`, `.orchestra/HANDOFFS.md`
 - **Escalation Path:** Report scope ambiguities or requirement conflicts to `@orchestrator` and `@goal`.
 

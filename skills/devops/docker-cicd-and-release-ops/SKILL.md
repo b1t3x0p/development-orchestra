@@ -17,7 +17,7 @@ Activate during `/deploy-project`, `/release-project`, or whenever writing Docke
 
 ## Tool Requirements
 
-- `view_file`, `write_file`, `replace_file_content`, `run_command` (`docker`, `git`)
+- `read_file`, `write_file`, `edit_file`, `run_command` (`docker`, `git`)
 
 ## Step-by-Step Methodology
 

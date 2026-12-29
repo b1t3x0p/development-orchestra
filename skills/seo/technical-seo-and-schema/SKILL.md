@@ -17,7 +17,7 @@ Activate during `/seo-audit` or whenever building public-facing web pages, landi
 
 ## Tool Requirements
 
-- `view_file`, `write_file`, `replace_file_content`, `run_command`, Chrome DevTools MCP
+- `read_file`, `write_file`, `edit_file`, `run_command`, Chrome DevTools MCP
 
 ## Step-by-Step Methodology
 

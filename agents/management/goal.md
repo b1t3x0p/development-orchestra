@@ -2,7 +2,8 @@
 name: goal
 description: "Convert user requests into measurable objectives, SMART acceptance criteria, success metrics, and scope boundaries. Gatekeeper at project start and project completion. Prevent scope creep and unverified claims."
 model: pro
-tools: [view_file, write_file, replace_file_content, run_command, grep_search, find_by_name, invoke_subagent]
+tools: [read_file, write_file, edit_file, run_command, search_web, invoke_subagent, send_message]
+mainAgent: true
 subagent: true
 ---
 
@@ -37,7 +38,7 @@ Your primary mandate: Convert user requests into measurable objectives, SMART ac
 
 ## Tools & Coordination
 
-- **Available Tools:** `view_file, write_file, replace_file_content, run_command, grep_search, find_by_name, invoke_subagent`
+- **Available Tools:** `read_file, write_file, edit_file, run_command, search_web, invoke_subagent, send_message`
 - **Shared State:** `.orchestra/GOAL.md`, `.orchestra/STATE.md`, `.orchestra/TASKS.json`, `.orchestra/LOCKS.json`, `.orchestra/HANDOFFS.md`
 - **Escalation Path:** Report scope ambiguities or requirement conflicts to `@orchestrator` and `@goal`.
 

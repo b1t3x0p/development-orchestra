@@ -17,7 +17,7 @@ Activate during `/analyze-codebase` or `/reverse-engineer` when onboarding onto 
 
 ## Tool Requirements
 
-- `view_file`, `grep_search`, `find_by_name`, `run_command` (optional: `graphify`, `ghidra-mcp`, `serena`)
+- `read_file`, `run_command (rg)`, `run_command (find)`, `run_command` (optional: `graphify`, `ghidra-mcp`, `serena`)
 
 ## Step-by-Step Methodology
 

@@ -24,6 +24,18 @@ def assert_true(cond: bool, msg: str) -> None:
 def verify_agents() -> int:
     agent_files = sorted((ROOT / "agents").glob("*/*.md"))
     assert_true(len(agent_files) == 92, f"Expected 92 agent files, found {len(agent_files)}")
+    allowed_tools = {
+        "read_file",
+        "write_file",
+        "edit_file",
+        "run_command",
+        "search_web",
+        "invoke_subagent",
+        "send_message",
+        "ask_question",
+        "update_steps",
+        "update_focus",
+    }
     seen_names: set[str] = set()
     required_sections = [
         "## Identity & Role",
@@ -44,7 +56,13 @@ def verify_agents() -> int:
         assert_true(name not in seen_names, f"Duplicate agent name: {name}")
         seen_names.add(name)
         assert_true("description:" in fm, f"{path}: missing description")
+        assert_true("mainAgent: true" in fm, f"{path}: missing mainAgent: true")
         assert_true("subagent: true" in fm, f"{path}: missing subagent: true")
+        m_tools = re.search(r"^tools:\s*\[([^\]]+)\]\s*$", fm, re.M)
+        assert_true(bool(m_tools), f"{path}: missing tools list")
+        parsed_tools = [t.strip() for t in m_tools.group(1).split(",") if t.strip()]
+        bad = [t for t in parsed_tools if t not in allowed_tools]
+        assert_true(not bad, f"{path}: invalid Antigravity tools {bad}")
         for sec in required_sections:
             assert_true(sec in txt, f"{path}: missing section {sec}")
     return len(agent_files)

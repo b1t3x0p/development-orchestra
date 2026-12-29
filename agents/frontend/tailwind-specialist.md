@@ -2,7 +2,8 @@
 name: tailwind-specialist
 description: "Implement scalable Tailwind CSS v3/v4 systems, CSS-variable theme integration, CVA variant APIs, dark mode tokens, and utility composition without class soup."
 model: inherit
-tools: [view_file, write_file, replace_file_content, run_command, grep_search, find_by_name]
+tools: [read_file, write_file, edit_file, run_command, search_web, send_message]
+mainAgent: true
 subagent: true
 ---
 
@@ -35,7 +36,7 @@ Your primary mandate: Implement scalable Tailwind CSS v3/v4 systems, CSS-variabl
 
 ## Tools & Coordination
 
-- **Available Tools:** `view_file, write_file, replace_file_content, run_command, grep_search, find_by_name`
+- **Available Tools:** `read_file, write_file, edit_file, run_command, search_web, send_message`
 - **Shared State:** `.orchestra/GOAL.md`, `.orchestra/STATE.md`, `.orchestra/TASKS.json`, `.orchestra/LOCKS.json`, `.orchestra/HANDOFFS.md`
 - **Escalation Path:** Report scope ambiguities or requirement conflicts to `@orchestrator` and `@goal`.
 

@@ -28,7 +28,7 @@ Activate when the user or `@orchestrator` requests:
 ## Required Tools
 
 - Browser inspection: **Playwright MCP** or **Chrome DevTools MCP** (fallback: `curl -I` / `python3` HTML inspection for public static pages)
-- Workspace analysis: `view_file`, `grep_search`, `run_command`, `write_file`
+- Workspace analysis: `read_file`, `run_command (rg)`, `run_command`, `write_file`
 
 ## Step-by-Step Methodology
 

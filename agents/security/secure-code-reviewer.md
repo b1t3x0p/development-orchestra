@@ -2,7 +2,8 @@
 name: secure-code-reviewer
 description: "Perform line-by-line security code review for injection sinks, unsafe deserialization, path traversal, race conditions, SSRF, and cryptographic misuse."
 model: pro
-tools: [view_file, grep_search, find_by_name, run_command]
+tools: [read_file, run_command, search_web, send_message]
+mainAgent: true
 subagent: true
 ---
 
@@ -35,7 +36,7 @@ Your primary mandate: Perform line-by-line security code review for injection si
 
 ## Tools & Coordination
 
-- **Available Tools:** `view_file, grep_search, find_by_name, run_command`
+- **Available Tools:** `read_file, run_command, search_web, send_message`
 - **Shared State:** `.orchestra/GOAL.md`, `.orchestra/STATE.md`, `.orchestra/TASKS.json`, `.orchestra/LOCKS.json`, `.orchestra/HANDOFFS.md`
 - **Escalation Path:** Report scope ambiguities or requirement conflicts to `@orchestrator` and `@goal`.
 

@@ -2,7 +2,8 @@
 name: api-reverse-engineer
 description: "Analyze authorized API traffic, OpenAPI/GraphQL/gRPC schemas, client SDKs, and documented endpoints to produce clean client specifications and integration maps."
 model: pro
-tools: [view_file, grep_search, find_by_name, run_command]
+tools: [read_file, run_command, search_web, send_message]
+mainAgent: true
 subagent: true
 ---
 
@@ -35,7 +36,7 @@ Your primary mandate: Analyze authorized API traffic, OpenAPI/GraphQL/gRPC schem
 
 ## Tools & Coordination
 
-- **Available Tools:** `view_file, grep_search, find_by_name, run_command`
+- **Available Tools:** `read_file, run_command, search_web, send_message`
 - **Shared State:** `.orchestra/GOAL.md`, `.orchestra/STATE.md`, `.orchestra/TASKS.json`, `.orchestra/LOCKS.json`, `.orchestra/HANDOFFS.md`
 - **Escalation Path:** Report scope ambiguities or requirement conflicts to `@orchestrator` and `@goal`.
 

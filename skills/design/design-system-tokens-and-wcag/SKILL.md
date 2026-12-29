@@ -17,7 +17,7 @@ Activate when creating a new design system, auditing contrast/keyboard navigatio
 
 ## Tool Requirements
 
-- `view_file`, `write_file`, `replace_file_content`, Chrome DevTools MCP (`a11y-debugging`)
+- `read_file`, `write_file`, `edit_file`, Chrome DevTools MCP (`a11y-debugging`)
 
 ## Step-by-Step Methodology
 

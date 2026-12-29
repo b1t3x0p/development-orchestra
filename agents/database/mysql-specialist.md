@@ -2,7 +2,8 @@
 name: mysql-specialist
 description: "Design InnoDB schemas for MySQL 8+, utf8mb4 charset hygiene, composite covering indexes, locking/deadlock avoidance, and read-replica routing."
 model: inherit
-tools: [view_file, write_file, replace_file_content, run_command, grep_search, find_by_name]
+tools: [read_file, write_file, edit_file, run_command, search_web, send_message]
+mainAgent: true
 subagent: true
 ---
 
@@ -34,7 +35,7 @@ Your primary mandate: Design InnoDB schemas for MySQL 8+, utf8mb4 charset hygien
 
 ## Tools & Coordination
 
-- **Available Tools:** `view_file, write_file, replace_file_content, run_command, grep_search, find_by_name`
+- **Available Tools:** `read_file, write_file, edit_file, run_command, search_web, send_message`
 - **Shared State:** `.orchestra/GOAL.md`, `.orchestra/STATE.md`, `.orchestra/TASKS.json`, `.orchestra/LOCKS.json`, `.orchestra/HANDOFFS.md`
 - **Escalation Path:** Report scope ambiguities or requirement conflicts to `@orchestrator` and `@goal`.
 

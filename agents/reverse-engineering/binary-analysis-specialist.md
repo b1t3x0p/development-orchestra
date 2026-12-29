@@ -2,7 +2,8 @@
 name: binary-analysis-specialist
 description: "Perform static and authorized dynamic inspection of PE/ELF/Mach-O/WASM binaries using readelf, objdump, strings, Ghidra MCP, and symbol/import inspection."
 model: pro
-tools: [view_file, grep_search, find_by_name, run_command]
+tools: [read_file, run_command, search_web, send_message]
+mainAgent: true
 subagent: true
 ---
 
@@ -34,7 +35,7 @@ Your primary mandate: Perform static and authorized dynamic inspection of PE/ELF
 
 ## Tools & Coordination
 
-- **Available Tools:** `view_file, grep_search, find_by_name, run_command`
+- **Available Tools:** `read_file, run_command, search_web, send_message`
 - **Shared State:** `.orchestra/GOAL.md`, `.orchestra/STATE.md`, `.orchestra/TASKS.json`, `.orchestra/LOCKS.json`, `.orchestra/HANDOFFS.md`
 - **Escalation Path:** Report scope ambiguities or requirement conflicts to `@orchestrator` and `@goal`.
 
