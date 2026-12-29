@@ -248,6 +248,18 @@ def verify_har_tokens_mcp_and_version() -> str:
     assert_true(lines[0]["result"]["serverInfo"]["version"] == expected_ver or lines[0]["result"]["serverInfo"]["name"] == "development-orchestra-mcp", "MCP initialize failed")
     assert_true(len(lines[1]["result"]["tools"]) == 4, "Expected 4 MCP tools from orchestra_mcp.py")
     assert_true((ROOT / ".github" / "workflows" / "ci.yml").exists(), "Missing .github/workflows/ci.yml")
+    assert_true((ROOT / ".github" / "workflows" / "release.yml").exists(), "Missing .github/workflows/release.yml")
+
+    pkg = json.loads((ROOT / "package.json").read_text(encoding="utf-8"))
+    assert_true(pkg.get("name") == "@b1t3x0p/development-orchestra", "Unexpected package.json name")
+    assert_true(pkg.get("version") == expected_ver, "package.json version out of sync with VERSION")
+    cli_ver = subprocess.run(
+        ["node", str(ROOT / "bin" / "cli.js"), "--version"],
+        capture_output=True,
+        text=True,
+        check=True,
+    ).stdout.strip()
+    assert_true(cli_ver == expected_ver, f"bin/cli.js --version returned {cli_ver!r}, expected {expected_ver!r}")
     return expected_ver
 
 

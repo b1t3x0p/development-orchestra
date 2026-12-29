@@ -50,12 +50,18 @@ bash install.sh --platform all --target ./dist/platforms           # Export all 
 ```
 
 ### Build Per-Platform Release ZIPs Locally
-If you want pre-built, ready-to-unzip platform archives (`development-orchestra-<platform>.zip` for Antigravity, Claude Code, OpenCode, Codex, Cursor, Gemini CLI, Copilot):
+If you want pre-built, ready-to-unzip platform archives (`development-orchestra-<platform>.zip` for Antigravity, Claude Code, OpenCode, Codex, Cursor, Gemini CLI, Copilot), download them directly from **GitHub Releases** (`v1.2.0`+) or build locally:
 
 ```bash
 python3 scripts/build-release-zips.py --out ./dist/zips
 ```
 Then unzip the matching `<platform>.zip` straight into your project root (or `~/.gemini/config/` for Antigravity global).
+
+### Install via GitHub Packages (`npm`)
+```bash
+npm install -g @b1t3x0p/development-orchestra --registry=https://npm.pkg.github.com
+development-orchestra --version
+```
 
 ---
 

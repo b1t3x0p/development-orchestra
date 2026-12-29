@@ -1,0 +1,53 @@
+{
+  "name": "@b1t3x0p/development-orchestra",
+  "version": "1.2.0",
+  "description": "Multi-agent AI engineering organization (94 specialists, 57 skills, 20 workflows) for Google Antigravity, Claude Code, OpenCode, Codex, Cursor, Gemini CLI, and GitHub Copilot.",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/b1t3x0p/development-orchestra.git"
+  },
+  "homepage": "https://github.com/b1t3x0p/development-orchestra#readme",
+  "bugs": {
+    "url": "https://github.com/b1t3x0p/development-orchestra/issues"
+  },
+  "bin": {
+    "development-orchestra": "bin/cli.js"
+  },
+  "files": [
+    "VERSION",
+    "LICENSE",
+    "README.md",
+    "CHANGELOG.md",
+    "install.sh",
+    "bin/",
+    "agents/",
+    "skills/",
+    "workflows/",
+    "tools/",
+    "mcp/",
+    "scripts/",
+    "templates/",
+    "sources/",
+    "documentation/",
+    "installers/"
+  ],
+  "publishConfig": {
+    "registry": "https://npm.pkg.github.com"
+  },
+  "keywords": [
+    "ai-agents",
+    "multi-agent",
+    "antigravity",
+    "claude-code",
+    "opencode",
+    "codex",
+    "cursor",
+    "gemini-cli",
+    "copilot",
+    "mcp"
+  ],
+  "engines": {
+    "node": ">=18"
+  }
+}

@@ -1,0 +1,97 @@
+name: Release & Publish Package
+
+on:
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  packages: write
+
+jobs:
+  release-and-package:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Set up Node.js 20 for GitHub Packages
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          registry-url: 'https://npm.pkg.github.com'
+          scope: '@b1t3x0p'
+
+      - name: Install verification dependencies
+        run: python -m pip install --upgrade pip pillow numpy
+
+      - name: Verify SemVer, suite, and security hygiene
+        run: |
+          python3 scripts/bump-version.py --check
+          python3 tests/verify_orchestra.py
+          bash scripts/security-scan.sh
+
+      - name: Build multiplatform exports and release ZIPs
+        run: |
+          python3 scripts/build-multiplatform.py --platform all --target dist/platforms
+          python3 scripts/build-release-zips.py --out dist/zips
+          (cd dist/zips && sha256sum *.zip > SHA256SUMS.txt)
+
+      - name: Extract changelog section for release notes
+        shell: python3 {0}
+        run: |
+          from pathlib import Path
+          import re
+
+          ver = Path("VERSION").read_text(encoding="utf-8").strip()
+          changelog = Path("CHANGELOG.md").read_text(encoding="utf-8")
+          pattern = re.compile(rf"^## \[{re.escape(ver)}\].*?(?=^## \[|\Z)", re.MULTILINE | re.DOTALL)
+          m = pattern.search(changelog)
+          body = m.group(0).strip() if m else f"## [{ver}]\n\nRelease v{ver}."
+          footer = (
+              "\n\n### Included Platform Archives\n"
+              "- `development-orchestra-antigravity.zip`\n"
+              "- `development-orchestra-claude-code.zip`\n"
+              "- `development-orchestra-opencode.zip`\n"
+              "- `development-orchestra-codex.zip`\n"
+              "- `development-orchestra-cursor.zip`\n"
+              "- `development-orchestra-gemini-cli.zip`\n"
+              "- `development-orchestra-copilot.zip`\n"
+              "- `SHA256SUMS.txt`\n"
+          )
+          Path("/tmp/release-notes.md").write_text(body + footer, encoding="utf-8")
+
+      - name: Create or update GitHub Release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          TAG="${GITHUB_REF_NAME}"
+          if [[ "$TAG" != v* ]]; then
+            TAG="v$(python3 scripts/bump-version.py --check)"
+          fi
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            gh release upload "$TAG" dist/zips/*.zip dist/zips/SHA256SUMS.txt --clobber
+            gh release edit "$TAG" --title "Development Orchestra $TAG" --notes-file /tmp/release-notes.md
+          else
+            gh release create "$TAG" dist/zips/*.zip dist/zips/SHA256SUMS.txt \
+              --title "Development Orchestra $TAG" \
+              --notes-file /tmp/release-notes.md \
+              --latest
+          fi
+
+      - name: Publish @b1t3x0p/development-orchestra to GitHub Packages
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          PKG_VER="$(node -p "require('./package.json').version")"
+          if npm view "@b1t3x0p/development-orchestra@${PKG_VER}" version --registry=https://npm.pkg.github.com >/dev/null 2>&1; then
+            echo "@b1t3x0p/development-orchestra@${PKG_VER} is already published on GitHub Packages."
+          else
+            npm publish
+          fi
