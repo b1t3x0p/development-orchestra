@@ -1,0 +1,37 @@
+---
+name: qa-e2e-and-regression-matrix
+description: >-
+  Use this skill when building test plans, unit/integration/E2E suites with
+  Playwright or Cypress, cross-browser checks, and regression sign-off reports.
+---
+
+# QA, E2E & Regression Verification Matrix
+
+> **Category:** `testing` | **Origin:** Custom (Development Orchestra, MIT)
+> **Complements:** `obra/superpowers/test-driven-development`, `obra/superpowers/verification-before-completion`, `anthropics/webapp-testing`
+
+## Activation Conditions
+
+Activate during `/test-application`, `/debug-application`, or any PR/release verification gate.
+
+## Tool Requirements
+
+- `run_command`, `view_file`, `write_file`, Playwright MCP / `playwright` CLI, Chrome DevTools MCP
+
+## Step-by-Step Methodology
+
+1. **Traceability Matrix:** Map every `AC-*` in `.orchestra/GOAL.md` to at least one automated test (unit, integration, or E2E).
+2. **Test Pyramid Execution:**
+   - **Unit:** Pure domain logic, edge cases, error paths (`vitest`, `jest`, `pytest`, `go test`).
+   - **Integration:** Real DB transactions, API status codes, auth rejection (`401`/`403`), webhook signature failures.
+   - **E2E (Playwright):** Critical user journeys using accessible locators (`getByRole`, `getByLabel`), checking console errors = 0 and failed 5xx network requests = 0.
+3. **Bug Reproduction -> Regression Lock:** On failure, capture minimal reproducer, fix root cause, and keep the regression test permanently.
+4. **Empirical Reporting:** Record exact command, pass/fail/skip counts, and failure traces.
+
+## Output Expectations
+
+Deliver `QA_REPORT.md` with traceability table, exact commands run, and observed pass/fail counts.
+
+## Safety Rules
+
+- NEVER report tests as passing without running them after the final edit. Never weaken assertions or skip failing tests to force green CI.

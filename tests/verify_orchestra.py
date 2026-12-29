@@ -1,0 +1,200 @@
+#!/usr/bin/env python3
+"""Automated verification suite for Development Orchestra."""
+
+from __future__ import annotations
+
+import http.server
+import json
+import re
+import shutil
+import socketserver
+import subprocess
+import tempfile
+import threading
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+
+
+def assert_true(cond: bool, msg: str) -> None:
+    if not cond:
+        raise AssertionError(msg)
+
+
+def verify_agents() -> int:
+    agent_files = sorted((ROOT / "agents").glob("*/*.md"))
+    assert_true(len(agent_files) == 92, f"Expected 92 agent files, found {len(agent_files)}")
+    seen_names: set[str] = set()
+    required_sections = [
+        "## Identity & Role",
+        "## Core Responsibilities",
+        "## Assigned Skills",
+        "## Tools & Coordination",
+        "## Limitations & Guardrails",
+        "## Output Format",
+    ]
+    for path in agent_files:
+        txt = path.read_text(encoding="utf-8")
+        assert_true(txt.startswith("---\n"), f"{path}: missing YAML frontmatter")
+        fm = txt.split("---", 2)[1]
+        m_name = re.search(r"^name:\s*(\S+)\s*$", fm, re.M)
+        assert_true(bool(m_name), f"{path}: missing name in frontmatter")
+        name = m_name.group(1)
+        assert_true(name == path.stem, f"{path}: name {name} != filename {path.stem}")
+        assert_true(name not in seen_names, f"Duplicate agent name: {name}")
+        seen_names.add(name)
+        assert_true("description:" in fm, f"{path}: missing description")
+        assert_true("subagent: true" in fm, f"{path}: missing subagent: true")
+        for sec in required_sections:
+            assert_true(sec in txt, f"{path}: missing section {sec}")
+    return len(agent_files)
+
+
+def verify_skills_and_registry() -> tuple[int, int]:
+    skill_files = sorted((ROOT / "skills").glob("*/*/SKILL.md"))
+    assert_true(len(skill_files) == 12, f"Expected 12 custom skills, found {len(skill_files)}")
+    for path in skill_files:
+        txt = path.read_text(encoding="utf-8")
+        assert_true(txt.startswith("---\n"), f"{path}: missing YAML frontmatter")
+        fm = txt.split("---", 2)[1]
+        assert_true("name:" in fm and "description:" in fm, f"{path}: missing name/description")
+        assert_true("Safety" in txt, f"{path}: missing safety rules")
+
+    reg = json.loads((ROOT / "skills" / "REGISTRY.json").read_text(encoding="utf-8"))
+    names = [s["name"] for s in reg["skills"]]
+    assert_true(len(names) == len(set(names)), "Duplicate skill names in REGISTRY.json")
+    for path in skill_files:
+        assert_true(path.parent.name in names, f"Custom skill {path.parent.name} missing from REGISTRY.json")
+
+    res = subprocess.run(
+        ["python3", str(ROOT / "tools" / "skill_registry.py"), "website", "--json"],
+        capture_output=True,
+        text=True,
+        check=True,
+    )
+    found = json.loads(res.stdout)
+    assert_true(any(x["name"] == "website-reverse-engineering" for x in found), "skill_registry.py search failed")
+    return len(skill_files), len(names)
+
+
+def verify_workflows() -> int:
+    wf_files = sorted((ROOT / "workflows").glob("*.md"))
+    assert_true(len(wf_files) == 20, f"Expected 20 workflows, found {len(wf_files)}")
+    for path in wf_files:
+        txt = path.read_text(encoding="utf-8")
+        assert_true(txt.startswith("---\n") and "description:" in txt.split("---", 2)[1], f"{path}: invalid frontmatter")
+    return len(wf_files)
+
+
+def verify_orchestra_state() -> None:
+    with tempfile.TemporaryDirectory() as tmp:
+        subprocess.run(
+            ["python3", str(ROOT / "tools" / "orchestra_state.py"), "--root", tmp, "init", "--goal", "Test SaaS"],
+            check=True,
+            capture_output=True,
+        )
+        for fname in ("GOAL.md", "STATE.md", "TASKS.json", "LOCKS.json", "HANDOFFS.md"):
+            assert_true((Path(tmp) / ".orchestra" / fname).exists(), f"Missing {fname}")
+
+        subprocess.run(
+            ["python3", str(ROOT / "tools" / "orchestra_state.py"), "--root", tmp, "lock", "--agent", "backend-developer", "src/api.ts"],
+            check=True,
+            capture_output=True,
+        )
+        conflict = subprocess.run(
+            ["python3", str(ROOT / "tools" / "orchestra_state.py"), "--root", tmp, "lock", "--agent", "frontend-developer", "src/api.ts"],
+            capture_output=True,
+            text=True,
+        )
+        assert_true(conflict.returncode != 0 and "LOCK_CONFLICT" in conflict.stdout, "Expected lock conflict")
+        subprocess.run(
+            ["python3", str(ROOT / "tools" / "orchestra_state.py"), "--root", tmp, "unlock", "--agent", "backend-developer"],
+            check=True,
+            capture_output=True,
+        )
+
+
+def verify_website_recon() -> None:
+    html = (
+        '<!doctype html><html><head><title>Local Recon Test</title>'
+        '<meta name="description" content="Test site">'
+        '<link rel="canonical" href="http://127.0.0.1/test">'
+        '<script src="/_next/static/chunks/main.js"></script>'
+        '<script type="application/ld+json">{"@type":"WebSite"}</script>'
+        '</head><body><div class="flex px-4">Hello</div><script id="__NEXT_DATA__">{}</script></body></html>'
+    ).encode("utf-8")
+
+    class Handler(http.server.BaseHTTPRequestHandler):
+        def do_GET(self):
+            self.send_response(200)
+            self.send_header("Content-Type", "text/html; charset=utf-8")
+            self.send_header("Set-Cookie", "session=secret-cookie-value; HttpOnly")
+            self.end_headers()
+            self.wfile.write(html)
+
+        def log_message(self, format, *args):
+            return
+
+    with socketserver.TCPServer(("127.0.0.1", 0), Handler) as httpd:
+        port = httpd.server_address[1]
+        t = threading.Thread(target=httpd.serve_forever, daemon=True)
+        t.start()
+        try:
+            res = subprocess.run(
+                ["python3", str(ROOT / "tools" / "website_recon.py"), f"http://127.0.0.1:{port}/"],
+                capture_output=True,
+                text=True,
+                check=True,
+            )
+            data = json.loads(res.stdout)
+            assert_true(data["title"] == "Local Recon Test", "website_recon title mismatch")
+            assert_true("Next.js" in data["detected_stack"], "Next.js marker not detected")
+            assert_true("secret-cookie-value" not in res.stdout, "Cookie was not redacted!")
+        finally:
+            httpd.shutdown()
+
+
+def verify_antigravity_plugin_build() -> dict | None:
+    with tempfile.TemporaryDirectory() as tmp:
+        out_dir = Path(tmp) / "plugin"
+        subprocess.run(
+            ["python3", str(ROOT / "scripts" / "build-antigravity-plugin.py"), "--out", str(out_dir)],
+            check=True,
+            capture_output=True,
+        )
+        if shutil.which("agy"):
+            res = subprocess.run(
+                ["agy", "plugin", "validate", str(out_dir), "--strict", "--json"],
+                capture_output=True,
+                text=True,
+                check=True,
+            )
+            return json.loads(res.stdout)
+    return None
+
+
+def main() -> int:
+    agents_n = verify_agents()
+    custom_skills_n, total_skills_n = verify_skills_and_registry()
+    wf_n = verify_workflows()
+    verify_orchestra_state()
+    verify_website_recon()
+    plugin_report = verify_antigravity_plugin_build()
+    print(
+        json.dumps(
+            {
+                "status": "PASS",
+                "agents_verified": agents_n,
+                "custom_skills_verified": custom_skills_n,
+                "total_skills_indexed": total_skills_n,
+                "workflows_verified": wf_n,
+                "antigravity_plugin_validate": plugin_report,
+            },
+            indent=2,
+        )
+    )
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

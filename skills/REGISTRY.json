@@ -1,0 +1,915 @@
+{
+  "schema_version": "1.0.0",
+  "generated_by": "development-orchestra",
+  "total_skills": 56,
+  "skills": [
+    {
+      "name": "api-contract-and-auth",
+      "description": "Use this skill when designing REST, GraphQL, or WebSocket APIs, OAuth 2.1/JWT authentication, RBAC authorization, webhook verification, rate limiting, and RFC 9457 error contracts.",
+      "category": "backend",
+      "github_source_url": "https://github.com/<owner>/development-orchestra",
+      "license": "MIT",
+      "local_path": "skills/backend/api-contract-and-auth",
+      "compatibility": [
+        "antigravity",
+        "claude-code",
+        "codex",
+        "gemini-cli"
+      ],
+      "version": "1.0.0",
+      "dependencies": [],
+      "origin": "custom"
+    },
+    {
+      "name": "database-schema-and-migrations",
+      "description": "Use this skill when designing relational or NoSQL schemas, indexing strategies, PostgreSQL Row-Level Security, Redis caching, or zero-downtime migrations.",
+      "category": "database",
+      "github_source_url": "https://github.com/<owner>/development-orchestra",
+      "license": "MIT",
+      "local_path": "skills/database/database-schema-and-migrations",
+      "compatibility": [
+        "antigravity",
+        "claude-code",
+        "codex",
+        "gemini-cli"
+      ],
+      "version": "1.0.0",
+      "dependencies": [],
+      "origin": "custom"
+    },
+    {
+      "name": "design-system-tokens-and-wcag",
+      "description": "Use this skill when designing UI tokens, Figma-to-code component specs, responsive layouts, and WCAG 2.2 AA accessibility compliance alongside ui-ux-pro-max and frontend-design.",
+      "category": "design",
+      "github_source_url": "https://github.com/<owner>/development-orchestra",
+      "license": "MIT",
+      "local_path": "skills/design/design-system-tokens-and-wcag",
+      "compatibility": [
+        "antigravity",
+        "claude-code",
+        "codex",
+        "gemini-cli"
+      ],
+      "version": "1.0.0",
+      "dependencies": [],
+      "origin": "custom"
+    },
+    {
+      "name": "docker-cicd-and-release-ops",
+      "description": "Use this skill when containerizing applications with Docker, configuring Kubernetes/cloud deployments, building GitHub Actions CI/CD, setting up observability, or managing releases.",
+      "category": "devops",
+      "github_source_url": "https://github.com/<owner>/development-orchestra",
+      "license": "MIT",
+      "local_path": "skills/devops/docker-cicd-and-release-ops",
+      "compatibility": [
+        "antigravity",
+        "claude-code",
+        "codex",
+        "gemini-cli"
+      ],
+      "version": "1.0.0",
+      "dependencies": [],
+      "origin": "custom"
+    },
+    {
+      "name": "full-stack-saas-architecture",
+      "description": "Use this skill when architecting or building complete full-stack web and SaaS applications with authentication, subscription billing, admin dashboards, multi-tenancy, and responsive UI.",
+      "category": "frontend",
+      "github_source_url": "https://github.com/<owner>/development-orchestra",
+      "license": "MIT",
+      "local_path": "skills/frontend/full-stack-saas-architecture",
+      "compatibility": [
+        "antigravity",
+        "claude-code",
+        "codex",
+        "gemini-cli"
+      ],
+      "version": "1.0.0",
+      "dependencies": [],
+      "origin": "custom"
+    },
+    {
+      "name": "goal-control-and-scope",
+      "description": "Use this skill at project kickoff and final acceptance to convert user requests into measurable objectives, SMART acceptance criteria, scope boundaries, and evidence-backed completion sign-off.",
+      "category": "management",
+      "github_source_url": "https://github.com/<owner>/development-orchestra",
+      "license": "MIT",
+      "local_path": "skills/management/goal-control-and-scope",
+      "compatibility": [
+        "antigravity",
+        "claude-code",
+        "codex",
+        "gemini-cli"
+      ],
+      "version": "1.0.0",
+      "dependencies": [],
+      "origin": "custom"
+    },
+    {
+      "name": "orchestra-handoff-protocol",
+      "description": "Use this skill when coordinating multiple specialist agents via shared .orchestra/ state files, dependency DAGs, file-ownership locks, and structured handoff records.",
+      "category": "management",
+      "github_source_url": "https://github.com/<owner>/development-orchestra",
+      "license": "MIT",
+      "local_path": "skills/management/orchestra-handoff-protocol",
+      "compatibility": [
+        "antigravity",
+        "claude-code",
+        "codex",
+        "gemini-cli"
+      ],
+      "version": "1.0.0",
+      "dependencies": [],
+      "origin": "custom"
+    },
+    {
+      "name": "codebase-and-api-recovery",
+      "description": "Use this skill when reverse-engineering an unfamiliar codebase, mapping module dependencies, extracting architecture diagrams, or characterizing legacy code before refactoring.",
+      "category": "reverse-engineering",
+      "github_source_url": "https://github.com/<owner>/development-orchestra",
+      "license": "MIT",
+      "local_path": "skills/reverse-engineering/codebase-and-api-recovery",
+      "compatibility": [
+        "antigravity",
+        "claude-code",
+        "codex",
+        "gemini-cli"
+      ],
+      "version": "1.0.0",
+      "dependencies": [],
+      "origin": "custom"
+    },
+    {
+      "name": "website-reverse-engineering",
+      "description": "Use this skill when analyzing an authorized website or web application to reconstruct its tech stack, rendering pipeline, DOM/component structure, CSS design tokens, client routes, and REST/GraphQL/WebSocket API contracts.",
+      "category": "reverse-engineering",
+      "github_source_url": "https://github.com/<owner>/development-orchestra",
+      "license": "MIT",
+      "local_path": "skills/reverse-engineering/website-reverse-engineering",
+      "compatibility": [
+        "antigravity",
+        "claude-code",
+        "codex",
+        "gemini-cli"
+      ],
+      "version": "1.0.0",
+      "dependencies": [],
+      "origin": "custom"
+    },
+    {
+      "name": "owasp-and-secrets-gate",
+      "description": "Use this skill during /security-audit, pre-commit, or pre-release gates to check OWASP Top 10, dependency CVEs, hardcoded secrets, auth/authz, and security headers.",
+      "category": "security",
+      "github_source_url": "https://github.com/<owner>/development-orchestra",
+      "license": "MIT",
+      "local_path": "skills/security/owasp-and-secrets-gate",
+      "compatibility": [
+        "antigravity",
+        "claude-code",
+        "codex",
+        "gemini-cli"
+      ],
+      "version": "1.0.0",
+      "dependencies": [],
+      "origin": "custom"
+    },
+    {
+      "name": "technical-seo-and-schema",
+      "description": "Use this skill when auditing or implementing technical SEO, SSR metadata, XML sitemaps, robots.txt, canonicals, JSON-LD Schema.org, Core Web Vitals, and GEO/AEO visibility.",
+      "category": "seo",
+      "github_source_url": "https://github.com/<owner>/development-orchestra",
+      "license": "MIT",
+      "local_path": "skills/seo/technical-seo-and-schema",
+      "compatibility": [
+        "antigravity",
+        "claude-code",
+        "codex",
+        "gemini-cli"
+      ],
+      "version": "1.0.0",
+      "dependencies": [],
+      "origin": "custom"
+    },
+    {
+      "name": "qa-e2e-and-regression-matrix",
+      "description": "Use this skill when building test plans, unit/integration/E2E suites with Playwright or Cypress, cross-browser checks, and regression sign-off reports.",
+      "category": "testing",
+      "github_source_url": "https://github.com/<owner>/development-orchestra",
+      "license": "MIT",
+      "local_path": "skills/testing/qa-e2e-and-regression-matrix",
+      "compatibility": [
+        "antigravity",
+        "claude-code",
+        "codex",
+        "gemini-cli"
+      ],
+      "version": "1.0.0",
+      "dependencies": [],
+      "origin": "custom"
+    },
+    {
+      "name": "superpowers/brainstorming",
+      "description": "Structured ideation, tradeoff exploration, and design confirmation before writing code.",
+      "category": "management",
+      "github_source_url": "https://github.com/obra/superpowers",
+      "license": "MIT",
+      "local_path": "~/.gemini/config/plugins/superpowers/skills/brainstorming",
+      "compatibility": [
+        "antigravity",
+        "claude-code",
+        "codex"
+      ],
+      "version": "7.1.0",
+      "dependencies": [],
+      "origin": "upstream-oss"
+    },
+    {
+      "name": "superpowers/writing-plans",
+      "description": "Decompose approved designs into bite-sized, verifiable implementation steps.",
+      "category": "management",
+      "github_source_url": "https://github.com/obra/superpowers",
+      "license": "MIT",
+      "local_path": "~/.gemini/config/plugins/superpowers/skills/writing-plans",
+      "compatibility": [
+        "antigravity",
+        "claude-code",
+        "codex"
+      ],
+      "version": "7.1.0",
+      "dependencies": [],
+      "origin": "upstream-oss"
+    },
+    {
+      "name": "superpowers/executing-plans",
+      "description": "Execute implementation plans with checkpoints and deviation gates.",
+      "category": "management",
+      "github_source_url": "https://github.com/obra/superpowers",
+      "license": "MIT",
+      "local_path": "~/.gemini/config/plugins/superpowers/skills/executing-plans",
+      "compatibility": [
+        "antigravity",
+        "claude-code",
+        "codex"
+      ],
+      "version": "7.1.0",
+      "dependencies": [],
+      "origin": "upstream-oss"
+    },
+    {
+      "name": "superpowers/subagent-driven-development",
+      "description": "Dispatch fresh specialist subagents per task with two-stage spec & quality review.",
+      "category": "management",
+      "github_source_url": "https://github.com/obra/superpowers",
+      "license": "MIT",
+      "local_path": "~/.gemini/config/plugins/superpowers/skills/subagent-driven-development",
+      "compatibility": [
+        "antigravity",
+        "claude-code",
+        "codex"
+      ],
+      "version": "7.1.0",
+      "dependencies": [],
+      "origin": "upstream-oss"
+    },
+    {
+      "name": "superpowers/dispatching-parallel-agents",
+      "description": "Coordinate independent parallel agent execution safely.",
+      "category": "management",
+      "github_source_url": "https://github.com/obra/superpowers",
+      "license": "MIT",
+      "local_path": "~/.gemini/config/plugins/superpowers/skills/dispatching-parallel-agents",
+      "compatibility": [
+        "antigravity",
+        "claude-code",
+        "codex"
+      ],
+      "version": "7.1.0",
+      "dependencies": [],
+      "origin": "upstream-oss"
+    },
+    {
+      "name": "superpowers/test-driven-development",
+      "description": "Red-Green-Refactor disciplined TDD workflow.",
+      "category": "testing",
+      "github_source_url": "https://github.com/obra/superpowers",
+      "license": "MIT",
+      "local_path": "~/.gemini/config/plugins/superpowers/skills/test-driven-development",
+      "compatibility": [
+        "antigravity",
+        "claude-code",
+        "codex"
+      ],
+      "version": "7.1.0",
+      "dependencies": [],
+      "origin": "upstream-oss"
+    },
+    {
+      "name": "superpowers/systematic-debugging",
+      "description": "Hypothesis-driven root-cause debugging before applying fixes.",
+      "category": "testing",
+      "github_source_url": "https://github.com/obra/superpowers",
+      "license": "MIT",
+      "local_path": "~/.gemini/config/plugins/superpowers/skills/systematic-debugging",
+      "compatibility": [
+        "antigravity",
+        "claude-code",
+        "codex"
+      ],
+      "version": "7.1.0",
+      "dependencies": [],
+      "origin": "upstream-oss"
+    },
+    {
+      "name": "superpowers/verification-before-completion",
+      "description": "Run fresh verification commands before claiming any task passes.",
+      "category": "testing",
+      "github_source_url": "https://github.com/obra/superpowers",
+      "license": "MIT",
+      "local_path": "~/.gemini/config/plugins/superpowers/skills/verification-before-completion",
+      "compatibility": [
+        "antigravity",
+        "claude-code",
+        "codex"
+      ],
+      "version": "7.1.0",
+      "dependencies": [],
+      "origin": "upstream-oss"
+    },
+    {
+      "name": "superpowers/requesting-code-review",
+      "description": "Prepare structured review packets and interpret reviewer findings.",
+      "category": "management",
+      "github_source_url": "https://github.com/obra/superpowers",
+      "license": "MIT",
+      "local_path": "~/.gemini/config/plugins/superpowers/skills/requesting-code-review",
+      "compatibility": [
+        "antigravity",
+        "claude-code",
+        "codex"
+      ],
+      "version": "7.1.0",
+      "dependencies": [],
+      "origin": "upstream-oss"
+    },
+    {
+      "name": "superpowers/using-git-worktrees",
+      "description": "Isolate feature branches in clean git worktrees.",
+      "category": "devops",
+      "github_source_url": "https://github.com/obra/superpowers",
+      "license": "MIT",
+      "local_path": "~/.gemini/config/plugins/superpowers/skills/using-git-worktrees",
+      "compatibility": [
+        "antigravity",
+        "claude-code",
+        "codex"
+      ],
+      "version": "7.1.0",
+      "dependencies": [],
+      "origin": "upstream-oss"
+    },
+    {
+      "name": "superpowers/finishing-a-development-branch",
+      "description": "Verify tests, clean diffs, and prepare branch merge/PR.",
+      "category": "devops",
+      "github_source_url": "https://github.com/obra/superpowers",
+      "license": "MIT",
+      "local_path": "~/.gemini/config/plugins/superpowers/skills/finishing-a-development-branch",
+      "compatibility": [
+        "antigravity",
+        "claude-code",
+        "codex"
+      ],
+      "version": "7.1.0",
+      "dependencies": [],
+      "origin": "upstream-oss"
+    },
+    {
+      "name": "ui-ux-pro-max/ui-ux-pro-max",
+      "description": "Design intelligence database covering styles, color palettes, typography pairings, charts, and UX patterns.",
+      "category": "design",
+      "github_source_url": "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill",
+      "license": "MIT",
+      "local_path": "~/.gemini/config/plugins/ui-ux-pro-max/skills/ui-ux-pro-max",
+      "compatibility": [
+        "antigravity",
+        "claude-code",
+        "codex"
+      ],
+      "version": "2.0.0",
+      "dependencies": [],
+      "origin": "upstream-oss"
+    },
+    {
+      "name": "ui-ux-pro-max/design-system",
+      "description": "Generate structured design system specifications, tokens, and component guidelines.",
+      "category": "design",
+      "github_source_url": "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill",
+      "license": "MIT",
+      "local_path": "~/.gemini/config/plugins/ui-ux-pro-max/skills/design-system",
+      "compatibility": [
+        "antigravity",
+        "claude-code",
+        "codex"
+      ],
+      "version": "2.0.0",
+      "dependencies": [],
+      "origin": "upstream-oss"
+    },
+    {
+      "name": "ui-ux-pro-max/ui-styling",
+      "description": "Modern responsive CSS, Tailwind, and accessible UI styling guidelines.",
+      "category": "design",
+      "github_source_url": "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill",
+      "license": "MIT",
+      "local_path": "~/.gemini/config/plugins/ui-ux-pro-max/skills/ui-styling",
+      "compatibility": [
+        "antigravity",
+        "claude-code",
+        "codex"
+      ],
+      "version": "2.0.0",
+      "dependencies": [],
+      "origin": "upstream-oss"
+    },
+    {
+      "name": "ui-ux-pro-max/design",
+      "description": "End-to-end visual and product design methodology.",
+      "category": "design",
+      "github_source_url": "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill",
+      "license": "MIT",
+      "local_path": "~/.gemini/config/plugins/ui-ux-pro-max/skills/design",
+      "compatibility": [
+        "antigravity",
+        "claude-code",
+        "codex"
+      ],
+      "version": "2.0.0",
+      "dependencies": [],
+      "origin": "upstream-oss"
+    },
+    {
+      "name": "ui-ux-pro-max/brand",
+      "description": "Brand identity, visual tone, and consistency guidelines.",
+      "category": "design",
+      "github_source_url": "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill",
+      "license": "MIT",
+      "local_path": "~/.gemini/config/plugins/ui-ux-pro-max/skills/brand",
+      "compatibility": [
+        "antigravity",
+        "claude-code",
+        "codex"
+      ],
+      "version": "2.0.0",
+      "dependencies": [],
+      "origin": "upstream-oss"
+    },
+    {
+      "name": "anthropics/frontend-design",
+      "description": "Intentional visual direction, typography, and bespoke frontend design without generic templates.",
+      "category": "design",
+      "github_source_url": "https://github.com/anthropics/skills",
+      "license": "Apache-2.0",
+      "local_path": "~/.gemini/config/skills/frontend-design",
+      "compatibility": [
+        "antigravity",
+        "claude-code",
+        "codex"
+      ],
+      "version": "1.0.0",
+      "dependencies": [],
+      "origin": "upstream-oss"
+    },
+    {
+      "name": "anthropics/webapp-testing",
+      "description": "End-to-end browser verification and Playwright testing for web apps.",
+      "category": "testing",
+      "github_source_url": "https://github.com/anthropics/skills",
+      "license": "Apache-2.0",
+      "local_path": "~/.gemini/config/skills/webapp-testing",
+      "compatibility": [
+        "antigravity",
+        "claude-code",
+        "codex"
+      ],
+      "version": "1.0.0",
+      "dependencies": [],
+      "origin": "upstream-oss"
+    },
+    {
+      "name": "anthropics/mcp-builder",
+      "description": "Design and implement Model Context Protocol (MCP) servers cleanly.",
+      "category": "backend",
+      "github_source_url": "https://github.com/anthropics/skills",
+      "license": "Apache-2.0",
+      "local_path": "~/.gemini/config/skills/mcp-builder",
+      "compatibility": [
+        "antigravity",
+        "claude-code",
+        "codex"
+      ],
+      "version": "1.0.0",
+      "dependencies": [],
+      "origin": "upstream-oss"
+    },
+    {
+      "name": "anthropics/doc-coauthoring",
+      "description": "Structured collaborative technical documentation workflow.",
+      "category": "management",
+      "github_source_url": "https://github.com/anthropics/skills",
+      "license": "Apache-2.0",
+      "local_path": "~/.gemini/config/skills/doc-coauthoring",
+      "compatibility": [
+        "antigravity",
+        "claude-code",
+        "codex"
+      ],
+      "version": "1.0.0",
+      "dependencies": [],
+      "origin": "upstream-oss"
+    },
+    {
+      "name": "addyosmani/spec-driven-development",
+      "description": "Author crisp specs before writing implementation code.",
+      "category": "management",
+      "github_source_url": "https://github.com/addyosmani/agent-skills",
+      "license": "MIT",
+      "local_path": "~/.gemini/config/skills/spec-driven-development",
+      "compatibility": [
+        "antigravity",
+        "claude-code",
+        "codex"
+      ],
+      "version": "1.0.0",
+      "dependencies": [],
+      "origin": "upstream-oss"
+    },
+    {
+      "name": "addyosmani/planning-and-task-breakdown",
+      "description": "Break specs into atomic dependency-ordered tasks.",
+      "category": "management",
+      "github_source_url": "https://github.com/addyosmani/agent-skills",
+      "license": "MIT",
+      "local_path": "~/.gemini/config/skills/planning-and-task-breakdown",
+      "compatibility": [
+        "antigravity",
+        "claude-code",
+        "codex"
+      ],
+      "version": "1.0.0",
+      "dependencies": [],
+      "origin": "upstream-oss"
+    },
+    {
+      "name": "addyosmani/api-and-interface-design",
+      "description": "Design clean, ergonomic, backward-compatible APIs and module interfaces.",
+      "category": "backend",
+      "github_source_url": "https://github.com/addyosmani/agent-skills",
+      "license": "MIT",
+      "local_path": "~/.gemini/config/skills/api-and-interface-design",
+      "compatibility": [
+        "antigravity",
+        "claude-code",
+        "codex"
+      ],
+      "version": "1.0.0",
+      "dependencies": [],
+      "origin": "upstream-oss"
+    },
+    {
+      "name": "addyosmani/frontend-ui-engineering",
+      "description": "Production frontend component, state, and rendering engineering.",
+      "category": "frontend",
+      "github_source_url": "https://github.com/addyosmani/agent-skills",
+      "license": "MIT",
+      "local_path": "~/.gemini/config/skills/frontend-ui-engineering",
+      "compatibility": [
+        "antigravity",
+        "claude-code",
+        "codex"
+      ],
+      "version": "1.0.0",
+      "dependencies": [],
+      "origin": "upstream-oss"
+    },
+    {
+      "name": "addyosmani/accessibility-engineering",
+      "description": "WCAG accessibility patterns, semantics, and keyboard focus management.",
+      "category": "design",
+      "github_source_url": "https://github.com/addyosmani/agent-skills",
+      "license": "MIT",
+      "local_path": "~/.gemini/config/skills/accessibility-engineering",
+      "compatibility": [
+        "antigravity",
+        "claude-code",
+        "codex"
+      ],
+      "version": "1.0.0",
+      "dependencies": [],
+      "origin": "upstream-oss"
+    },
+    {
+      "name": "addyosmani/performance-optimization",
+      "description": "Measure-first CPU, memory, network, and rendering optimization.",
+      "category": "frontend",
+      "github_source_url": "https://github.com/addyosmani/agent-skills",
+      "license": "MIT",
+      "local_path": "~/.gemini/config/skills/performance-optimization",
+      "compatibility": [
+        "antigravity",
+        "claude-code",
+        "codex"
+      ],
+      "version": "1.0.0",
+      "dependencies": [],
+      "origin": "upstream-oss"
+    },
+    {
+      "name": "addyosmani/security-and-hardening",
+      "description": "Input validation, auth boundaries, secrets hygiene, and threat hardening.",
+      "category": "security",
+      "github_source_url": "https://github.com/addyosmani/agent-skills",
+      "license": "MIT",
+      "local_path": "~/.gemini/config/skills/security-and-hardening",
+      "compatibility": [
+        "antigravity",
+        "claude-code",
+        "codex"
+      ],
+      "version": "1.0.0",
+      "dependencies": [],
+      "origin": "upstream-oss"
+    },
+    {
+      "name": "addyosmani/code-review-and-quality",
+      "description": "Multi-dimensional code review across correctness, readability, architecture, security, performance.",
+      "category": "management",
+      "github_source_url": "https://github.com/addyosmani/agent-skills",
+      "license": "MIT",
+      "local_path": "~/.gemini/config/skills/code-review-and-quality",
+      "compatibility": [
+        "antigravity",
+        "claude-code",
+        "codex"
+      ],
+      "version": "1.0.0",
+      "dependencies": [],
+      "origin": "upstream-oss"
+    },
+    {
+      "name": "addyosmani/ci-cd-and-automation",
+      "description": "Automated CI checks, build verification, and safe deployment pipelines.",
+      "category": "devops",
+      "github_source_url": "https://github.com/addyosmani/agent-skills",
+      "license": "MIT",
+      "local_path": "~/.gemini/config/skills/ci-cd-and-automation",
+      "compatibility": [
+        "antigravity",
+        "claude-code",
+        "codex"
+      ],
+      "version": "1.0.0",
+      "dependencies": [],
+      "origin": "upstream-oss"
+    },
+    {
+      "name": "addyosmani/documentation-and-adrs",
+      "description": "Architecture Decision Records and maintainable project docs.",
+      "category": "management",
+      "github_source_url": "https://github.com/addyosmani/agent-skills",
+      "license": "MIT",
+      "local_path": "~/.gemini/config/skills/documentation-and-adrs",
+      "compatibility": [
+        "antigravity",
+        "claude-code",
+        "codex"
+      ],
+      "version": "1.0.0",
+      "dependencies": [],
+      "origin": "upstream-oss"
+    },
+    {
+      "name": "vercel/react-best-practices",
+      "description": "40+ prioritized React and Next.js performance & rendering rules from Vercel Engineering.",
+      "category": "frontend",
+      "github_source_url": "https://github.com/vercel-labs/agent-skills",
+      "license": "MIT",
+      "local_path": "~/.gemini/config/skills/react-best-practices",
+      "compatibility": [
+        "antigravity",
+        "claude-code",
+        "codex"
+      ],
+      "version": "1.0.0",
+      "dependencies": [],
+      "origin": "upstream-oss"
+    },
+    {
+      "name": "vercel/composition-patterns",
+      "description": "Scalable React component composition patterns avoiding boolean-prop explosion.",
+      "category": "frontend",
+      "github_source_url": "https://github.com/vercel-labs/agent-skills",
+      "license": "MIT",
+      "local_path": "~/.gemini/config/skills/composition-patterns",
+      "compatibility": [
+        "antigravity",
+        "claude-code",
+        "codex"
+      ],
+      "version": "1.0.0",
+      "dependencies": [],
+      "origin": "upstream-oss"
+    },
+    {
+      "name": "vercel/web-design-guidelines",
+      "description": "UI audit guidelines covering layout, typography, interaction, and accessibility.",
+      "category": "design",
+      "github_source_url": "https://github.com/vercel-labs/agent-skills",
+      "license": "MIT",
+      "local_path": "~/.gemini/config/skills/web-design-guidelines",
+      "compatibility": [
+        "antigravity",
+        "claude-code",
+        "codex"
+      ],
+      "version": "1.0.0",
+      "dependencies": [],
+      "origin": "upstream-oss"
+    },
+    {
+      "name": "cybersecurity-skills",
+      "description": "817 production-grade cybersecurity skills mapped to MITRE ATT&CK, NIST CSF, and OWASP.",
+      "category": "security",
+      "github_source_url": "https://github.com/mukul975/Anthropic-Cybersecurity-Skills",
+      "license": "Apache-2.0",
+      "local_path": "~/.gemini/config/plugins/cybersecurity-skills",
+      "compatibility": [
+        "antigravity",
+        "claude-code",
+        "codex"
+      ],
+      "version": "1.3.0",
+      "dependencies": [],
+      "origin": "installed-plugin"
+    },
+    {
+      "name": "modern-web-guidance/modern-web-guidance",
+      "description": "Google Chrome modern HTML5, CSS, JS, and Chrome Extension best practices.",
+      "category": "frontend",
+      "github_source_url": "https://github.com/GoogleChrome/modern-web-guidance",
+      "license": "Apache-2.0",
+      "local_path": "~/.gemini/config/plugins/modern-web-guidance-plugin/skills/modern-web-guidance",
+      "compatibility": [
+        "antigravity",
+        "claude-code",
+        "codex"
+      ],
+      "version": "1.0.5",
+      "dependencies": [],
+      "origin": "installed-plugin"
+    },
+    {
+      "name": "chrome-devtools/chrome-devtools",
+      "description": "Browser automation, network/DOM inspection, and debugging with Chrome DevTools MCP.",
+      "category": "testing",
+      "github_source_url": "https://github.com/ChromeDevTools/chrome-devtools-mcp",
+      "license": "Apache-2.0",
+      "local_path": "~/.gemini/config/plugins/chrome-devtools-plugin/skills/chrome-devtools",
+      "compatibility": [
+        "antigravity",
+        "claude-code",
+        "codex"
+      ],
+      "version": "1.14.0",
+      "dependencies": [],
+      "origin": "installed-plugin"
+    },
+    {
+      "name": "chrome-devtools/a11y-debugging",
+      "description": "Accessibility auditing via Chrome DevTools MCP.",
+      "category": "design",
+      "github_source_url": "https://github.com/ChromeDevTools/chrome-devtools-mcp",
+      "license": "Apache-2.0",
+      "local_path": "~/.gemini/config/plugins/chrome-devtools-plugin/skills/a11y-debugging",
+      "compatibility": [
+        "antigravity",
+        "claude-code",
+        "codex"
+      ],
+      "version": "1.14.0",
+      "dependencies": [],
+      "origin": "installed-plugin"
+    },
+    {
+      "name": "chrome-devtools/debug-optimize-lcp",
+      "description": "Core Web Vitals LCP profiling and optimization via Chrome DevTools MCP.",
+      "category": "frontend",
+      "github_source_url": "https://github.com/ChromeDevTools/chrome-devtools-mcp",
+      "license": "Apache-2.0",
+      "local_path": "~/.gemini/config/plugins/chrome-devtools-plugin/skills/debug-optimize-lcp",
+      "compatibility": [
+        "antigravity",
+        "claude-code",
+        "codex"
+      ],
+      "version": "1.14.0",
+      "dependencies": [],
+      "origin": "installed-plugin"
+    },
+    {
+      "name": "chrome-devtools/inspect-in-devtools",
+      "description": "Interactive DOM/network/UI inspection via Chrome DevTools MCP.",
+      "category": "reverse-engineering",
+      "github_source_url": "https://github.com/ChromeDevTools/chrome-devtools-mcp",
+      "license": "Apache-2.0",
+      "local_path": "~/.gemini/config/plugins/chrome-devtools-plugin/skills/inspect-in-devtools",
+      "compatibility": [
+        "antigravity",
+        "claude-code",
+        "codex"
+      ],
+      "version": "1.14.0",
+      "dependencies": [],
+      "origin": "installed-plugin"
+    },
+    {
+      "name": "seo-geo-aeo/seo-geo-aeo",
+      "description": "Technical SEO, Generative Engine Optimization (GEO), and Answer Engine Optimization (AEO) audits.",
+      "category": "seo",
+      "github_source_url": "https://github.com/SNLabat/SEO-GEO-AEO-Skill",
+      "license": "MIT",
+      "local_path": "~/.gemini/config/plugins/seo-geo-aeo-plugin/skills/seo-geo-aeo",
+      "compatibility": [
+        "antigravity",
+        "claude-code",
+        "codex"
+      ],
+      "version": "1.0.0",
+      "dependencies": [],
+      "origin": "installed-plugin"
+    },
+    {
+      "name": "andrej-karpathy-skills",
+      "description": "LLM coding guardrails: surface assumptions, simplify abstractions, avoid unrequested edits.",
+      "category": "management",
+      "github_source_url": "https://github.com/multica-ai/andrej-karpathy-skills",
+      "license": "MIT",
+      "local_path": "~/.gemini/config/plugins/andrej-karpathy-skills/skills/karpathy-guidelines",
+      "compatibility": [
+        "antigravity",
+        "claude-code",
+        "codex"
+      ],
+      "version": "1.0.0",
+      "dependencies": [],
+      "origin": "installed-plugin"
+    },
+    {
+      "name": "graphify",
+      "description": "Build queryable AST & multimodal knowledge graphs of unfamiliar codebases.",
+      "category": "reverse-engineering",
+      "github_source_url": "https://github.com/Graphify-Labs/graphify",
+      "license": "Apache-2.0",
+      "local_path": "~/.gemini/config/skills/gsd-graphify",
+      "compatibility": [
+        "antigravity",
+        "claude-code",
+        "codex"
+      ],
+      "version": "1.0.0",
+      "dependencies": [],
+      "origin": "installed-plugin"
+    },
+    {
+      "name": "wshobson/reverse-engineering",
+      "description": "Binary analysis, protocol reverse engineering, memory forensics, and anti-reversing patterns.",
+      "category": "reverse-engineering",
+      "github_source_url": "https://github.com/wshobson/agents",
+      "license": "MIT",
+      "local_path": "~/.gemini/config/plugins/wshobson-reverse-engineering",
+      "compatibility": [
+        "antigravity",
+        "claude-code",
+        "codex"
+      ],
+      "version": "1.0.0",
+      "dependencies": [],
+      "origin": "upstream-oss"
+    },
+    {
+      "name": "sickn33/agentic-awesome-skills",
+      "description": "Catalog of 4,028+ community SKILL.md skills with AAS Core MCP discovery.",
+      "category": "management",
+      "github_source_url": "https://github.com/sickn33/agentic-awesome-skills",
+      "license": "MIT",
+      "local_path": "external-catalog (npx/MCP)",
+      "compatibility": [
+        "antigravity",
+        "claude-code",
+        "codex"
+      ],
+      "version": "23.7.0",
+      "dependencies": [],
+      "origin": "upstream-oss"
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+# Environment & Secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+id_rsa*
+
+# Local Build & Cache Artifacts
+dist/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+node_modules/
+.cache/
+
+# Local Runtime State & Personal Configs
+.orchestra/
+mcp/mcp_config.local.json
+.DS_Store
+Thumbs.db

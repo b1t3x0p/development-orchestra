@@ -1,0 +1,22 @@
+{
+  "project": "{{PROJECT_NAME}}",
+  "updated_at": "2026-01-01T00:00:00Z",
+  "tasks": [
+    {
+      "id": "T-01",
+      "title": "Define objectives and acceptance criteria",
+      "owner": "goal",
+      "depends_on": [],
+      "files": [".orchestra/GOAL.md"],
+      "status": "pending"
+    },
+    {
+      "id": "T-02",
+      "title": "Create milestone implementation plan",
+      "owner": "project-manager",
+      "depends_on": ["T-01"],
+      "files": [".orchestra/TASKS.json", ".orchestra/STATE.md"],
+      "status": "pending"
+    }
+  ]
+}
