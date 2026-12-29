@@ -162,19 +162,31 @@ def verify_website_recon() -> None:
         t = threading.Thread(target=httpd.serve_forever, daemon=True)
         t.start()
         try:
-            res = subprocess.run(
-                ["python3", str(ROOT / "tools" / "website_recon.py"), f"http://127.0.0.1:{port}/", "--render"],
-                capture_output=True,
-                text=True,
-                check=True,
-            )
-            data = json.loads(res.stdout)
-            assert_true(data["title"] == "Local Recon Test", "website_recon title mismatch")
-            assert_true("Next.js" in data["detected_stack"], "Next.js marker not detected")
-            assert_true(data["design_tokens"]["css_custom_properties"].get("--brand-primary") == "#38bdf8", "CSS var missing")
-            assert_true("fadeIn" in data["design_tokens"]["keyframes"], "Keyframe missing")
-            assert_true("/api/v1/items" in data["api_hints"], "API hint missing")
-            assert_true("secret-cookie-value" not in res.stdout, "Cookie was not redacted!")
+            with tempfile.TemporaryDirectory() as snap_tmp:
+                res = subprocess.run(
+                    [
+                        "python3",
+                        str(ROOT / "tools" / "website_recon.py"),
+                        f"http://127.0.0.1:{port}/",
+                        "--render",
+                        "--out",
+                        snap_tmp,
+                    ],
+                    capture_output=True,
+                    text=True,
+                    check=True,
+                )
+                data = json.loads(res.stdout)
+                assert_true(data["title"] == "Local Recon Test", "website_recon title mismatch")
+                assert_true("Next.js" in data["detected_stack"], "Next.js marker not detected")
+                assert_true(data["design_tokens"]["css_custom_properties"].get("--brand-primary") == "#38bdf8", "CSS var missing")
+                assert_true("fadeIn" in data["design_tokens"]["keyframes"], "Keyframe missing")
+                assert_true("/api/v1/items" in data["api_hints"], "API hint missing")
+                assert_true("secret-cookie-value" not in res.stdout, "Cookie was not redacted!")
+                assert_true((Path(snap_tmp) / "rendered.html").exists(), "rendered.html snapshot missing")
+                assert_true((Path(snap_tmp) / "design-tokens.json").exists(), "design-tokens.json missing")
+                assert_true((Path(snap_tmp) / "blueprint.json").exists(), "blueprint.json missing")
+                assert_true((Path(snap_tmp) / "styles" / "inline.css").exists(), "inline.css missing")
         finally:
             httpd.shutdown()
 

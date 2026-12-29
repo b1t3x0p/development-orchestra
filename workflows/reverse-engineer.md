@@ -16,12 +16,14 @@ If `{{input}}` is empty, inspect `.orchestra/GOAL.md` and `.orchestra/STATE.md` 
 
 Confirm the target URL, HAR capture, codebase, or binary is owned by the user or explicitly authorized. Never bypass CAPTCHAs, WAF challenges, paywalls, or auth walls.
 
-## Mode A — Website Reverse Engineering (`--mode website` or URL target)
+## Mode A — Website Reverse Engineering (`--mode website` or `--mode frontend` for Frontend Replica)
 
-1. **`@website-reverse-engineer` Surface Recon:** Run `python3 tools/website_recon.py <url>` (and Playwright/Chrome DevTools MCP if interactive) to fingerprint framework, rendering mode, meta/SEO tags, and security headers.
-2. **Design & Layout Extraction:** Extract CSS custom properties, typography, color palette, breakpoints, and component tree into `design-tokens.json`.
-3. **Network & API Reconstruction:** `@api-reverse-engineer` inspects XHR/Fetch/GraphQL/WebSocket flows (strictly redacting cookies/tokens/PII) into `api-contract.openapi.yaml`.
-4. **Blueprint Synthesis:** Produce `WEBSITE_RE_REPORT.md` + Mermaid diagrams and hand off clean-room specs to `@solution-architect`.
+1. **`@website-reverse-engineer` Rendered Snapshot:** Run `python3 tools/website_recon.py <url> --render --out .orchestra/website-snapshot` (plus Antigravity `browser` subagent / `chrome-devtools-plugin` for desktop `1440px` + mobile `390px` visual checks) to capture `rendered.html`, `styles/*.css`, `design-tokens.json`, layout sections, headings outline, SVGs/media, and security headers.
+2. **Frontend Replica Mode (`--mode frontend` — No Backend Required):**
+   - `@ui-ux-designer` + `@design-system-engineer` map extracted `design-tokens.json` (palette, typography, spacing, `@keyframes`) and `layout_sections` into clean Tailwind/CSS variables and components.
+   - `@frontend-developer` / `@nextjs-specialist` rebuilds the faithful responsive frontend UI using clean components and local mock JSON data (without needing backend, database, or private APIs).
+   - `@cross-browser-tester` / `browser` subagent verifies desktop + mobile layout parity.
+3. **Full Architecture Blueprint Mode (`--mode website`):** `@api-reverse-engineer` also reconstructs observed XHR/Fetch/GraphQL/WebSocket flows (cookies/tokens redacted) into `api-contract.openapi.yaml` and `WEBSITE_RE_REPORT.md` for `@solution-architect`.
 
 ## Mode B — Codebase / Protocol / Binary Reverse Engineering (`--mode codebase|binary`)
 
