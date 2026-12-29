@@ -136,11 +136,16 @@ def verify_website_recon() -> None:
     html = (
         '<!doctype html><html><head><title>Local Recon Test</title>'
         '<meta name="description" content="Test site">'
+        '<meta property="og:title" content="Local OG">'
         '<link rel="canonical" href="http://127.0.0.1/test">'
+        '<link rel="manifest" href="/manifest.webmanifest">'
         '<style>:root { --brand-primary: #38bdf8; } body { font-family: Inter, sans-serif; } @keyframes fadeIn { from { opacity: 0; } }</style>'
         '<script src="/_next/static/chunks/main.js"></script>'
+        '<script src="/_astro/client.js"></script>'
         '<script type="application/ld+json">{"@type":"WebSite"}</script>'
-        '</head><body><header id="top"></header><main><div id="app" class="flex px-4">Hello</div></main>'
+        '</head><body><header id="top"></header><main><div id="app" class="flex px-4">Hello</div>'
+        '<canvas id="hero-3d"></canvas><iframe src="https://player.vimeo.com/video/12345"></iframe>'
+        '<img src="/hero.webp" fetchpriority="high"></main>'
         '<script id="__NEXT_DATA__">{}</script>'
         '<script>document.getElementById("app").setAttribute("data-rendered","yes"); fetch("/api/v1/items");</script>'
         '</body></html>'
@@ -179,6 +184,10 @@ def verify_website_recon() -> None:
                 data = json.loads(res.stdout)
                 assert_true(data["title"] == "Local Recon Test", "website_recon title mismatch")
                 assert_true("Next.js" in data["detected_stack"], "Next.js marker not detected")
+                for marker in ("Astro", "Three.js / WebGL", "Vimeo", "PWA", "Open Graph", "Priority Hints"):
+                    assert_true(marker in data["detected_stack"], f"{marker} marker not detected")
+                assert_true(data["canvas_count"] == 1, "Canvas count mismatch")
+                assert_true(data["pwa_manifest"] == "/manifest.webmanifest", "PWA manifest missing")
                 assert_true(data["design_tokens"]["css_custom_properties"].get("--brand-primary") == "#38bdf8", "CSS var missing")
                 assert_true("fadeIn" in data["design_tokens"]["keyframes"], "Keyframe missing")
                 assert_true("/api/v1/items" in data["api_hints"], "API hint missing")

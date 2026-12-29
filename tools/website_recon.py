@@ -29,6 +29,10 @@ class _PageInspector(HTMLParser):
         self.sections: list[dict[str, str]] = []
         self.headings: list[dict[str, str]] = []
         self.svg_count = 0
+        self.canvas_count = 0
+        self.video_embeds: list[str] = []
+        self.manifest_href: str | None = None
+        self.priority_hints: list[str] = []
         self.image_srcs: list[str] = []
         self._in_json_ld = False
         self._in_style = False
@@ -47,6 +51,8 @@ class _PageInspector(HTMLParser):
                 self.metas[key.lower()] = attr_map["content"]
         elif tag == "link":
             self.links.append({"rel": attr_map.get("rel", ""), "href": attr_map.get("href", "")})
+            if "manifest" in attr_map.get("rel", "").lower() and attr_map.get("href"):
+                self.manifest_href = attr_map["href"]
         elif tag == "style":
             self._in_style = True
             self._buf = []
@@ -73,8 +79,16 @@ class _PageInspector(HTMLParser):
             self._buf = []
         elif tag == "svg":
             self.svg_count += 1
+        elif tag == "canvas":
+            self.canvas_count += 1
+        elif tag in ("video", "iframe", "source"):
+            src = attr_map.get("src") or attr_map.get("data-src")
+            if src:
+                self.video_embeds.append(src)
         elif tag == "img" and attr_map.get("src"):
             self.image_srcs.append(attr_map["src"])
+        if attr_map.get("fetchpriority"):
+            self.priority_hints.append(f"{tag}:{attr_map['fetchpriority']}")
 
     def handle_endtag(self, tag: str) -> None:
         if tag == "title" and self._in_title:
@@ -161,19 +175,28 @@ def _extract_api_hints(blobs: list[str]) -> list[str]:
     return sorted(set(patterns + ws_urls))[:30]
 
 
-def detect_stack(html: str, headers: dict[str, str], scripts: list[str]) -> list[str]:
+def detect_stack(html: str, headers: dict[str, str], scripts: list[str], parser: _PageInspector) -> list[str]:
     markers: list[str] = []
-    joined_scripts = " ".join(scripts)
+    joined_scripts = " ".join(scripts).lower()
+    joined_videos = " ".join(parser.video_embeds).lower()
+    html_lower = html.lower()
     checks = [
         ("Next.js", "__NEXT_DATA__" in html or "/_next/static/" in joined_scripts or "next" in headers.get("x-powered-by", "").lower()),
         ("Nuxt", "__NUXT__" in html or "/_nuxt/" in joined_scripts),
-        ("React", "data-reactroot" in html or "react" in joined_scripts.lower()),
-        ("Vue", "data-v-" in html or "vue" in joined_scripts.lower()),
+        ("Astro", "astro-island" in html or "/_astro/" in joined_scripts or "astro" in html_lower and "data-astro-" in html_lower),
+        ("React", "data-reactroot" in html or "react" in joined_scripts),
+        ("Vue", "data-v-" in html or "vue" in joined_scripts),
         ("Angular", "ng-version" in html),
-        ("Astro", "astro-island" in html or "/_astro/" in joined_scripts),
         ("SvelteKit", "__sveltekit" in html or "/_app/immutable/" in joined_scripts),
         ("Vite", "/@vite/" in joined_scripts or 'type="module"' in html),
         ("Tailwind CSS", bool(re.search(r'class="[^"]*\b(?:flex|grid|px-\d|py-\d|text-\w+-\d{3})\b', html))),
+        ("Three.js / WebGL", "three" in joined_scripts or "three" in html_lower or parser.canvas_count > 0),
+        ("GSAP / Motion", "gsap" in joined_scripts or "framer-motion" in joined_scripts or "lenis" in joined_scripts),
+        ("Vimeo", "vimeo.com" in joined_videos or "vimeo.com" in joined_scripts or "player.vimeo.com" in html_lower),
+        ("PWA", bool(parser.manifest_href) or "serviceworker" in html_lower),
+        ("Open Graph", any(k.startswith("og:") for k in parser.metas)),
+        ("Priority Hints", bool(parser.priority_hints)),
+        ("Cloudflare", "cloudflare" in headers.get("server", "").lower() or "cloudflareinsights.com" in joined_scripts),
     ]
     for label, matched in checks:
         if matched:
@@ -225,13 +248,17 @@ def inspect_url(url: str, timeout: int = 10, render: bool = False, out_dir: Path
         "http_status": status,
         "render_mode": "headless-chromium" if rendered_dom else "static-html",
         "title": parser.title,
-        "detected_stack": detect_stack(html_to_parse, raw_headers, parser.scripts),
+        "detected_stack": detect_stack(html_to_parse, raw_headers, parser.scripts, parser),
         "meta": parser.metas,
         "canonical": next((l["href"] for l in parser.links if l.get("rel") == "canonical"), None),
+        "pwa_manifest": parser.manifest_href,
+        "priority_hints": parser.priority_hints[:20],
         "layout_sections": parser.sections[:60],
         "headings_outline": parser.headings[:40],
         "design_tokens": design_tokens,
         "svg_count": parser.svg_count,
+        "canvas_count": parser.canvas_count,
+        "video_embeds": parser.video_embeds[:20],
         "images_sample": parser.image_srcs[:30],
         "stylesheets": stylesheets[:20],
         "scripts_count": len(parser.scripts),
