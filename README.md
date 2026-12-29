@@ -97,9 +97,28 @@ python3 tools/website_recon.py https://staging.your-site.local
 ```
 Produces `WEBSITE_RE_REPORT.md`, `design-tokens.json`, and `api-contract.openapi.yaml` (cookies/tokens redacted). Only inspect owned, local, staging, or explicitly authorized targets; never bypass CAPTCHAs or login gates.
 
-### 3. Local Utilities & Verification
+### 3. Pre-Built Starter Templates (1-Command Scaffolding)
+Jump-start new 3D websites, configurators, SaaS apps, studio portfolios, and docs portals without boilerplate setup:
+
+| Template ID | Stack | Best For |
+| :--- | :--- | :--- |
+| `scrollytelling-astro-three` | Astro 5 + Three.js + Tailwind v4 | Pinned 3D product launches & scroll-coupled WebGL showcases |
+| `3d-product-configurator` | Vite + Three.js + `OrbitControls` + PBR | Interactive 3D hardware/product viewers & material switchers |
+| `saas-nextjs-app` | Next.js 15 + React 19 + Tailwind v4 | Full-stack SaaS landing, pricing toggle, dashboard & `/api/health` |
+| `agency-portfolio-motion` | Astro 5 + Tailwind v4 + IO Motion | Editorial dark-mode studio/agency portfolio sites |
+| `docs-blog-mdx` | Astro 5 Content Collections | Zero-JS documentation portals, changelogs & technical blogs |
+
+```bash
+python3 tools/scaffold_site.py --list
+python3 tools/scaffold_site.py --template scrollytelling-astro-three --name my-3d-site --dest ./my-3d-site
+# Or via the npm package CLI:
+development-orchestra scaffold -t 3d-product-configurator -n product-stage -d ./product-stage
+```
+
+### 4. Local Utilities & Verification
 ```bash
 python3 tools/skill_registry.py reverse          # Search 57 indexed custom + OSS skills
+python3 tools/scaffold_site.py --list            # List 5 starter site templates
 python3 tools/orchestra_state.py validate        # Validate .orchestra/ DAG, locks & evidence
 python3 tools/website_recon.py <url> --render --scroll-frames 20 --inspect-webgl
 python3 tools/video_storyboard.py <video.mp4>    # Scene-change beat storyboard (ffmpeg)

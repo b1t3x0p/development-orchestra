@@ -1,0 +1,28 @@
+---
+import '../styles/global.css';
+const { title = '{{PROJECT_TITLE}} — Digital Studio' } = Astro.props;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+  </head>
+  <body class="bg-[var(--color-obsidian)] text-[var(--color-cream)] antialiased">
+    <slot />
+    <script>
+      const els = document.querySelectorAll('.reveal');
+      const io = new IntersectionObserver((entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            io.unobserve(entry.target);
+          }
+        }
+      }, { threshold: 0.15 });
+      els.forEach((el) => io.observe(el));
+    </script>
+  </body>
+</html>

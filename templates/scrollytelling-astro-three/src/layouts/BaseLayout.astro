@@ -1,0 +1,28 @@
+---
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const {
+  title = '{{PROJECT_TITLE}}',
+  description = 'Interactive 3D WebGL scrollytelling experience built with Astro and Three.js.',
+} = Astro.props;
+import '../styles/tokens.css';
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <title>{title}</title>
+  </head>
+  <body class="bg-[var(--color-canvas)] text-[var(--color-ink)] font-[var(--font-body)] antialiased selection:bg-[var(--color-accent)] selection:text-black">
+    <a href="#main-content" class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:rounded focus:bg-white focus:px-4 focus:py-2 focus:text-black">
+      Skip to content
+    </a>
+    <slot />
+  </body>
+</html>

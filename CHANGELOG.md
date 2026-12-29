@@ -1,5 +1,16 @@
 # Changelog
 
+## [1.3.0] - 2026-12-29
+
+### Added
+- **5 Pre-Built Starter Site Templates (`templates/CATALOG.json`)**:
+  - `scrollytelling-astro-three`: Full runnable Astro 5 + Three.js + Tailwind CSS v4 3D scrollytelling starter (upgraded with `manualChunks`, `SceneCanvas.ts`, and `html.no-webgl` fallback).
+  - `3d-product-configurator`: Vite + TypeScript + Three.js PBR viewer with `OrbitControls`, `RoomEnvironment`, material swatch controls, and camera preset tweening.
+  - `saas-nextjs-app`: Next.js 15 App Router + React 19 + Tailwind CSS v4 landing, pricing toggle, dashboard overview, and `/api/health`.
+  - `agency-portfolio-motion`: Astro 5 + Tailwind v4 editorial portfolio with reduced-motion-safe reveal choreography.
+  - `docs-blog-mdx`: Zero-JS Astro Content Collections documentation and blog starter.
+- **`tools/scaffold_site.py` + `site_scaffold` MCP tool + `development-orchestra scaffold` CLI subcommand**: 1-command scaffolding with placeholder substitution (`{{PROJECT_NAME}}`, `{{PROJECT_TITLE}}`).
+
 ## [1.2.0] - 2026-12-29
 
 ### Added

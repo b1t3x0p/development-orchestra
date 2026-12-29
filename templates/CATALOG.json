@@ -1,0 +1,60 @@
+{
+  "schema_version": "1.0.0",
+  "templates": [
+    {
+      "id": "scrollytelling-astro-three",
+      "name": "3D Scrollytelling Showcase (Astro + Three.js)",
+      "category": "3d-web",
+      "stack": ["Astro 5", "Three.js", "Tailwind CSS v4", "TypeScript"],
+      "description": "Pinned scroll-track WebGL showcase with triplanar UVs, dynamic manualChunks splitting, damped camera beats, html.no-webgl fallback, and Playwright CWV harness.",
+      "recommended_for": ["3D product launches", "cinematic scroll sites", "brand storytelling"],
+      "entry": "src/pages/index.astro",
+      "dev_command": "npm run dev",
+      "build_command": "npm run build"
+    },
+    {
+      "id": "3d-product-configurator",
+      "name": "3D Product Configurator & Viewer (Vite + Three.js)",
+      "category": "3d-web",
+      "stack": ["Vite 6", "Three.js", "RoomEnvironment", "GLTFLoader/DRACOLoader", "TypeScript"],
+      "description": "Interactive 3D product stage with OrbitControls, PBR finish/colorway swatches, camera preset tweening, wireframe/bounds inspection, and html.no-webgl fallback.",
+      "recommended_for": ["hardware configurators", "ecommerce 3D viewers", "glb/gltf model showcases"],
+      "entry": "src/main.ts",
+      "dev_command": "npm run dev",
+      "build_command": "npm run build"
+    },
+    {
+      "id": "saas-nextjs-app",
+      "name": "Full-Stack SaaS Starter (Next.js App Router + Tailwind)",
+      "category": "saas",
+      "stack": ["Next.js 15", "React 19", "TypeScript", "Tailwind CSS v4"],
+      "description": "SaaS marketing landing page with monthly/annual pricing toggle, authenticated dashboard shell with KPI table, and /api/health endpoint.",
+      "recommended_for": ["SaaS web apps", "B2B dashboards", "subscription products"],
+      "entry": "src/app/page.tsx",
+      "dev_command": "npm run dev",
+      "build_command": "npm run build"
+    },
+    {
+      "id": "agency-portfolio-motion",
+      "name": "Creative Studio & Agency Portfolio (Astro + Motion)",
+      "category": "marketing",
+      "stack": ["Astro 5", "TypeScript", "Tailwind CSS v4", "IntersectionObserver"],
+      "description": "Editorial dark-mode studio portfolio with kinetic hero, case-study grid, sticky capability index, and reduced-motion-safe reveal choreography.",
+      "recommended_for": ["creative agencies", "design studios", "developer/architect portfolios"],
+      "entry": "src/pages/index.astro",
+      "dev_command": "npm run dev",
+      "build_command": "npm run build"
+    },
+    {
+      "id": "docs-blog-mdx",
+      "name": "Documentation & Engineering Blog (Astro Content)",
+      "category": "content",
+      "stack": ["Astro 5", "Content Collections", "Markdown/MDX", "TypeScript"],
+      "description": "Zero-JS-by-default documentation and changelog portal with sidebar navigation, schema-validated frontmatter, and accessible keyboard search.",
+      "recommended_for": ["developer documentation", "open-source hubs", "technical blogs"],
+      "entry": "src/pages/index.astro",
+      "dev_command": "npm run dev",
+      "build_command": "npm run build"
+    }
+  ]
+}

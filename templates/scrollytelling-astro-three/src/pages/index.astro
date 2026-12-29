@@ -1,0 +1,77 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout title="{{PROJECT_TITLE}} — Interactive 3D Showcase">
+  <main id="main-content">
+    <section id="scroll-stage" class="sticky-track relative min-h-[300vh]">
+      <div class="sticky top-0 flex h-screen w-full items-center justify-center overflow-hidden">
+        <canvas id="scene-canvas" class="h-full w-full" aria-label="Interactive 3D product stage"></canvas>
+        <div id="stage-fallback" class="absolute inset-0 place-items-center bg-[radial-gradient(circle_at_center,rgba(249,115,22,0.25),transparent_60%)] p-8 text-center">
+          <div class="max-w-md rounded-2xl border border-white/10 bg-[var(--color-surface)] p-6">
+            <p class="text-sm uppercase tracking-widest text-[var(--color-accent)]">Static Fallback</p>
+            <h2 class="mt-2 font-[var(--font-display)] text-2xl font-semibold">WebGL unavailable on this device</h2>
+            <p class="mt-2 text-sm text-[var(--color-muted)]">All product specifications and scroll chapters remain accessible below.</p>
+          </div>
+        </div>
+        <div class="pointer-events-none absolute inset-x-0 bottom-8 mx-auto flex max-w-5xl items-end justify-between px-6">
+          <div>
+            <p class="text-xs uppercase tracking-[0.25em] text-[var(--color-accent)]">{{PROJECT_TITLE}}</p>
+            <h1 id="beat-heading" class="mt-2 font-[var(--font-display)] text-4xl font-semibold tracking-tight md:text-6xl">
+              Precision Engineered in 3D
+            </h1>
+          </div>
+          <span id="beat-progress" class="rounded-full border border-white/15 bg-black/50 px-4 py-1.5 font-mono text-xs text-[var(--color-muted)]">
+            0%
+          </span>
+        </div>
+      </div>
+    </section>
+
+    <section class="mx-auto grid max-w-5xl gap-6 px-6 py-24 md:grid-cols-3">
+      <article class="rounded-2xl border border-white/10 bg-[var(--color-surface)] p-6">
+        <h2 class="font-[var(--font-display)] text-lg font-semibold">01. Dynamic Chunking</h2>
+        <p class="mt-2 text-sm text-[var(--color-muted)]">Three.js is loaded dynamically and split cleanly from initial HTML payload.</p>
+      </article>
+      <article class="rounded-2xl border border-white/10 bg-[var(--color-surface)] p-6">
+        <h2 class="font-[var(--font-display)] text-lg font-semibold">02. Scroll-Coupled Optics</h2>
+        <p class="mt-2 text-sm text-[var(--color-muted)]">DOM-normalized sticky progress drives camera dolly and damped rotation.</p>
+      </article>
+      <article class="rounded-2xl border border-white/10 bg-[var(--color-surface)] p-6">
+        <h2 class="font-[var(--font-display)] text-lg font-semibold">03. WebGL & Motion Safe</h2>
+        <p class="mt-2 text-sm text-[var(--color-muted)]">Graceful html.no-webgl fallback and reduced-motion compliant animation.</p>
+      </article>
+    </section>
+  </main>
+
+  <script>
+    import { computeTrackProgress } from '../../ScrollTrackController';
+
+    async function boot() {
+      const track = document.getElementById('scroll-stage');
+      const canvas = document.getElementById('scene-canvas') as HTMLCanvasElement | null;
+      const badge = document.getElementById('beat-progress');
+      const heading = document.getElementById('beat-heading');
+      if (!canvas) return;
+
+      const { mountScrollyScene } = await import('../components/SceneCanvas');
+      const handle = mountScrollyScene(canvas);
+      const beats = ['Precision Engineered in 3D', 'Scroll-Synchronized Telemetry', 'Ready for Draco GLB Assets'];
+
+      const sync = () => {
+        const p = computeTrackProgress(track);
+        handle?.setProgress(p);
+        if (badge) badge.textContent = `${Math.round(p * 100)}%`;
+        if (heading) {
+          const idx = Math.min(beats.length - 1, Math.floor(p * beats.length));
+          heading.textContent = beats[idx];
+        }
+      };
+      sync();
+      window.addEventListener('scroll', sync, { passive: true });
+      window.addEventListener('beforeunload', () => handle?.dispose());
+    }
+
+    boot();
+  </script>
+</BaseLayout>

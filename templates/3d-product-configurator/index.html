@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{{PROJECT_TITLE}} — 3D Configurator</title>
+  </head>
+  <body>
+    <main class="shell">
+      <section class="viewport-wrap">
+        <canvas id="configurator-canvas" aria-label="Interactive 3D product viewer"></canvas>
+        <div id="webgl-fallback" class="fallback">
+          <h2>WebGL Unavailable</h2>
+          <p>Switch to static product specs or enable hardware acceleration.</p>
+        </div>
+      </section>
+      <aside class="panel" aria-label="Configuration controls">
+        <p class="eyebrow">Interactive 3D Stage</p>
+        <h1>{{PROJECT_TITLE}}</h1>
+        <p class="copy">Drag to orbit, scroll to inspect tolerances, or pick a finish preset below.</p>
+        <div class="group">
+          <span class="label">Material Finish</span>
+          <div class="swatches" role="group" aria-label="Material finish presets">
+            <button type="button" class="swatch active" data-color="#18181b" data-metal="0.9" data-rough="0.18">Obsidian</button>
+            <button type="button" class="swatch" data-color="#e4e4e7" data-metal="0.95" data-rough="0.12">Brushed Alloy</button>
+            <button type="button" class="swatch" data-color="#f97316" data-metal="0.35" data-rough="0.28">Anodized Amber</button>
+          </div>
+        </div>
+        <div class="group">
+          <span class="label">Camera View</span>
+          <div class="views" role="group" aria-label="Camera presets">
+            <button type="button" class="view-btn active" data-view="hero">Hero</button>
+            <button type="button" class="view-btn" data-view="top">Top</button>
+            <button type="button" class="view-btn" data-view="detail">Detail</button>
+          </div>
+        </div>
+        <label class="toggle">
+          <input id="wireframe-toggle" type="checkbox" />
+          <span>Wireframe Inspection</span>
+        </label>
+      </aside>
+    </main>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

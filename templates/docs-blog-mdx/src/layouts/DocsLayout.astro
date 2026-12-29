@@ -1,0 +1,37 @@
+---
+import { getCollection } from 'astro:content';
+
+interface Props {
+  title?: string;
+}
+
+const { title = '{{PROJECT_TITLE}} Docs' } = Astro.props;
+const pages = (await getCollection('docs')).sort((a, b) => a.data.order - b.data.order);
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <style>
+      :root { color-scheme: dark; font-family: system-ui, sans-serif; background: #0b0d12; color: #eef2f6; }
+      body { margin: 0; display: grid; grid-template-columns: 260px 1fr; min-height: 100vh; }
+      aside { border-right: 1px solid #1f2430; padding: 1.5rem; }
+      main { max-width: 780px; padding: 2.5rem 2rem; line-height: 1.65; }
+      a { color: #7dd3fc; text-decoration: none; display: block; padding: 0.35rem 0; }
+      @media (max-width: 768px) { body { grid-template-columns: 1fr; } aside { border-right: 0; border-bottom: 1px solid #1f2430; } }
+    </style>
+  </head>
+  <body>
+    <aside aria-label="Documentation Navigation">
+      <a href="/"><strong>{{PROJECT_TITLE}}</strong></a>
+      <hr />
+      {pages.map((p) => <a href={`/docs/${p.id}`}>{p.data.title}</a>)}
+    </aside>
+    <main>
+      <slot />
+    </main>
+  </body>
+</html>

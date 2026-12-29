@@ -53,6 +53,20 @@ TOOLS_SPEC = [
             "required": ["url"],
         },
     },
+    {
+        "name": "site_scaffold",
+        "description": "List starter site templates or scaffold one (3D scrollytelling, 3D configurator, SaaS Next.js, agency portfolio, docs/blog).",
+        "inputSchema": {
+            "type": "object",
+            "properties": {
+                "action": {"type": "string", "enum": ["list", "scaffold"], "default": "list"},
+                "template": {"type": "string"},
+                "name": {"type": "string"},
+                "title": {"type": "string"},
+                "dest": {"type": "string"},
+            },
+        },
+    },
 ]
 
 
@@ -86,6 +100,20 @@ def handle_tool_call(name: str, arguments: dict) -> dict:
             flags.append("--render")
         out = _run_py("website_recon.py", flags)
         return {"content": [{"type": "text", "text": out}]}
+    if name == "site_scaffold":
+        action = str(arguments.get("action", "list"))
+        if action == "list":
+            out = _run_py("scaffold_site.py", ["--list", "--json"])
+            return {"content": [{"type": "text", "text": out}]}
+        flags = ["--template", str(arguments["template"])]
+        if arguments.get("name"):
+            flags.extend(["--name", str(arguments["name"])])
+        if arguments.get("title"):
+            flags.extend(["--title", str(arguments["title"])])
+        if arguments.get("dest"):
+            flags.extend(["--dest", str(arguments["dest"])])
+        out = _run_py("scaffold_site.py", flags)
+        return {"content": [{"type": "text", "text": out}]}
     raise ValueError(f"Unknown tool: {name}")
 
 
@@ -102,9 +130,11 @@ def main() -> int:
             continue
         try:
             if method == "initialize":
+                ver_file = ROOT / "VERSION"
+                srv_ver = ver_file.read_text(encoding="utf-8").strip() if ver_file.exists() else "1.3.0"
                 result = {
                     "protocolVersion": "2024-11-05",
-                    "serverInfo": {"name": "development-orchestra-mcp", "version": "1.2.0"},
+                    "serverInfo": {"name": "development-orchestra-mcp", "version": srv_ver},
                     "capabilities": {"tools": {}},
                 }
             elif method == "tools/list":

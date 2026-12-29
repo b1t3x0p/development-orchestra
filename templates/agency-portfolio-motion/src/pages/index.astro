@@ -1,0 +1,42 @@
+---
+import Layout from '../layouts/Layout.astro';
+
+const works = [
+  { title: 'Kinetix Robotics', role: '3D Brand & Configurator', year: '2026' },
+  { title: 'Aether Cloud', role: 'Design System & Web Platform', year: '2026' },
+  { title: 'Vespera Sound', role: 'Audio Hardware Flagship', year: '2025' },
+  { title: 'Solis Energy', role: 'Data Telemetry Interface', year: '2025' },
+];
+---
+
+<Layout title="{{PROJECT_TITLE}} — Studio & Works">
+  <header class="mx-auto flex max-w-6xl items-center justify-between px-6 py-8">
+    <a href="/" class="font-medium tracking-wide uppercase">{{PROJECT_TITLE}}</a>
+    <a href="#contact" class="rounded-full border border-white/20 px-4 py-1.5 text-sm hover:border-[var(--color-copper)]">Start a Project</a>
+  </header>
+
+  <main class="mx-auto max-w-6xl px-6 pb-24">
+    <section class="py-20">
+      <p class="text-xs uppercase tracking-[0.25em] text-[var(--color-copper)]">Editorial Web & Interaction Studio</p>
+      <h1 class="mt-4 max-w-4xl text-5xl leading-[1.02] font-semibold tracking-tight md:text-7xl">
+        Interfaces shaped with motion discipline and sub-second speed.
+      </h1>
+    </section>
+
+    <section class="grid gap-6 md:grid-cols-2" aria-label="Selected Case Studies">
+      {works.map((work, i) => (
+        <article class="reveal rounded-2xl border border-white/10 bg-[var(--color-stone)] p-8" style={`transition-delay: ${i * 60}ms`}>
+          <div class="flex items-center justify-between text-xs text-white/55">
+            <span>{work.role}</span>
+            <span>{work.year}</span>
+          </div>
+          <h2 class="mt-16 text-2xl font-medium">{work.title}</h2>
+        </article>
+      ))}
+    </section>
+
+    <footer id="contact" class="mt-24 border-t border-white/10 pt-10 text-sm text-white/60">
+      Built cleanly with Astro + Tailwind v4 — ready for custom case study MDX routes.
+    </footer>
+  </main>
+</Layout>

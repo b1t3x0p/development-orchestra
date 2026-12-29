@@ -246,9 +246,39 @@ def verify_har_tokens_mcp_and_version() -> str:
     )
     lines = [json.loads(line) for line in mcp_res.stdout.strip().splitlines()]
     assert_true(lines[0]["result"]["serverInfo"]["version"] == expected_ver or lines[0]["result"]["serverInfo"]["name"] == "development-orchestra-mcp", "MCP initialize failed")
-    assert_true(len(lines[1]["result"]["tools"]) == 4, "Expected 4 MCP tools from orchestra_mcp.py")
+    assert_true(len(lines[1]["result"]["tools"]) == 5, "Expected 5 MCP tools from orchestra_mcp.py")
     assert_true((ROOT / ".github" / "workflows" / "ci.yml").exists(), "Missing .github/workflows/ci.yml")
     assert_true((ROOT / ".github" / "workflows" / "release.yml").exists(), "Missing .github/workflows/release.yml")
+
+    # Verify starter templates catalog and scaffold_site.py across every template
+    catalog = json.loads((ROOT / "templates" / "CATALOG.json").read_text(encoding="utf-8"))
+    template_ids = [t["id"] for t in catalog.get("templates", [])]
+    assert_true(len(template_ids) == 5, f"Expected 5 site templates in CATALOG.json, found {len(template_ids)}")
+    with tempfile.TemporaryDirectory() as scf_tmp:
+        for tid in template_ids:
+            dest = Path(scf_tmp) / tid
+            scf = subprocess.run(
+                [
+                    "python3",
+                    str(ROOT / "tools" / "scaffold_site.py"),
+                    "--template",
+                    tid,
+                    "--name",
+                    f"test-{tid}",
+                    "--title",
+                    f"Test {tid}",
+                    "--dest",
+                    str(dest),
+                ],
+                capture_output=True,
+                text=True,
+                check=True,
+            )
+            scf_data = json.loads(scf.stdout)
+            assert_true(scf_data["status"] == "OK" and scf_data["files_created"] >= 5, f"Scaffold failed for {tid}")
+            tpl_pkg = json.loads((dest / "package.json").read_text(encoding="utf-8"))
+            assert_true(tpl_pkg["name"] == f"test-{tid}", f"Template placeholder not replaced in {tid}/package.json")
+            assert_true((dest / catalog["templates"][template_ids.index(tid)]["entry"]).exists(), f"Missing entry file for {tid}")
 
     pkg = json.loads((ROOT / "package.json").read_text(encoding="utf-8"))
     assert_true(pkg.get("name") == "@b1t3x0p/development-orchestra", "Unexpected package.json name")
