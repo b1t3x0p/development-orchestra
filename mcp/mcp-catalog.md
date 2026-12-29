@@ -14,3 +14,4 @@
 | **Reverse Engineering** | `website_recon.py` + Ghidra MCP + Graphify | `bethington/ghidra-mcp`, `Graphify-Labs/graphify` | Apache-2.0 / MIT | `@website-reverse-engineer`, `@binary-analysis-specialist`, `@architecture-discovery-engineer` | `python3 tools/website_recon.py` / Ghidra bridge |
 | **Containers & Cloud** | Docker CLI + Kubernetes MCP + Firebase MCP | `docker/mcp-gateway`, `Flux159/mcp-server-kubernetes` | MIT | `@docker-specialist`, `@kubernetes-engineer`, `@devops-engineer` | `docker` CLI / `npx firebase-tools mcp` |
 | **Design & Prototyping** | StitchMCP + `ui-ux-pro-max` | Google Stitch / `nextlevelbuilder/ui-ux-pro-max-skill` | MIT | `@ui-ux-designer`, `@design-system-engineer` | `${STITCH_API_KEY}` |
+| **Orchestra Native MCP** | `mcp/orchestra_mcp.py` | Development Orchestra (custom stdio MCP) | MIT | All agents | `python3 mcp/orchestra_mcp.py` |

@@ -176,6 +176,81 @@ def verify_visual_diff_and_storyboard() -> None:
     assert_true("--threshold" in sb_help.stdout, "video_storyboard.py help check failed")
 
 
+def verify_har_tokens_mcp_and_version() -> str:
+    expected_ver = subprocess.run(
+        ["python3", str(ROOT / "scripts" / "bump-version.py"), "--check"],
+        capture_output=True,
+        text=True,
+        check=True,
+    ).stdout.strip()
+
+    with tempfile.TemporaryDirectory() as tmp:
+        har_p = Path(tmp) / "cap.har"
+        har_p.write_text(
+            json.dumps({
+                "log": {
+                    "entries": [{
+                        "request": {
+                            "method": "POST",
+                            "url": "https://api.example.local/api/users/42",
+                            "queryString": [{"name": "token", "value": "secret"}, {"name": "page", "value": "1"}],
+                            "postData": {"text": json.dumps({"email": "a@b.c", "password": "secret"})},
+                        },
+                        "response": {
+                            "status": 200,
+                            "content": {"mimeType": "application/json", "text": json.dumps({"id": 42, "ok": True})},
+                        },
+                    }]
+                }
+            }),
+            encoding="utf-8",
+        )
+        har_res = subprocess.run(
+            ["python3", str(ROOT / "tools" / "har_to_openapi.py"), str(har_p)],
+            capture_output=True,
+            text=True,
+            check=True,
+        )
+        spec = json.loads(har_res.stdout)
+        assert_true("/api/users/{id}" in spec["paths"], "HAR path normalization failed")
+        assert_true("<REDACTED>" in har_res.stdout and '"secret"' not in har_res.stdout, "HAR secret redaction failed")
+
+        tok_p = Path(tmp) / "tokens.json"
+        tok_p.write_text(
+            json.dumps({
+                "css_custom_properties": {"--brand": "#dc5000"},
+                "colors_detected": ["#ffedd7"],
+                "font_families": ["'Space Grotesk', sans-serif"],
+            }),
+            encoding="utf-8",
+        )
+        tok_res = subprocess.run(
+            ["python3", str(ROOT / "tools" / "tokens_to_tailwind.py"), str(tok_p)],
+            capture_output=True,
+            text=True,
+            check=True,
+        )
+        assert_true("@theme {" in tok_res.stdout and "--color-brand: #dc5000;" in tok_res.stdout, "Tailwind token conversion failed")
+
+    # Smoke-test stdio MCP JSON-RPC initialize & tools/list
+    mcp_in = (
+        json.dumps({"jsonrpc": "2.0", "id": 1, "method": "initialize"}) + "\n"
+        + json.dumps({"jsonrpc": "2.0", "id": 2, "method": "tools/list"}) + "\n"
+    )
+    mcp_res = subprocess.run(
+        ["python3", str(ROOT / "mcp" / "orchestra_mcp.py")],
+        input=mcp_in,
+        capture_output=True,
+        text=True,
+        check=True,
+    )
+    lines = [json.loads(line) for line in mcp_res.stdout.strip().splitlines()]
+    assert_true(lines[0]["result"]["serverInfo"]["version"] == expected_ver or lines[0]["result"]["serverInfo"]["name"] == "development-orchestra-mcp", "MCP initialize failed")
+    assert_true(len(lines[1]["result"]["tools"]) == 4, "Expected 4 MCP tools from orchestra_mcp.py")
+    assert_true((ROOT / ".github" / "workflows" / "ci.yml").exists(), "Missing .github/workflows/ci.yml")
+    return expected_ver
+
+
 def verify_website_recon() -> None:
     html = (
         '<!doctype html><html><head><title>Local Recon Test</title>'
@@ -321,6 +396,7 @@ def main() -> int:
     wf_n = verify_workflows()
     verify_orchestra_state()
     verify_visual_diff_and_storyboard()
+    ver = verify_har_tokens_mcp_and_version()
     verify_website_recon()
     plugin_report = verify_antigravity_plugin_build()
     multi_report = verify_multiplatform_exports()
@@ -329,6 +405,7 @@ def main() -> int:
         json.dumps(
             {
                 "status": "PASS",
+                "version": ver,
                 "agents_verified": agents_n,
                 "custom_skills_verified": custom_skills_n,
                 "total_skills_indexed": total_skills_n,

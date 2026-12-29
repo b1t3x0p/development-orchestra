@@ -136,10 +136,14 @@ def _emit_agents(dest_agents: Path, platform: str, suffix: str = ".md") -> int:
     return n
 
 
+def _version() -> str:
+    return (ROOT / "VERSION").read_text(encoding="utf-8").strip()
+
+
 def export_claude_code(target: Path) -> dict:
     manifest = {
         "name": "development-orchestra",
-        "version": "1.0.0",
+        "version": _version(),
         "description": "Multi-agent AI engineering orchestra with 94 specialists, 13 custom skills, and 20 workflows.",
         "license": "MIT",
     }
@@ -184,7 +188,7 @@ def export_cursor(target: Path) -> dict:
 def export_gemini_cli(target: Path) -> dict:
     ext = {
         "name": "development-orchestra",
-        "version": "1.0.0",
+        "version": _version(),
         "description": "Multi-agent AI engineering orchestra for Gemini CLI.",
         "contextFileName": "GEMINI.md",
     }

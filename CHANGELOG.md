@@ -1,5 +1,13 @@
 # Changelog
 
+## [1.2.0] - 2026-12-29
+
+### Added
+- **94 specialist agents** (added `@threejs-specialist` and `@astro-specialist`, plus Blender MCP `.glb` provenance & WebGL performance rules).
+- **13 custom skills** / **57 indexed skills** (extracted `3d-webgl-scrollytelling/SKILL.md`).
+- Deep reverse-engineering & visual QA CLI suite: `website_recon.py --scroll-frames --inspect-webgl`, `tools/video_storyboard.py`, `tools/visual_diff.py` (SSIM), `tools/har_to_openapi.py`, `tools/tokens_to_tailwind.py`.
+- Machine-enforced DAG & done-task evidence validator (`tools/orchestra_state.py validate`), stdio MCP wrapper (`mcp/orchestra_mcp.py`), starter template (`templates/scrollytelling-astro-three/`), GitHub Actions CI (`.github/workflows/ci.yml`), and single-source `VERSION` sync (`scripts/bump-version.py`).
+
 ## [1.0.0] - 2026-12-29
 
 ### Added

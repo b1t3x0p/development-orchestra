@@ -98,6 +98,10 @@ python3 tools/orchestra_state.py validate        # Validate .orchestra/ DAG, loc
 python3 tools/website_recon.py <url> --render --scroll-frames 20 --inspect-webgl
 python3 tools/video_storyboard.py <video.mp4>    # Scene-change beat storyboard (ffmpeg)
 python3 tools/visual_diff.py --ref <r> --local <l> --min-ssim 0.70
+python3 tools/har_to_openapi.py <capture.har>    # Redacted OpenAPI 3.1 reconstruction
+python3 tools/tokens_to_tailwind.py <tokens.json> # Emit Tailwind v4 @theme + CSS vars
+python3 mcp/orchestra_mcp.py                     # Stdio MCP server for orchestra tools
+python3 scripts/bump-version.py --check          # Read single-source VERSION manifest
 python3 tests/verify_orchestra.py                # Verify agents, skills, TOML/JSON & exports
 bash scripts/security-scan.sh                    # Pre-publish secret & hygiene scan
 bash installers/antigravity/uninstall.sh         # Uninstall from Antigravity global config

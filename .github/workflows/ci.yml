@@ -1,0 +1,38 @@
+name: Development Orchestra CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  verify-and-scan:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install image & diff test dependencies
+        run: python -m pip install --upgrade pip pillow numpy
+
+      - name: Run full verification suite (94 agents, 13 skills, TOML/JSON, tools)
+        run: python3 tests/verify_orchestra.py
+
+      - name: Run security & secrets hygiene scan
+        run: bash scripts/security-scan.sh
+
+      - name: Build multiplatform exports and release ZIPs
+        run: |
+          python3 scripts/build-multiplatform.py --platform all --target dist/platforms
+          python3 scripts/build-release-zips.py --out dist/zips
+
+      - name: Upload release ZIP artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: development-orchestra-release-zips
+          path: dist/zips/*.zip

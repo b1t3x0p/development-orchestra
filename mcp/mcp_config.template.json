@@ -41,6 +41,10 @@
     "firebase": {
       "command": "npx",
       "args": ["-y", "firebase-tools@latest", "mcp"]
+    },
+    "development-orchestra": {
+      "command": "python3",
+      "args": ["mcp/orchestra_mcp.py"]
     }
   }
 }

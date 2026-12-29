@@ -45,10 +45,11 @@ def build_agent_plugins(out_root: Path) -> int:
         (plugin_dir / "agents").mkdir(parents=True, exist_ok=True)
         (plugin_dir / "skills" / f"role-{name}").mkdir(parents=True, exist_ok=True)
 
+        ver = (ROOT / "VERSION").read_text(encoding="utf-8").strip()
         manifest = {
             "name": name,
             "displayName": f"@{name} ({dept})",
-            "version": "1.0.0",
+            "version": ver,
             "description": desc,
             "logo": "assets/logo.svg",
             "author": {"name": "Development Orchestra Contributors"},

@@ -38,10 +38,11 @@ def build_plugin(out_dir: Path) -> None:
     (out_dir / "agents").mkdir(parents=True, exist_ok=True)
     (out_dir / "skills").mkdir(parents=True, exist_ok=True)
 
+    ver = (ROOT / "VERSION").read_text(encoding="utf-8").strip()
     manifest = {
         "name": "development-orchestra",
         "displayName": "Development Orchestra",
-        "version": "1.1.0",
+        "version": ver,
         "description": "Multi-agent AI software engineering organization with 94 specialist agents, 13 custom skills, and 20 workflows.",
         "logo": "assets/logo.svg",
         "author": {"name": "Development Orchestra Contributors"},
