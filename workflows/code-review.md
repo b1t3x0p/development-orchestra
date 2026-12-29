@@ -14,8 +14,8 @@ If `{{input}}` is empty, inspect `.orchestra/GOAL.md` and `.orchestra/STATE.md` 
 
 ## Protocol
 
-1. Inspect `git diff` / changed modules and `.orchestra/GOAL.md`.
-2. `@code-reviewer` + `@secure-code-reviewer` audit correctness, edge cases, abstractions, SQL/XSS/auth boundaries, and N+1 queries.
+1. Run `python3 tools/orchestra_state.py validate` (when `.orchestra/` exists) and inspect `git diff` / changed modules alongside `.orchestra/GOAL.md`.
+2. `@code-reviewer` + `@secure-code-reviewer` audit correctness, edge cases, abstractions, SQL/XSS/auth boundaries, N+1 queries, and verify done tasks carry observed execution evidence.
 3. Emit `CODE_REVIEW.md` with `Critical` / `Required` / `Optional` / `Nit` findings and `APPROVE` or `REQUEST_CHANGES` verdict.
 
 ## Handoff & Persistence

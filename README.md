@@ -2,7 +2,7 @@
 
 A complete, open-source-first **multi-agent AI engineering organization** for **website development**, **full-stack web apps**, and **authorized website & codebase reverse engineering** — built natively for **Google Antigravity** and ready for **Claude Code**, **OpenCode**, **OpenAI Codex CLI**, **Cursor**, **Gemini CLI**, and **GitHub Copilot**.
 
-Give `@goal` a project idea — or point `/reverse-engineer` at an authorized website or codebase — and coordinate **92 specialist agents across 11 departments**, **56 indexed skills**, **20 workflows**, shared `.orchestra/` state, and MCP tool integrations.
+Give `@goal` a project idea — or point `/reverse-engineer` at an authorized website or codebase — and coordinate **94 specialist agents across 11 departments**, **57 indexed skills**, **20 workflows**, shared `.orchestra/` state, and MCP tool integrations.
 
 ---
 
@@ -22,7 +22,7 @@ Download or unzip https://github.com/b1t3x0p/development-orchestra/archive/refs/
 ```
 
 > **What `install.sh` does when unzipped:**
-> - **Antigravity:** Backs up `~/.gemini/config/`, builds & strict-validates the `development-orchestra` plugin + all `92` standalone per-agent plugins (`@goal`, `@website-reverse-engineer`, etc.), and installs workflows.
+> - **Antigravity:** Backs up `~/.gemini/config/`, builds & strict-validates the `development-orchestra` plugin + all `94` standalone per-agent plugins (`@goal`, `@website-reverse-engineer`, `@threejs-specialist`, etc.), and installs workflows.
 > - **Claude Code / OpenCode / Codex / Cursor / Gemini CLI / Copilot:** Automatically translates tool names, agent frontmatter, skills, rules, and slash commands into that platform's native folder structure.
 
 ---
@@ -63,7 +63,7 @@ Then unzip the matching `<platform>.zip` straight into your project root (or `~/
 
 | Platform | Generated Files | How to Invoke |
 | :--- | :--- | :--- |
-| **Google Antigravity** | `~/.gemini/config/plugins/{development-orchestra,<92-agents>}`, `~/.gemini/config/agents/`, `.agents/workflows/` | Mention `@goal`, `@website-reverse-engineer`, etc. under **Plugins**, run `/goal` or `/reverse-engineer`, or CLI `agy --agent goal` |
+| **Google Antigravity** | `~/.gemini/config/plugins/{development-orchestra,<94-agents>}`, `~/.gemini/config/agents/`, `.agents/workflows/` | Mention `@goal`, `@website-reverse-engineer`, etc. under **Plugins**, run `/goal` or `/reverse-engineer`, or CLI `agy --agent goal` |
 | **Claude Code** | `.claude-plugin/`, `.claude/{agents,skills,commands}`, `CLAUDE.md` | Run `/goal`, `/reverse-engineer`, or delegate to subagents |
 | **OpenCode** | `.opencode/{agents,skills,commands}`, `AGENTS.md` | Invoke `@goal`, `@website-reverse-engineer`, `/goal` (copy `.opencode/` to `~/.config/opencode/` for global use) |
 | **OpenAI Codex CLI** | `.codex/agents/`, `.agents/skills/`, `AGENTS.md` | Reference skills with `$goal-control-and-scope`, `$website-reverse-engineering` |
@@ -93,9 +93,12 @@ Produces `WEBSITE_RE_REPORT.md`, `design-tokens.json`, and `api-contract.openapi
 
 ### 3. Local Utilities & Verification
 ```bash
-python3 tools/skill_registry.py reverse          # Search 56 indexed custom + OSS skills
-python3 tools/orchestra_state.py --help          # Manage .orchestra/ state & file locks
-python3 tests/verify_orchestra.py                # Verify agents, skills, plugins & exports
+python3 tools/skill_registry.py reverse          # Search 57 indexed custom + OSS skills
+python3 tools/orchestra_state.py validate        # Validate .orchestra/ DAG, locks & evidence
+python3 tools/website_recon.py <url> --render --scroll-frames 20 --inspect-webgl
+python3 tools/video_storyboard.py <video.mp4>    # Scene-change beat storyboard (ffmpeg)
+python3 tools/visual_diff.py --ref <r> --local <l> --min-ssim 0.70
+python3 tests/verify_orchestra.py                # Verify agents, skills, TOML/JSON & exports
 bash scripts/security-scan.sh                    # Pre-publish secret & hygiene scan
 bash installers/antigravity/uninstall.sh         # Uninstall from Antigravity global config
 ```
@@ -104,8 +107,8 @@ bash installers/antigravity/uninstall.sh         # Uninstall from Antigravity gl
 
 ## Catalogs, MCP & Attribution
 
-- [Agent Catalog (92 Specialists across 11 Departments)](documentation/AGENT_CATALOG.md)
-- [Skill Catalog (12 Custom + 44 Curated OSS Skills)](documentation/SKILL_CATALOG.md)
+- [Agent Catalog (94 Specialists across 11 Departments)](documentation/AGENT_CATALOG.md)
+- [Skill Catalog (13 Custom + 44 Curated OSS Skills)](documentation/SKILL_CATALOG.md)
 - [MCP Integrations Catalog](mcp/mcp-catalog.md) & [MCP Config Template](mcp/mcp_config.template.json)
 - [Open-Source Registry & Attribution](sources/open-source-registry.md)
 

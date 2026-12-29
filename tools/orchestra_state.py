@@ -92,6 +92,77 @@ def ready_tasks(root: Path) -> list[dict]:
     ]
 
 
+def validate_workspace(root: Path) -> tuple[bool, list[str]]:
+    """Validate .orchestra/ files, task DAG acyclicity, completed-task evidence, and lock hygiene."""
+    orch = root / ".orchestra"
+    errors: list[str] = []
+    required = ("GOAL.md", "STATE.md", "TASKS.json", "LOCKS.json", "HANDOFFS.md")
+    for fname in required:
+        if not (orch / fname).exists():
+            errors.append(f"Missing required artifact: .orchestra/{fname}")
+    if errors:
+        return False, errors
+
+    try:
+        tasks_data = json.loads((orch / "TASKS.json").read_text(encoding="utf-8"))
+        tasks = tasks_data.get("tasks", [])
+        if not isinstance(tasks, list):
+            errors.append("TASKS.json: 'tasks' must be a list")
+            tasks = []
+    except json.JSONDecodeError as exc:
+        errors.append(f"TASKS.json invalid JSON: {exc}")
+        tasks = []
+
+    try:
+        locks_data = json.loads((orch / "LOCKS.json").read_text(encoding="utf-8"))
+        if not isinstance(locks_data.get("locks"), dict):
+            errors.append("LOCKS.json: 'locks' must be an object")
+    except json.JSONDecodeError as exc:
+        errors.append(f"LOCKS.json invalid JSON: {exc}")
+
+    seen_ids: set[str] = set()
+    deps_map: dict[str, list[str]] = {}
+    for idx, t in enumerate(tasks):
+        tid = t.get("id")
+        if not tid:
+            errors.append(f"TASKS.json[{idx}]: missing 'id'")
+            continue
+        if tid in seen_ids:
+            errors.append(f"Duplicate task id: {tid}")
+        seen_ids.add(tid)
+        deps_map[tid] = list(t.get("depends_on", []))
+        if t.get("status") == "done" and not (t.get("evidence") or t.get("evidence_cmd")):
+            errors.append(f"Task '{tid}' marked done without 'evidence' or 'evidence_cmd' proof")
+
+    for tid, deps in deps_map.items():
+        for dep in deps:
+            if dep not in seen_ids:
+                errors.append(f"Task '{tid}' depends on unknown id '{dep}'")
+
+    # Cycle detection (DFS 3-color)
+    state_map: dict[str, int] = {}
+
+    def has_cycle(node: str) -> bool:
+        s = state_map.get(node, 0)
+        if s == 1:
+            return True
+        if s == 2:
+            return False
+        state_map[node] = 1
+        for d in deps_map.get(node, []):
+            if d in deps_map and has_cycle(d):
+                return True
+        state_map[node] = 2
+        return False
+
+    for tid in deps_map:
+        if has_cycle(tid):
+            errors.append(f"Dependency cycle detected involving task '{tid}'")
+            break
+
+    return len(errors) == 0, errors
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description="Manage .orchestra/ shared state")
     parser.add_argument("--root", default=".", help="Target project directory")
@@ -109,6 +180,7 @@ def main() -> int:
     p_unlock.add_argument("paths", nargs="*")
 
     sub.add_parser("ready", help="List ready tasks whose dependencies are done")
+    sub.add_parser("validate", help="Validate .orchestra/ schema, DAG acyclicity, and done-task evidence")
 
     args = parser.parse_args()
     root = Path(args.root).resolve()
@@ -131,6 +203,10 @@ def main() -> int:
     if args.cmd == "ready":
         print(json.dumps(ready_tasks(root), indent=2))
         return 0
+    if args.cmd == "validate":
+        ok, errs = validate_workspace(root)
+        print(json.dumps({"status": "PASS" if ok else "FAIL", "errors": errs}, indent=2))
+        return 0 if ok else 1
     return 0
 
 

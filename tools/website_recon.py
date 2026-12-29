@@ -225,7 +225,125 @@ def detect_stack(html: str, headers: dict[str, str], scripts: list[str], parser:
     return markers
 
 
-def inspect_url(url: str, timeout: int = 10, render: bool = False, out_dir: Path | None = None) -> dict:
+def _probe_playwright_deep(
+    url: str,
+    timeout: int,
+    out_dir: Path | None,
+    scroll_frames: int,
+    inspect_webgl: bool,
+) -> dict:
+    """Optional Node/Playwright Chromium deep probe for scroll keyframes, computed layout geometry, and WebGL calls."""
+    node_bin = shutil.which("node")
+    if not node_bin:
+        return {}
+    js_script = """
+const { chromium } = require('playwright');
+(async () => {
+  const url = process.env.RECON_URL;
+  const framesN = parseInt(process.env.RECON_FRAMES || '0', 10);
+  const outDir = process.env.RECON_OUT || '';
+  const probeGl = process.env.RECON_WEBGL === '1';
+  const browser = await chromium.launch({
+    executablePath: ['/usr/bin/chromium','/usr/bin/google-chrome','/usr/bin/chromium-browser'].find((p) => require('fs').existsSync(p)),
+    headless: true,
+    args: ['--no-sandbox', '--use-gl=angle', '--use-angle=swiftshader'],
+  });
+  const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 } });
+  const page = await ctx.newPage();
+  if (probeGl) {
+    await page.addInitScript(() => {
+      window.__reconGl = { contexts: [], shaderSources: 0, viewports: [] };
+      const orig = HTMLCanvasElement.prototype.getContext;
+      HTMLCanvasElement.prototype.getContext = function(t, ...rest) {
+        if (typeof t === 'string' && t.includes('webgl')) window.__reconGl.contexts.push(t);
+        const c = orig.call(this, t, ...rest);
+        if (c && typeof t === 'string' && t.includes('webgl') && !c.__hooked) {
+          c.__hooked = true;
+          if (typeof c.shaderSource === 'function') {
+            const oS = c.shaderSource.bind(c);
+            c.shaderSource = (...a) => { window.__reconGl.shaderSources++; return oS(...a); };
+          }
+        }
+        return c;
+      };
+    });
+  }
+  await page.goto(url, { waitUntil: 'networkidle', timeout: 25000 });
+  const layoutGeometry = await page.evaluate(() => {
+    const out = [];
+    document.querySelectorAll('header,main,section,footer').forEach((el) => {
+      const r = el.getBoundingClientRect();
+      const cs = getComputedStyle(el);
+      out.push({
+        tag: el.tagName.toLowerCase(),
+        id: el.id || '',
+        rect: { x: Math.round(r.x), y: Math.round(r.y), w: Math.round(r.width), h: Math.round(r.height) },
+        position: cs.position,
+        fontFamily: cs.fontFamily.slice(0, 64),
+        fontSizePx: cs.fontSize,
+        color: cs.color,
+        backgroundColor: cs.backgroundColor,
+      });
+    });
+    return out.slice(0, 40);
+  });
+  const keyframes = [];
+  if (framesN > 0) {
+    const fs = require('fs');
+    const path = require('path');
+    if (outDir) fs.mkdirSync(path.join(outDir, 'keyframes'), { recursive: true });
+    const maxY = await page.evaluate(() => Math.max(1, document.documentElement.scrollHeight - window.innerHeight));
+    for (let i = 0; i <= framesN; i++) {
+      const frac = i / framesN;
+      await page.evaluate((y) => window.scrollTo(0, y), Math.round(maxY * frac));
+      await page.waitForTimeout(180);
+      const snap = await page.evaluate((f) => ({
+        scroll_pct: Math.round(f * 100),
+        scroll_y: Math.round(window.scrollY),
+        visible_sections: Array.from(document.querySelectorAll('section,footer')).filter((s) => {
+          const r = s.getBoundingClientRect();
+          return r.top < window.innerHeight && r.bottom > 0;
+        }).map((s) => s.id || s.tagName.toLowerCase()),
+        active_classes: Array.from(document.querySelectorAll('[class*="is-"]')).map((e) => (e.id || e.tagName.toLowerCase()) + ':' + Array.from(e.classList).filter((c) => c.startsWith('is-')).join(',')).slice(0, 20),
+      }), frac);
+      keyframes.push(snap);
+      if (outDir) await page.screenshot({ path: path.join(outDir, 'keyframes', `frame_${String(i).padStart(2, '0')}.png`) });
+    }
+  }
+  const webglProfile = probeGl ? await page.evaluate(() => window.__reconGl || null) : null;
+  await browser.close();
+  console.log(JSON.stringify({ layout_geometry: layoutGeometry, keyframes, webgl_profile: webglProfile }));
+})().catch((e) => { console.error(e.message); process.exit(1); });
+"""
+    import os
+    env = dict(os.environ)
+    env["RECON_URL"] = url
+    env["RECON_FRAMES"] = str(scroll_frames)
+    env["RECON_OUT"] = str(out_dir or "")
+    env["RECON_WEBGL"] = "1" if inspect_webgl else "0"
+    try:
+        res = subprocess.run(
+            [node_bin, "-e", js_script],
+            capture_output=True,
+            text=True,
+            env=env,
+            timeout=max(timeout * 3, 45),
+        )
+        if res.returncode == 0 and res.stdout.strip():
+            return json.loads(res.stdout.splitlines()[-1])
+    except (subprocess.SubprocessError, OSError, json.JSONDecodeError):
+        return {}
+    return {}
+
+
+def inspect_url(
+    url: str,
+    timeout: int = 10,
+    render: bool = False,
+    out_dir: Path | None = None,
+    scroll_frames: int = 0,
+    inspect_webgl: bool = False,
+) -> dict:
     with _open_url(url, timeout=timeout) as resp:
         raw_headers = {k.lower(): v for k, v in resp.headers.items()}
         for sensitive in ("set-cookie", "authorization", "cookie"):
@@ -264,6 +382,10 @@ def inspect_url(url: str, timeout: int = 10, render: bool = False, out_dir: Path
             "referrer-policy",
         )
     }
+    deep_probe: dict = {}
+    if render or scroll_frames > 0 or inspect_webgl:
+        deep_probe = _probe_playwright_deep(url, timeout, out_dir, scroll_frames, inspect_webgl)
+
     report = {
         "url": url,
         "http_status": status,
@@ -278,6 +400,9 @@ def inspect_url(url: str, timeout: int = 10, render: bool = False, out_dir: Path
         "headings_outline": parser.headings[:40],
         "interactive_controls": parser.interactive_controls[:50],
         "design_tokens": design_tokens,
+        "layout_geometry": deep_probe.get("layout_geometry", []),
+        "keyframes": deep_probe.get("keyframes", []),
+        "webgl_profile": deep_probe.get("webgl_profile"),
         "svg_count": parser.svg_count,
         "canvas_count": parser.canvas_count,
         "video_embeds": parser.video_embeds[:20],
@@ -295,6 +420,8 @@ def inspect_url(url: str, timeout: int = 10, render: bool = False, out_dir: Path
         (out_dir / "rendered.html").write_text(html_to_parse, encoding="utf-8")
         (out_dir / "design-tokens.json").write_text(json.dumps(design_tokens, indent=2) + "\n", encoding="utf-8")
         (out_dir / "blueprint.json").write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
+        if deep_probe.get("keyframes"):
+            (out_dir / "keyframes.json").write_text(json.dumps(deep_probe["keyframes"], indent=2) + "\n", encoding="utf-8")
         styles_dir = out_dir / "styles"
         styles_dir.mkdir(exist_ok=True)
         for fname, css_txt in fetched_css:
@@ -311,6 +438,8 @@ def main() -> int:
     parser.add_argument("url", help="Target http(s) URL (must be owned or authorized)")
     parser.add_argument("--timeout", type=int, default=10)
     parser.add_argument("--render", action="store_true", help="Render JS via local headless Chromium when available")
+    parser.add_argument("--scroll-frames", type=int, default=0, help="Capture N scroll keyframes (0..100%%) via Playwright when available")
+    parser.add_argument("--inspect-webgl", action="store_true", help="Probe WebGL contexts and shader invocations when Playwright is available")
     parser.add_argument("--out", default="", help="Optional output directory to save rendered.html, styles/, design-tokens.json, blueprint.json")
     args = parser.parse_args()
     if not args.url.startswith(("http://", "https://")):
@@ -318,7 +447,14 @@ def main() -> int:
         return 2
     out_dir = Path(args.out).resolve() if args.out else None
     try:
-        report = inspect_url(args.url, timeout=args.timeout, render=args.render, out_dir=out_dir)
+        report = inspect_url(
+            args.url,
+            timeout=args.timeout,
+            render=args.render,
+            out_dir=out_dir,
+            scroll_frames=args.scroll_frames,
+            inspect_webgl=args.inspect_webgl,
+        )
     except urllib.error.URLError as exc:
         print(json.dumps({"url": args.url, "error": str(exc)}, indent=2))
         return 1

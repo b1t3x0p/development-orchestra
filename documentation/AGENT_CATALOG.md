@@ -1,8 +1,8 @@
-# Agent Catalog (92 Specialists across 11 Departments)
+# Agent Catalog (94 Specialists across 11 Departments)
 
 Every agent is formatted for native Google Antigravity discovery (`agents/<dept>/<name>.md`) with isolated identity, role instructions, assigned skills, `.orchestra/` shared-state locking, limitations, and structured output format.
 
-**Total Specialist Agents:** 92
+**Total Specialist Agents:** 94
 
 ## Backend (10)
 
@@ -58,17 +58,19 @@ Every agent is formatted for native Google Antigravity discovery (`agents/<dept>
 | `@release-manager` | `pro` | `custom` | Original specialist agent — Development Orchestra (MIT) | `agents/documentation/release-manager.md` |
 | `@technical-writer` | `pro` | `adapted-oss` | Adapted from [VoltAgent/awesome-claude-code-subagents](https://github.com/VoltAgent/awesome-claude-code-subagents) (`technical-writer.md`, License: MIT) | `agents/documentation/technical-writer.md` |
 
-## Frontend (10)
+## Frontend (12)
 
 | Agent | Model | Origin | Attribution | File |
 | :--- | :--- | :--- | :--- | :--- |
 | `@angular-specialist` | `pro` | `adapted-oss` | Adapted from [VoltAgent/awesome-claude-code-subagents](https://github.com/VoltAgent/awesome-claude-code-subagents) (`angular-architect.md`, License: MIT) | `agents/frontend/angular-specialist.md` |
+| `@astro-specialist` | `pro` | `custom` | Original specialist agent — Development Orchestra (MIT) | `agents/frontend/astro-specialist.md` |
 | `@css-engineer` | `inherit` | `custom` | Original specialist agent — Development Orchestra (MIT) | `agents/frontend/css-engineer.md` |
 | `@frontend-developer` | `pro` | `adapted-oss` | Adapted from [VoltAgent/awesome-claude-code-subagents](https://github.com/VoltAgent/awesome-claude-code-subagents) (`frontend-developer.md`, License: MIT) | `agents/frontend/frontend-developer.md` |
 | `@javascript-expert` | `inherit` | `adapted-oss` | Adapted from [VoltAgent/awesome-claude-code-subagents](https://github.com/VoltAgent/awesome-claude-code-subagents) (`javascript-pro.md`, License: MIT) | `agents/frontend/javascript-expert.md` |
 | `@nextjs-specialist` | `pro` | `adapted-oss` | Adapted from [VoltAgent/awesome-claude-code-subagents](https://github.com/VoltAgent/awesome-claude-code-subagents) (`nextjs-developer.md`, License: MIT) | `agents/frontend/nextjs-specialist.md` |
 | `@react-specialist` | `pro` | `adapted-oss` | Adapted from [VoltAgent/awesome-claude-code-subagents](https://github.com/VoltAgent/awesome-claude-code-subagents) (`react-specialist.md`, License: MIT) | `agents/frontend/react-specialist.md` |
 | `@tailwind-specialist` | `inherit` | `custom` | Original specialist agent — Development Orchestra (MIT) | `agents/frontend/tailwind-specialist.md` |
+| `@threejs-specialist` | `pro` | `custom` | Original specialist agent — Development Orchestra (MIT) | `agents/frontend/threejs-specialist.md` |
 | `@typescript-expert` | `pro` | `adapted-oss` | Adapted from [VoltAgent/awesome-claude-code-subagents](https://github.com/VoltAgent/awesome-claude-code-subagents) (`typescript-pro.md`, License: MIT) | `agents/frontend/typescript-expert.md` |
 | `@vue-specialist` | `pro` | `adapted-oss` | Adapted from [VoltAgent/awesome-claude-code-subagents](https://github.com/VoltAgent/awesome-claude-code-subagents) (`vue-expert.md`, License: MIT) | `agents/frontend/vue-specialist.md` |
 | `@web-performance-specialist` | `pro` | `adapted-oss` | Adapted from [addyosmani/agent-skills](https://github.com/addyosmani/agent-skills) (`web-performance-auditor.md`, License: MIT) | `agents/frontend/web-performance-specialist.md` |

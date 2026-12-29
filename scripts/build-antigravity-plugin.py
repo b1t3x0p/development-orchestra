@@ -41,8 +41,8 @@ def build_plugin(out_dir: Path) -> None:
     manifest = {
         "name": "development-orchestra",
         "displayName": "Development Orchestra",
-        "version": "1.0.0",
-        "description": "Multi-agent AI software engineering organization with 92 specialist agents, skills, and 20 workflows.",
+        "version": "1.1.0",
+        "description": "Multi-agent AI software engineering organization with 94 specialist agents, 13 custom skills, and 20 workflows.",
         "logo": "assets/logo.svg",
         "author": {"name": "Development Orchestra Contributors"},
         "license": "MIT",
@@ -52,7 +52,7 @@ def build_plugin(out_dir: Path) -> None:
     (out_dir / "assets" / "logo.svg").write_text(LOGO_SVG, encoding="utf-8")
     (out_dir / "rules" / "AGENTS.md").write_text(AGENTS_RULES, encoding="utf-8")
 
-    # Copy all 92 specialist agents
+    # Copy all 94 specialist agents
     agent_count = 0
     for agent_file in sorted((ROOT / "agents").glob("*/*.md")):
         shutil.copy2(agent_file, out_dir / "agents" / agent_file.name)

@@ -97,7 +97,7 @@ Identify the framework and rendering model (React, Vue, Svelte, Angular, Next.js
 - Are fonts self-hosted, preloaded, and using `font-display: swap` (or `optional` for non-critical)?
 - Are fonts subsetted (`unicode-range`) and limited in count/weights?
 - Are images in modern formats (WebP, AVIF) with responsive `srcset` and `sizes`?
-- Is the initial JavaScript bundle under 200KB gzipped?
+- Is the initial JavaScript bundle under 200KB gzipped? For Three.js / WebGL or GSAP sites, isolate heavy 3D engines via dynamic `import()` and Vite `rollupOptions.output.manualChunks` (`three`, `gsap`) so the initial entry HTML/JS stays <= 200KB gzip and CLS stays <= 0.05.
 - Is code splitting applied for routes and heavy features?
 - Are blocking scripts in `<head>` without `defer` or `async`?
 - Are third-party scripts loaded with `async`/`defer` and fronted by a facade when heavy (chat widgets, video embeds)?

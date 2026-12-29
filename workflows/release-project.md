@@ -14,7 +14,7 @@ If `{{input}}` is empty, inspect `.orchestra/GOAL.md` and `.orchestra/STATE.md` 
 
 ## Protocol
 
-1. Confirm `@qa-tester`, `@security-auditor`, and `@code-reviewer` reports all show `PASS` / `APPROVE` with zero open blockers.
+1. Confirm `python3 tools/orchestra_state.py validate` (if `.orchestra/` present), `@qa-tester`, `@security-auditor`, and `@code-reviewer` reports all show `PASS` / `APPROVE` with zero open blockers.
 2. `@release-manager` updates `CHANGELOG.md`, bumps version, and runs pre-publish security scan (`scripts/security-scan.sh`).
 3. `@goal` performs final verification of every `AC-*` in `.orchestra/GOAL.md` and records sign-off.
 

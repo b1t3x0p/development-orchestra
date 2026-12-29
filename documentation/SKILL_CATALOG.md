@@ -1,6 +1,6 @@
 # Skill Catalog & Searchable Registry
 
-**Total Indexed Skills:** 56 (12 custom Antigravity `SKILL.md` packages + 44 curated open-source skills/plugins; zero duplicates).
+**Total Indexed Skills:** 57 (13 custom Antigravity `SKILL.md` packages + 44 curated open-source skills/plugins; zero duplicates).
 
 Search locally with:
 ```bash
@@ -13,6 +13,7 @@ python3 tools/skill_registry.py <query> [--category <cat>] [--origin custom|inst
 | `database-schema-and-migrations` | `database` | `custom` | `MIT` | `1.0.0` | https://github.com/<owner>/development-orchestra | `skills/database/database-schema-and-migrations` |
 | `design-system-tokens-and-wcag` | `design` | `custom` | `MIT` | `1.0.0` | https://github.com/<owner>/development-orchestra | `skills/design/design-system-tokens-and-wcag` |
 | `docker-cicd-and-release-ops` | `devops` | `custom` | `MIT` | `1.0.0` | https://github.com/<owner>/development-orchestra | `skills/devops/docker-cicd-and-release-ops` |
+| `3d-webgl-scrollytelling` | `frontend` | `custom` | `MIT` | `1.0.0` | https://github.com/<owner>/development-orchestra | `skills/frontend/3d-webgl-scrollytelling` |
 | `full-stack-saas-architecture` | `frontend` | `custom` | `MIT` | `1.0.0` | https://github.com/<owner>/development-orchestra | `skills/frontend/full-stack-saas-architecture` |
 | `goal-control-and-scope` | `management` | `custom` | `MIT` | `1.0.0` | https://github.com/<owner>/development-orchestra | `skills/management/goal-control-and-scope` |
 | `orchestra-handoff-protocol` | `management` | `custom` | `MIT` | `1.0.0` | https://github.com/<owner>/development-orchestra | `skills/management/orchestra-handoff-protocol` |

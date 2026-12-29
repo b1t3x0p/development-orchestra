@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0.0",
   "generated_by": "development-orchestra",
-  "total_skills": 56,
+  "total_skills": 57,
   "skills": [
     {
       "name": "api-contract-and-auth",
@@ -61,6 +61,23 @@
       "github_source_url": "https://github.com/<owner>/development-orchestra",
       "license": "MIT",
       "local_path": "skills/devops/docker-cicd-and-release-ops",
+      "compatibility": [
+        "antigravity",
+        "claude-code",
+        "codex",
+        "gemini-cli"
+      ],
+      "version": "1.0.0",
+      "dependencies": [],
+      "origin": "custom"
+    },
+    {
+      "name": "3d-webgl-scrollytelling",
+      "description": "Use this skill when building interactive 3D WebGL / Three.js product experiences combined with pinned sticky CSS scrollytelling tracks, damped cameras, procedural PBR materials, clean-room procedural canvas artwork, and accessible no-WebGL fallbacks.",
+      "category": "frontend",
+      "github_source_url": "https://github.com/<owner>/development-orchestra",
+      "license": "MIT",
+      "local_path": "skills/frontend/3d-webgl-scrollytelling",
       "compatibility": [
         "antigravity",
         "claude-code",

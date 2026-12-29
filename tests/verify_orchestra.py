@@ -23,7 +23,7 @@ def assert_true(cond: bool, msg: str) -> None:
 
 def verify_agents() -> int:
     agent_files = sorted((ROOT / "agents").glob("*/*.md"))
-    assert_true(len(agent_files) == 92, f"Expected 92 agent files, found {len(agent_files)}")
+    assert_true(len(agent_files) == 94, f"Expected 94 agent files, found {len(agent_files)}")
     allowed_tools = {
         "read_file",
         "write_file",
@@ -70,7 +70,7 @@ def verify_agents() -> int:
 
 def verify_skills_and_registry() -> tuple[int, int]:
     skill_files = sorted((ROOT / "skills").glob("*/*/SKILL.md"))
-    assert_true(len(skill_files) == 12, f"Expected 12 custom skills, found {len(skill_files)}")
+    assert_true(len(skill_files) == 13, f"Expected 13 custom skills, found {len(skill_files)}")
     for path in skill_files:
         txt = path.read_text(encoding="utf-8")
         assert_true(txt.startswith("---\n"), f"{path}: missing YAML frontmatter")
@@ -130,6 +130,50 @@ def verify_orchestra_state() -> None:
             check=True,
             capture_output=True,
         )
+        # Validate clean initialized state passes
+        val_ok = subprocess.run(
+            ["python3", str(ROOT / "tools" / "orchestra_state.py"), "--root", tmp, "validate"],
+            capture_output=True,
+            text=True,
+            check=True,
+        )
+        assert_true('"status": "PASS"' in val_ok.stdout, "Expected validate PASS")
+        # Inject un-evidenced done task and assert validate fails
+        tpath = Path(tmp) / ".orchestra" / "TASKS.json"
+        tdata = json.loads(tpath.read_text(encoding="utf-8"))
+        tdata["tasks"].append({"id": "T1", "status": "done", "depends_on": []})
+        tpath.write_text(json.dumps(tdata), encoding="utf-8")
+        val_bad = subprocess.run(
+            ["python3", str(ROOT / "tools" / "orchestra_state.py"), "--root", tmp, "validate"],
+            capture_output=True,
+            text=True,
+        )
+        assert_true(val_bad.returncode != 0 and '"status": "FAIL"' in val_bad.stdout, "Expected validate FAIL on un-evidenced done task")
+
+
+def verify_visual_diff_and_storyboard() -> None:
+    from PIL import Image
+
+    with tempfile.TemporaryDirectory() as tmp:
+        img1 = Path(tmp) / "a.png"
+        img2 = Path(tmp) / "b.png"
+        Image.new("RGB", (64, 64), (184, 110, 55)).save(img1)
+        Image.new("RGB", (64, 64), (184, 110, 55)).save(img2)
+        res = subprocess.run(
+            ["python3", str(ROOT / "tools" / "visual_diff.py"), "--ref", str(img1), "--local", str(img2), "--min-ssim", "0.99"],
+            capture_output=True,
+            text=True,
+            check=True,
+        )
+        assert_true('"ssim": 1.0' in res.stdout, f"Unexpected visual_diff output: {res.stdout}")
+    # Verify video_storyboard.py CLI parses cleanly
+    sb_help = subprocess.run(
+        ["python3", str(ROOT / "tools" / "video_storyboard.py"), "--help"],
+        capture_output=True,
+        text=True,
+        check=True,
+    )
+    assert_true("--threshold" in sb_help.stdout, "video_storyboard.py help check failed")
 
 
 def verify_website_recon() -> None:
@@ -220,6 +264,8 @@ def verify_antigravity_plugin_build() -> dict | None:
 
 
 def verify_multiplatform_exports() -> list[dict]:
+    import tomllib
+
     with tempfile.TemporaryDirectory() as tmp:
         res = subprocess.run(
             ["python3", str(ROOT / "scripts" / "build-multiplatform.py"), "--platform", "all", "--target", tmp],
@@ -230,12 +276,19 @@ def verify_multiplatform_exports() -> list[dict]:
         summary = json.loads(res.stdout)
         assert_true(len(summary) == 6, f"Expected 6 platform exports, found {len(summary)}")
         for item in summary:
-            assert_true(item["agents"] == 92, f"Platform {item['platform']} agent count != 92")
+            assert_true(item["agents"] == 94, f"Platform {item['platform']} agent count != 94")
         assert_true((Path(tmp) / "claude-code" / ".claude-plugin" / "plugin.json").exists(), "Missing claude-code manifest")
         assert_true((Path(tmp) / "opencode" / ".opencode" / "agents" / "goal.md").exists(), "Missing opencode goal agent")
         assert_true((Path(tmp) / "codex" / ".codex" / "agents" / "goal.md").exists(), "Missing codex goal agent")
         assert_true((Path(tmp) / "cursor" / ".cursor" / "rules" / "development-orchestra.mdc").exists(), "Missing cursor rules")
-        assert_true((Path(tmp) / "gemini-cli" / "gemini-extension.json").exists(), "Missing gemini-cli manifest")
+        ext_json = Path(tmp) / "gemini-cli" / "gemini-extension.json"
+        assert_true(ext_json.exists(), "Missing gemini-cli manifest")
+        json.loads(ext_json.read_text(encoding="utf-8"))
+        # Validate every exported Gemini CLI .toml file parses with tomllib
+        toml_files = sorted((Path(tmp) / "gemini-cli").rglob("*.toml"))
+        assert_true(len(toml_files) == 20, f"Expected 20 Gemini CLI TOML commands, found {len(toml_files)}")
+        for tf in toml_files:
+            tomllib.loads(tf.read_text(encoding="utf-8"))
         assert_true((Path(tmp) / "copilot" / ".github" / "agents" / "goal.agent.md").exists(), "Missing copilot goal agent")
         return summary
 
@@ -267,6 +320,7 @@ def main() -> int:
     custom_skills_n, total_skills_n = verify_skills_and_registry()
     wf_n = verify_workflows()
     verify_orchestra_state()
+    verify_visual_diff_and_storyboard()
     verify_website_recon()
     plugin_report = verify_antigravity_plugin_build()
     multi_report = verify_multiplatform_exports()

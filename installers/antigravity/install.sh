@@ -89,12 +89,14 @@ if [[ "$WITH_AGENT_PLUGINS" == "true" ]]; then
     rm -rf "$GEMINI_CONFIG/plugins/$ap_name"
     cp -a "$ap" "$GEMINI_CONFIG/plugins/$ap_name"
   done
-  echo "[installed] 92 standalone per-agent plugins installed in $GEMINI_CONFIG/plugins/"
+  AGENT_COUNT=$(find "$AGENT_PLUGINS_DIR" -mindepth 1 -maxdepth 1 -type d | wc -l)
+  echo "[installed] $AGENT_COUNT standalone per-agent plugins installed in $GEMINI_CONFIG/plugins/"
 fi
 
 # Register specialist agents in ~/.gemini/config/agents/ (preserving unrelated agents)
 cp -a "$PLUGIN_BUILD_DIR/agents/." "$GEMINI_CONFIG/agents/"
 
+TOTAL_AGENTS=$(find "$PLUGIN_BUILD_DIR/agents" -maxdepth 1 -name '*.md' | wc -l)
 echo "[installed] Plugin installed at $GEMINI_CONFIG/plugins/development-orchestra"
-echo "[installed] 92 specialist agents registered in $GEMINI_CONFIG/agents/"
+echo "[installed] $TOTAL_AGENTS specialist agents registered in $GEMINI_CONFIG/agents/"
 echo "[note] Workspace slash workflows are located at $REPO_ROOT/workflows/ (copy to <project>/.agents/workflows/ or use --project <dir>)"

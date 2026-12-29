@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Generate standalone Antigravity plugins for each of the 92 specialist agents.
+"""Generate standalone Antigravity plugins for each of the 94 specialist agents.
 
 This allows every specialist agent (`goal`, `website-reverse-engineer`,
 `frontend-developer`, etc.) to appear individually under `@ -> Plugins` in the

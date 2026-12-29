@@ -140,7 +140,7 @@ def export_claude_code(target: Path) -> dict:
     manifest = {
         "name": "development-orchestra",
         "version": "1.0.0",
-        "description": "Multi-agent AI engineering orchestra with 92 specialists, skills, and 20 workflows.",
+        "description": "Multi-agent AI engineering orchestra with 94 specialists, 13 custom skills, and 20 workflows.",
         "license": "MIT",
     }
     (target / ".claude-plugin").mkdir(parents=True, exist_ok=True)
