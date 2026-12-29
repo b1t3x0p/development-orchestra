@@ -62,9 +62,10 @@ Activate when the user or `@orchestrator` requests:
    - Identify WebSocket URLs, framing format (JSON, Socket.IO, GraphQL-WS), and heartbeat/event types.
 2. Redact all credentials/tokens and emit a draft `api-contract.openapi.yaml`.
 
-### Phase 5 — Clean-Room Architecture Synthesis
+### Phase 5 — Zero-Omission Fidelity & Visual Parity Verification
 1. Produce a Mermaid architecture & data-flow diagram (`flowchart LR` + `sequenceDiagram` for auth/checkout/core flows).
-2. Document known gaps, dynamic behaviors not exercised, and a recommended clean-room implementation plan for `@solution-architect`.
+2. Build a **Section & Interaction Parity Matrix**: every section, sub-element, badge, counter, carousel slide, modal, form validation state, and 3D/canvas scene prop observed on the reference MUST have a matching entry in the local build — never drop sections or hide 3D scenes behind opaque cards.
+3. Capture side-by-side screenshots across Desktop (`1440px`), Tablet (`768px`), and Mobile (`390px`) of Hero, Middle interactive sections, 3D showcases, and Footer, fix any layout/texture/UV/overlap discrepancies, and re-verify before sign-off.
 
 ## Example Usage
 

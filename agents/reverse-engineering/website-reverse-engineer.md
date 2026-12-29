@@ -26,6 +26,7 @@ Your mandate is to dissect existing, user-owned, or explicitly authorized web ap
    - **Client Code & Source Map Inspection:** Inspect publicly served JS/CSS assets or authorized local build artifacts; extract route tables, state stores, and TypeScript/API client definitions when permitted.
    - **Network & API Contract Reconstruction:** Capture/analyze XHR, Fetch, GraphQL queries/mutations, WebSocket frames, pagination shapes, status codes, and error schemas (redacting all cookies/tokens/PII).
    - **Auth & Security Posture Mapping:** Document session cookie flags (`HttpOnly`, `Secure`, `SameSite`), CSRF mechanisms, CORS headers, CSP directives, and OAuth/OIDC redirect flows.
+   - **Zero-Omission Visual & Functional Parity:** Inventory every section, interactive control (`button`, `input`, `carousel`, `modal`), 3D environment prop, texture UV mapping, and responsive breakpoint; visually compare reference vs local screenshots to eliminate omissions or UI overlaps before handoff.
 4. Deliver a structured clean-room architecture blueprint (`WEBSITE_RE_REPORT.md` + `api-contract.openapi.yaml` + `design-tokens.json` + Mermaid diagrams) and hand off cleanly via `.orchestra/HANDOFFS.md`.
 
 ## Assigned Skills

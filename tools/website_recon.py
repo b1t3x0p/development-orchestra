@@ -28,6 +28,7 @@ class _PageInspector(HTMLParser):
         self.json_ld: list[str] = []
         self.sections: list[dict[str, str]] = []
         self.headings: list[dict[str, str]] = []
+        self.interactive_controls: list[dict[str, str]] = []
         self.svg_count = 0
         self.canvas_count = 0
         self.video_embeds: list[str] = []
@@ -38,6 +39,7 @@ class _PageInspector(HTMLParser):
         self._in_style = False
         self._in_script = False
         self._heading_tag = ""
+        self._control_tag = ""
         self._buf: list[str] = []
 
     def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
@@ -77,6 +79,18 @@ class _PageInspector(HTMLParser):
         elif tag in ("h1", "h2", "h3"):
             self._heading_tag = tag
             self._buf = []
+        elif tag in ("button", "input", "select", "textarea", "form"):
+            ctrl = {
+                "tag": tag,
+                "id": attr_map.get("id", ""),
+                "type": attr_map.get("type", ""),
+                "aria_label": attr_map.get("aria-label", ""),
+                "placeholder": attr_map.get("placeholder", ""),
+            }
+            if tag == "button":
+                self._control_tag = tag
+                self._buf = []
+            self.interactive_controls.append(ctrl)
         elif tag == "svg":
             self.svg_count += 1
         elif tag == "canvas":
@@ -108,9 +122,14 @@ class _PageInspector(HTMLParser):
             if text:
                 self.headings.append({"tag": self._heading_tag, "text": text[:140]})
             self._heading_tag = ""
+        elif tag == "button" and self._control_tag == "button":
+            text = " ".join("".join(self._buf).split())
+            if self.interactive_controls and text:
+                self.interactive_controls[-1]["label"] = text[:80]
+            self._control_tag = ""
 
     def handle_data(self, data: str) -> None:
-        if self._in_title or self._in_json_ld or self._in_style or self._in_script or self._heading_tag:
+        if self._in_title or self._in_json_ld or self._in_style or self._in_script or self._heading_tag or self._control_tag:
             self._buf.append(data)
 
 
@@ -255,6 +274,7 @@ def inspect_url(url: str, timeout: int = 10, render: bool = False, out_dir: Path
         "priority_hints": parser.priority_hints[:20],
         "layout_sections": parser.sections[:60],
         "headings_outline": parser.headings[:40],
+        "interactive_controls": parser.interactive_controls[:50],
         "design_tokens": design_tokens,
         "svg_count": parser.svg_count,
         "canvas_count": parser.canvas_count,
